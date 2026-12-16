@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smart Bidet Seat — Yerevan</title>
+  <style>
+    :root {
+      --bg-top: #fffdf9;
+      --bg-mid: #fdf5f2;
+      --bg-bottom: #f9ebe6;
+      --card: rgba(255, 255, 255, 0.94);
+      --border: rgba(190, 105, 118, 0.16);
+      --text: #2e2022;
+      --muted: #6e595c;
+      --accent: #c95b6b;
+      --accent-soft: rgba(201, 91, 107, 0.10);
+      --gold-soft: rgba(245, 178, 92, 0.18);
+      --gold-text: #a15c16;
+      --green: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Armenian", sans-serif;
+      overflow: hidden;
+    }
+
+    /* Top-right warm sunlight halo */
+    .sun-glow {
+      position: fixed;
+      top: -12%;
+      right: -10%;
+      width: 68vw;
+      height: 68vw;
+      max-width: 520px;
+      max-height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(253, 216, 146, 0.38) 0%, rgba(251, 182, 193, 0.16) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Pure CSS GPU-accelerated upward-right drifting petals layer */
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .petal {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--sz, 14px);
+      height: calc(var(--sz, 14px) * 1.25);
+      border-radius: 75% 15% 75% 15%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 252, 253, 0.96), rgba(247, 168, 188, 0.72));
+      box-shadow: 0 2px 6px rgba(201, 91, 107, 0.12);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: driftUpRight var(--dur, 14s) linear var(--del, 0s) infinite;
+    }
+
+    .petal.warm {
+      background: radial-gradient(circle at 30% 30%, rgba(255, 250, 244, 0.96), rgba(253, 188, 158, 0.70));
+    }
+
+    @keyframes driftUpRight {
+      0% {
+        opacity: 0;
+        transform: translate3d(var(--sx, 10vw), 104vh, 0) rotate(15deg) scale(0.9);
+      }
+      12% {
+        opacity: 0.92;
+      }
+      88% {
+        opacity: 0.88;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--sx, 10vw) + 72vw), -14vh, 0) rotate(245deg) scale(1.05);
+      }
+    }
+
+    /* Minimal top header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      height: 52px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(255, 253, 249, 0.96) 65%, rgba(255, 253, 249, 0));
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f472b6, #f59e0b);
+      box-shadow: 0 0 10px rgba(201, 91, 107, 0.40);
+    }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      box-shadow: 0 2px 10px rgba(140, 82, 88, 0.08);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(201, 91, 107, 0.28);
+    }
+
+    /* Right-side pagination dots */
+    .dots {
+      position: fixed;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 9990;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(140, 82, 88, 0.25);
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      height: 18px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Full-screen snap-scroll container */
+    main {
+      position: relative;
+      z-index: 5;
+      height: 100dvh;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    main::-webkit-scrollbar {
+      display: none;
+    }
+
+    section.slide {
+      height: 100dvh;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 54px 20px 22px;
+      position: relative;
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .step-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 13px;
+      border-radius: 999px;
+    }
+
+    .step-tag.warm {
+      color: var(--gold-text);
+      background: var(--gold-soft);
+    }
+
+    /* Enlarged main product showcase frame */
+    .visual-box {
+      width: 100%;
+      height: 32dvh;
+      max-height: 265px;
+      min-height: 165px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 14px 32px rgba(145, 78, 88, 0.08);
+    }
+
+    .visual-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 0;
+      display: block;
+      transform: scale(1.13);
+      transition: transform 0.3s ease;
+    }
+
+    /* Fine-tuned zoom presets for each photo angle */
+    .visual-box img.zoom-hero {
+      transform: scale(1.11);
+      transform-origin: center 48%;
+    }
+
+    .visual-box img.zoom-panel {
+      transform: scale(1.22);
+      transform-origin: 62% 24%;
+    }
+
+    .visual-box img.zoom-top {
+      transform: scale(1.15);
+    }
+
+    .photo-badge {
+      position: absolute;
+      bottom: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 253, 249, 0.96);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: 0 4px 12px rgba(145, 78, 88, 0.10);
+      z-index: 3;
+    }
+
+    .photo-badge.left {
+      left: 10px;
+      color: var(--accent);
+    }
+
+    .photo-badge.right {
+      right: 10px;
+      color: var(--gold-text);
+    }
+
+    .fallback-svg {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      color: var(--accent);
+      background: linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(253,245,242,0.90) 100%);
+    }
+
+    .visual-box.no-img img {
+      display: none;
+    }
+
+    .visual-box.no-img .fallback-svg {
+      display: flex;
+    }
+
+    h1, h2 {
+      font-size: clamp(18px, 4.8vw, 24px);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    /* Layout Variation A: 2x2 vertical mini-cards */
+    .mini-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    /* Layout Variation B: 3-column compact mini-cards */
+    .mini-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .mini-card {
+      background: rgba(255, 255, 255, 0.93);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 9px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: 0 5px 14px rgba(145, 78, 88, 0.05);
+    }
+
+    /* Layout Variation C: Horizontal icon-left mini-card */
+    .mini-card.horiz {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 9px 11px;
+      gap: 10px;
+    }
+
+    .mini-card.horiz .mini-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    /* Layout Variation D: Split L-shape showcase (Photo + 2 stacked cards side-by-side) */
+    .split-stage {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.28fr 1fr;
+      gap: 9px;
+      align-items: stretch;
+    }
+
+    .split-stage.reverse {
+      grid-template-columns: 1fr 1.28fr;
+    }
+
+    .split-stage .visual-box {
+      height: 34dvh;
+      max-height: 275px;
+      min-height: 195px;
+    }
+
+    .split-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .split-stack .mini-card {
+      flex: 1;
+      padding: 10px 8px;
+    }
+
+    .mini-pic {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #fff5f6 0%, #fef3e7 100%);
+      border: 1px solid rgba(201, 91, 107, 0.14);
+      flex-shrink: 0;
+    }
+
+    .mini-pic svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .mini-title {
+      font-size: clamp(11.5px, 3vw, 13px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .mini-sub {
+      font-size: clamp(10px, 2.5vw, 11.5px);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--muted);
+    }
+
+    /* Warm rose-gold price badge */
+    .price-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(201, 91, 107, 0.26);
+      box-shadow: 0 8px 20px rgba(145, 78, 88, 0.08);
+    }
+
+    .price-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.04em;
+    }
+
+    .price-sub {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* WhatsApp CTA button */
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.24);
+      touch-action: manipulation;
+      transition: transform 0.15s ease;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    .swipe-hint {
+      position: absolute;
+      bottom: 7px;
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.78;
+      pointer-events: none;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top-right warm sunlight glow -->
+  <div class="sun-glow"></div>
+
+  <!-- Pure CSS upward-right drifting sakura and apricot petals -->
+  <div class="petals-layer" aria-hidden="true">
+    <span class="petal" style="--sx:-8vw;--sz:13px;--dur:13s;--del:-2s;"></span>
+    <span class="petal warm" style="--sx:4vw;--sz:16px;--dur:16s;--del:-9s;"></span>
+    <span class="petal" style="--sx:16vw;--sz:11px;--dur:12s;--del:-5s;"></span>
+    <span class="petal warm" style="--sx:28vw;--sz:15px;--dur:15s;--del:-11s;"></span>
+    <span class="petal" style="--sx:40vw;--sz:12px;--dur:14s;--del:-3s;"></span>
+    <span class="petal warm" style="--sx:52vw;--sz:17px;--dur:17s;--del:-8s;"></span>
+    <span class="petal" style="--sx:64vw;--sz:13px;--dur:13s;--del:-1s;"></span>
+    <span class="petal warm" style="--sx:-15vw;--sz:15px;--dur:15s;--del:-7s;"></span>
+    <span class="petal" style="--sx:10vw;--sz:12px;--dur:14s;--del:-12s;"></span>
+    <span class="petal warm" style="--sx:22vw;--sz:14px;--dur:12s;--del:-4s;"></span>
+    <span class="petal" style="--sx:35vw;--sz:16px;--dur:16s;--del:-10s;"></span>
+    <span class="petal warm" style="--sx:48vw;--sz:11px;--dur:13s;--del:-6s;"></span>
+    <span class="petal" style="--sx:58vw;--sz:15px;--dur:15s;--del:-13s;"></span>
+    <span class="petal warm" style="--sx:72vw;--sz:12px;--dur:14s;--del:-2.5s;"></span>
+  </div>
+
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>SMART BIDET · EVN</span>
+    </div>
+    <div class="lang-switch" id="lang-switch">
+      <button type="button" class="lang-btn active" data-lang="hy">HY</button>
+      <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <nav class="dots" id="dots">
+    <button type="button" class="dot active" data-slide="0" aria-label="Slide 1"></button>
+    <button type="button" class="dot" data-slide="1" aria-label="Slide 2"></button>
+    <button type="button" class="dot" data-slide="2" aria-label="Slide 3"></button>
+    <button type="button" class="dot" data-slide="3" aria-label="Slide 4"></button>
+    <button type="button" class="dot" data-slide="4" aria-label="Slide 5"></button>
+    <button type="button" class="dot" data-slide="5" aria-label="Slide 6"></button>
+  </nav>
+
+  <main id="scroller">
+    <!-- Slide 1: Enlarged Hero + 2x2 Core Value Grid -->
+    <section class="slide" data-index="0">
+      <div class="slide-inner">
+        <span class="step-tag warm" data-i18n="s1_tag">YEREVAN WINTER EDITION</span>
+        <div class="visual-box">
+          <img class="zoom-hero" src="pic/003.jpg" data-base="pic/003" alt="Smart Bidet Seat Hero" />
+          <div class="fallback-svg">
+            <svg width="68" height="68" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <ellipse cx="12" cy="13" rx="7" ry="8"/>
+              <path d="M7 6h10v3H7z"/>
+              <circle cx="12" cy="14" r="3"/>
+            </svg>
+            <span style="font-size:12px;color:#8c6d71;">pic/003.jpg</span>
+          </div>
+        </div>
+        <h1 data-i18n="s1_title">Խելացի տաքացվող բիդե նստատեղ</h1>
+
+        <div class="mini-grid">
+          <div class="mini-card">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <ellipse cx="16" cy="18" rx="9" ry="10" stroke="#c95b6b" stroke-width="2.2" fill="#ffe4e8"/>
+                <path d="M11 11c1-2 2-2 2-4m6 4c1-2 2-2 2-4" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="mini-title" data-i18n="m1_1_t">Տաք նստատեղ և ջուր</div>
+            <div class="mini-sub" data-i18n="m1_1_s">Ակնթարթային տաքացում 40°C</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M6 13h14a3 3 0 1 0-3-3M6 18h18a3 3 0 1 1-3 3M8 23h9" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="mini-title" data-i18n="m1_2_t">Տաք օդով չորացում</div>
+            <div class="mini-sub" data-i18n="m1_2_s">Առանց ձեռքերի՝ 4 աստիճան</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M16 5C16 5 8 14 8 20a8 8 0 0 0 16 0c0-6-8-15-8-15z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+                <path d="M13 19l2 2 4-4" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="mini-title" data-i18n="m1_3_t">Ավելի առողջ և մաքուր</div>
+            <div class="mini-sub" data-i18n="m1_3_s">Նուրբ ջուր՝ չոր թղթի փոխարեն</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <rect x="8" y="8" width="11" height="14" rx="3" fill="#fff" stroke="#6e595c" stroke-width="2"/>
+                <ellipse cx="13.5" cy="11" rx="3.5" ry="1.8" fill="#f9ebe6" stroke="#6e595c" stroke-width="1.6"/>
+                <path d="M19 16h4v6" stroke="#6e595c" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="23" cy="11" r="4.5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+                <path d="M21 11l1.5 1.5 2.5-2.5" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="mini-title" data-i18n="m1_4_t">Խնայում է զուգարանի թուղթը</div>
+            <div class="mini-sub" data-i18n="m1_4_s">Մինչև 80% քիչ թուղթ</div>
+          </div>
+        </div>
+
+        <div class="price-pill">
+          <span class="price-num">??2,800 AMD</span>
+          <span class="price-sub" data-i18n="s1_price_note">Տեղադրումը ներառված է</span>
+        </div>
+      </div>
+      <div class="swipe-hint" data-i18n="swipe">↓ Սահեցրեք ներքև</div>
+    </section>
+
+    <!-- Slide 2: Split-Top L-Layout (Tall Top-Down Photo Left + 2 Stacked Cards Right + 2 Bottom Cards) -->
+    <section class="slide" data-index="1">
+      <div class="slide-inner">
+        <span class="step-tag warm">01 / INSTANT HEATING</span>
+        <div class="split-stage">
+          <div class="visual-box">
+            <img class="zoom-top" src="pic/001.jpg" data-base="pic/001" alt="Dual LCD Temperature Display" />
+            <div class="fallback-svg">
+              <div style="font-size:26px;font-weight:800;color:#c95b6b;">37°C · 37°C</div>
+              <span style="font-size:11px;color:#8c6d71;">pic/001.jpg</span>
+            </div>
+          </div>
+          <div class="split-stack">
+            <div class="mini-card">
+              <div class="mini-pic">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect x="4" y="9" width="24" height="14" rx="7" fill="#2e2022"/>
+                  <text x="8" y="19" fill="#38bdf8" font-size="8" font-weight="bold">37°</text>
+                  <text x="18" y="19" fill="#fbbf24" font-size="8" font-weight="bold">40°</text>
+                </svg>
+              </div>
+              <div class="mini-title" data-i18n="m2_1_t">Կրկնակի LCD էկրան</div>
+              <div class="mini-sub" data-i18n="m2_1_s">Ջրի և նստատեղի °C</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-pic">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M16 6v14m0 0a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" stroke="#c95b6b" stroke-width="2.2" fill="#ffe4e8"/>
+                  <path d="M21 9h4M21 13h3M21 17h4" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="mini-title" data-i18n="m2_2_t">Նստատեղի 4 աստիճան</div>
+              <div class="mini-sub" data-i18n="m2_2_s">Սենյակային – 40°C</div>
+            </div>
+          </div>
+        </div>
+
+        <h2 data-i18n="s2_title">Ակնթարթային տաքացում և LCD էկրան</h2>
+
+        <div class="mini-grid">
+          <div class="mini-card horiz">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M6 12c3-3 6 3 9 0s6 3 11 0M6 20c3-3 6 3 9 0s6 3 11 0" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="mini-text">
+              <div class="mini-title" data-i18n="m2_3_t">Ջրի 4 աստիճան</div>
+              <div class="mini-sub" data-i18n="m2_3_s">Անսպառ տաք հոսք</div>
+            </div>
+          </div>
+          <div class="mini-card horiz">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M8 22C8 13 15 8 24 8c0 9-5 16-14 16H8v-2z" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+                <path d="M12 20l7-7" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="mini-text">
+              <div class="mini-title" data-i18n="m2_4_t">ECO խնայող ռեժիմ</div>
+              <div class="mini-sub" data-i18n="m2_4_s">Ցածր էներգասպառում</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Enlarged Open-Lid Photo + 3-Column Trio + 1 Wide Feature Banner -->
+    <section class="slide" data-index="2">
+      <div class="slide-inner">
+        <span class="step-tag">02 / HYGIENE & HEALTH</span>
+        <div class="visual-box">
+          <img src="pic/002.jpg" data-base="pic/002" alt="Open Lid Nozzle View" />
+          <div class="fallback-svg">
+            <svg width="68" height="68" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 3v6m-4-3l2 4m6-4l-2 4M5 17c2-2 4-2 6 0s4 2 6 0"/>
+            </svg>
+            <span style="font-size:12px;color:#8c6d71;">pic/002.jpg</span>
+          </div>
+        </div>
+        <h2 data-i18n="s3_title">6 ռեժիմ լվացում և ինքնամաքրում</h2>
+
+        <div class="mini-grid cols-3">
+          <div class="mini-card">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M11 24c0-6 2-11 5-15m5 15c0-5-1-9-4-13" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="16" cy="7" r="2" fill="#c95b6b"/>
+              </svg>
+            </div>
+            <div class="mini-title" data-i18n="m3_1_t">Ընդհանուր և կանացի</div>
+            <div class="mini-sub" data-i18n="m3_1_s">Նուրբ առանձին հոսք</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/>
+                <circle cx="13" cy="14" r="1.3" fill="#a15c16"/>
+                <circle cx="19" cy="14" r="1.3" fill="#a15c16"/>
+                <path d="M13 19c1.5 1.5 4.5 1.5 6 0" stroke="#a15c16" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="mini-title" data-i18n="m3_2_t">Մանկական և Auto</div>
+            <div class="mini-sub" data-i18n="m3_2_s">1 հպումով ցիկլ</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M7 16h18M11 12l-4 4 4 4M21 12l4 4-4 4" stroke="#c95b6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="mini-title" data-i18n="m3_3_t">Շարժական և Turbo</div>
+            <div class="mini-sub" data-i18n="m3_3_s">4 աստիճանի ճնշում</div>
+          </div>
+        </div>
+
+        <div class="mini-card horiz" style="width:100%;">
+          <div class="mini-pic">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="7" y="14" width="14" height="5" rx="2.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <path d="M24 9l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z" fill="#f59e0b"/>
+            </svg>
+          </div>
+          <div class="mini-text">
+            <div class="mini-title" data-i18n="m3_4_t">Ինքնամաքրվող ծայրակալ</div>
+            <div class="mini-sub" data-i18n="m3_4_s">Հակաբակտերիալ նստատեղ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Reverse Split-Top Layout (2 Stacked Cards Left + Zoomed Control Panel Right) -->
+    <section class="slide" data-index="3">
+      <div class="slide-inner">
+        <span class="step-tag">03 / SMART CONTROL</span>
+        <div class="split-stage reverse">
+          <div class="split-stack">
+            <div class="mini-card">
+              <div class="mini-pic">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect x="9" y="5" width="14" height="22" rx="5" fill="#fff" stroke="#c95b6b" stroke-width="2.2"/>
+                  <circle cx="14" cy="11" r="1.5" fill="#0284c7"/>
+                  <circle cx="18" cy="11" r="1.5" fill="#f59e0b"/>
+                  <circle cx="14" cy="16" r="1.5" fill="#0284c7"/>
+                  <circle cx="18" cy="16" r="1.5" fill="#c95b6b"/>
+                  <rect x="13" y="21" width="6" height="2.5" rx="1" fill="#ef4444"/>
+                </svg>
+              </div>
+              <div class="mini-title" data-i18n="m4_1_t">Կողային վահանակ</div>
+              <div class="mini-sub" data-i18n="m4_1_s">Առանց մարտկոցի</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-pic">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <circle cx="16" cy="16" r="9" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+                  <path d="M12 16l3 3 5-6" stroke="#16a34a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="mini-title" data-i18n="m4_2_t">Նստելու սենսոր</div>
+              <div class="mini-sub" data-i18n="m4_2_s">Պաշտպանություն սխալ սեղմումից</div>
+            </div>
+          </div>
+          <div class="visual-box">
+            <img class="zoom-panel" src="pic/003.jpg" data-base="pic/003" alt="Side Control Panel Detail" />
+            <div class="fallback-svg">
+              <svg width="68" height="68" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="6" y="3" width="12" height="18" rx="4"/>
+                <circle cx="10" cy="8" r="1"/><circle cx="14" cy="8" r="1"/>
+              </svg>
+              <span style="font-size:11px;color:#8c6d71;">pic/003.jpg</span>
+            </div>
+          </div>
+        </div>
+
+        <h2 data-i18n="s4_title">Հարմար կառավարում և խելացի դետալներ</h2>
+
+        <div class="mini-grid">
+          <div class="mini-card horiz">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M7 22h18M9 22c2-7 8-11 15-11" stroke="#c95b6b" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M21 15l3-4" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="mini-text">
+              <div class="mini-title" data-i18n="m4_3_t">Անաղմուկ փակում</div>
+              <div class="mini-sub" data-i18n="m4_3_s">Միկրոլիֆտ կափարիչ</div>
+            </div>
+          </div>
+          <div class="mini-card horiz">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M19 7a9 9 0 1 0 6 15 7 7 0 0 1-6-15z" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/>
+              </svg>
+            </div>
+            <div class="mini-text">
+              <div class="mini-title" data-i18n="m4_4_t">LED գիշերային լույս</div>
+              <div class="mini-sub" data-i18n="m4_4_s">Մեղմ տաք լուսավորություն</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Enlarged Safety View + 2x2 Horizontal Icon-Left Cards -->
+    <section class="slide" data-index="4">
+      <div class="slide-inner">
+        <span class="step-tag">04 / WATER & SAFETY</span>
+        <div class="visual-box">
+          <img src="pic/002.jpg" data-base="pic/002" alt="Safety Protection and Sensor" />
+          <div class="fallback-svg">
+            <svg width="68" height="68" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2L4 6v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+            <span style="font-size:12px;color:#8c6d71;">pic/002.jpg</span>
+          </div>
+        </div>
+        <h2 data-i18n="s5_title">Կոշտ ջրի ֆիլտր և բազմաստիճան անվտանգություն</h2>
+
+        <div class="mini-grid">
+          <div class="mini-card horiz">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <rect x="11" y="6" width="10" height="20" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+                <circle cx="16" cy="12" r="1.5" fill="#f59e0b"/>
+                <circle cx="16" cy="16" r="1.5" fill="#f59e0b"/>
+                <circle cx="16" cy="20" r="1.5" fill="#f59e0b"/>
+              </svg>
+            </div>
+            <div class="mini-text">
+              <div class="mini-title" data-i18n="m5_1_t">Նվեր՝ հականստվածք ֆիլտր</div>
+              <div class="mini-sub" data-i18n="m5_1_s">Երևանի կոշտ ջրի համար</div>
+            </div>
+          </div>
+          <div class="mini-card horiz">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M16 5l9 4v6c0 5.5-3.8 10.3-9 12-5.2-1.7-9-6.5-9-12V9l9-4z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+                <text x="10.5" y="18" fill="#0284c7" font-size="6.5" font-weight="bold">IPX4</text>
+              </svg>
+            </div>
+            <div class="mini-text">
+              <div class="mini-title" data-i18n="m5_2_t">IPX4 ջրապաշտպանություն</div>
+              <div class="mini-sub" data-i18n="m5_2_s">Խոնավակայուն կորպուս</div>
+            </div>
+          </div>
+          <div class="mini-card horiz">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M17 6L9 17h6l-1 9 9-11h-6l1-9z" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="mini-text">
+              <div class="mini-title" data-i18n="m5_3_t">Հոսանքազրկման պաշտպանություն</div>
+              <div class="mini-sub" data-i18n="m5_3_s">Գերտաքացման վերահսկում</div>
+            </div>
+          </div>
+          <div class="mini-card horiz">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="9" fill="#ffe4e8" stroke="#c95b6b" stroke-width="2.2"/>
+                <path d="M16 16l4-4" stroke="#c95b6b" stroke-width="2.3" stroke-linecap="round"/>
+                <circle cx="16" cy="16" r="2" fill="#c95b6b"/>
+              </svg>
+            </div>
+            <div class="mini-text">
+              <div class="mini-title" data-i18n="m5_4_t">0.08–0.8 Mpa ճնշում</div>
+              <div class="mini-sub" data-i18n="m5_4_s">Աշխատում է ցածր ճնշմամբ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Fit Silhouette + 3-Column Service Trio + Price + WhatsApp CTA -->
+    <section class="slide" data-index="5">
+      <div class="slide-inner">
+        <span class="step-tag">05 / FIT & WARRANTY</span>
+        <div class="visual-box" style="height: 26dvh; min-height: 145px;">
+          <img class="zoom-top" src="pic/001.jpg" data-base="pic/001" alt="Fit Dimensions Silhouette" />
+          <span class="photo-badge left">510 / 480 mm</span>
+          <span class="photo-badge right">220V EU</span>
+          <div class="fallback-svg">
+            <div style="font-size:24px;font-weight:800;color:#c95b6b;">510 / 480 mm · 220V</div>
+            <span style="font-size:12px;color:#8c6d71;">pic/001.jpg</span>
+          </div>
+        </div>
+        <h2 data-i18n="s6_title">Արագ տեղադրում և 6 տարվա երաշխիք</h2>
+
+        <div class="mini-grid cols-3">
+          <div class="mini-card">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M7 10h18M7 8v4M25 8v4" stroke="#c95b6b" stroke-width="2.2" stroke-linecap="round"/>
+                <text x="7.5" y="22" fill="#2e2022" font-size="7" font-weight="bold">510/480</text>
+              </svg>
+            </div>
+            <div class="mini-title" data-i18n="m6_1_t">510 / 480 մմ</div>
+            <div class="mini-sub" data-i18n="m6_1_s">Ստանդարտ և կարճ</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="14" r="7" fill="#ffe4e8" stroke="#c95b6b" stroke-width="2.2"/>
+                <text x="11" y="16.5" fill="#c95b6b" font-size="7" font-weight="bold">1+6</text>
+                <path d="M13 20l-2 6 5-2 5 2-2-6" stroke="#c95b6b" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="mini-title" data-i18n="m6_3_t">1 + 6 տարի</div>
+            <div class="mini-sub" data-i18n="m6_3_s">Լրիվ և սպասարկում</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-pic">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M19 8a5 5 0 0 0-6.5 6.5L7 20l3 3 5.5-5.5A5 5 0 0 0 22 11l-3 3-2-2 2-4z" fill="#dcfce7" stroke="#16a34a" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="mini-title" data-i18n="m6_4_t">30 րոպե տեղադրում</div>
+            <div class="mini-sub" data-i18n="m6_4_s">Վճարում՝ առաքման պահին</div>
+          </div>
+        </div>
+
+        <div class="price-pill">
+          <span class="price-num">??2,800 AMD</span>
+          <span class="price-sub" data-i18n="s6_pay">Առանց նախավճարի</span>
+        </div>
+        <a class="cta-btn" id="wa-link" href="https://wa.me/37400000000" target="_blank" rel="noopener">
+          <span data-i18n="cta">WhatsApp · Ուղարկել զուգարանակոնքի լուսանկար</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // Replace with your Yerevan WhatsApp number (digits only, e.g. 37499123456)
+      var WHATSAPP_NUMBER = "37400000000";
+
+      var dict = {
+        hy: {
+          s1_tag: "ԵՐԵՎԱՆԻ ՁՄԵՌԱՅԻՆ ԹԱՐՄԱՑՈՒՄ",
+          s1_title: "Խելացի տաքացվող բիդե նստատեղ",
+          m1_1_t: "Տաք նստատեղ և ջուր",
+          m1_1_s: "Ակնթարթային տաքացում 40°C",
+          m1_2_t: "Տաք օդով չորացում",
+          m1_2_s: "Առանց ձեռքերի՝ 4 աստիճան",
+          m1_3_t: "Ավելի առողջ և մաքուր",
+          m1_3_s: "Նուրբ ջուր՝ չոր թղթի փոխարեն",
+          m1_4_t: "Խնայում է զուգարանի թուղթը",
+          m1_4_s: "Մինչև 80% քիչ թուղթ",
+          s1_price_note: "Տեղադրումը ներառված է",
+          swipe: "↓ Սահեցրեք ներքև",
+
+          s2_title: "Ակնթարթային տաքացում և LCD էկրան",
+          m2_1_t: "Կրկնակի LCD էկրան",
+          m2_1_s: "Ջրի և նստատեղի °C",
+          m2_2_t: "Նստատեղի 4 աստիճան",
+          m2_2_s: "Սենյակային – 40°C",
+          m2_3_t: "Ջրի 4 աստիճան",
+          m2_3_s: "Անսպառ տաք հոսք",
+          m2_4_t: "ECO խնայող ռեժիմ",
+          m2_4_s: "Ցածր էներգասպառում",
+
+          s3_title: "6 ռեժիմ լվացում և ինքնամաքրում",
+          m3_1_t: "Ընդհանուր և կանացի",
+          m3_1_s: "Նուրբ առանձին հոսք",
+          m3_2_t: "Մանկական և Auto",
+          m3_2_s: "1 հպումով ցիկլ",
+          m3_3_t: "Շարժական և Turbo",
+          m3_3_s: "4 աստիճանի ճնշում",
+          m3_4_t: "Ինքնամաքրվող ծայրակալ",
+          m3_4_s: "Հակաբակտերիալ նստատեղ",
+
+          s4_title: "Հարմար կառավարում և խելացի դետալներ",
+          m4_1_t: "Կողային վահանակ",
+          m4_1_s: "Առանց մարտկոցի",
+          m4_2_t: "Նստելու սենսոր",
+          m4_2_s: "Պաշտպանություն սխալ սեղմումից",
+          m4_3_t: "Անաղմուկ փակում",
+          m4_3_s: "Միկրոլիֆտ կափարիչ",
+          m4_4_t: "LED գիշերային լույս",
+          m4_4_s: "Մեղմ տաք լուսավորություն",
+
+          s5_title: "Կոշտ ջրի ֆիլտր և բազմաստիճան անվտանգություն",
+          m5_1_t: "Նվեր՝ հականստվածք ֆիլտր",
+          m5_1_s: "Երևանի կոշտ ջրի համար",
+          m5_2_t: "IPX4 ջրապաշտպանություն",
+          m5_2_s: "Խոնավակայուն կորպուս",
+          m5_3_t: "Հոսանքազրկման պաշտպանություն",
+          m5_3_s: "Գերտաքացման վերահսկում",
+          m5_4_t: "0.08–0.8 Mpa ճնշում",
+          m5_4_s: "Աշխատում է ցածր ճնշմամբ",
+
+          s6_title: "Արագ տեղադրում և 6 տարվա երաշխիք",
+          m6_1_t: "510 / 480 մմ",
+          m6_1_s: "Ստանդարտ և կարճ",
+          m6_3_t: "1 + 6 տարի",
+          m6_3_s: "Լրիվ և սպասարկում",
+          m6_4_t: "30 րոպե տեղադրում",
+          m6_4_s: "Վճարում՝ առաքման պահին",
+          s6_pay: "Առանց նախավճարի",
+          cta: "WhatsApp · Ուղարկել զուգարանակոնքի լուսանկար",
+          wa_msg: "Բարև Ձեզ, հետաքրքրված եմ խելացի բիդե նստատեղով։ Կուղարկեմ զուգարանակոնքի լուսանկարը։"
+        },
+        ru: {
+          s1_tag: "ЗИМНИЙ КОМФОРТ В ЕРЕВАНЕ",
+          s1_title: "Умная крышка-биде с подогревом",
+          m1_1_t: "Тёплое сиденье и вода",
+          m1_1_s: "Мгновенный нагрев до 40°C",
+          m1_2_t: "Сушка тёплым воздухом",
+          m1_2_s: "4 уровня комфорта",
+          m1_3_t: "Здоровее, чем бумага",
+          m1_3_s: "Бережное омывание водой",
+          m1_4_t: "Экономия бумаги до 80%",
+          m1_4_s: "Без засоров и лишних трат",
+          s1_price_note: "Установка включена",
+          swipe: "↓ Листайте вниз",
+
+          s2_title: "Мгновенный нагрев и LCD-дисплей",
+          m2_1_t: "Двойной LCD-экран",
+          m2_1_s: "Температура воды и сиденья",
+          m2_2_t: "4 уровня сиденья",
+          m2_2_s: "Комнатная – 40°C",
+          m2_3_t: "4 уровня воды",
+          m2_3_s: "Непрерывный тёплый поток",
+          m2_4_t: "Режим ECO",
+          m2_4_s: "Экономия электроэнергии",
+
+          s3_title: "6 режимов омывания и самоочистка",
+          m3_1_t: "Общий и женский",
+          m3_1_s: "Деликатная подача воды",
+          m3_2_t: "Детский и Auto",
+          m3_2_s: "Цикл в 1 нажатие",
+          m3_3_t: "Массаж и Turbo",
+          m3_3_s: "4 уровня напора",
+          m3_4_t: "Самоочистка форсунки",
+          m3_4_s: "Антибактериальный пластик",
+
+          s4_title: "Удобное управление и умные детали",
+          m4_1_t: "Боковая панель",
+          m4_1_s: "Без батареек",
+          m4_2_t: "Датчик посадки",
+          m4_2_s: "Защита от случайного пуска",
+          m4_3_t: "Тихий микролифт",
+          m4_3_s: "Плавное опускание крышки",
+          m4_4_t: "LED-подсветка",
+          m4_4_s: "Мягкий ночной свет",
+
+          s5_title: "Фильтр от накипи и 5 ступеней защиты",
+          m5_1_t: "Фильтр в подарок",
+          m5_1_s: "Защита от жёсткой воды",
+          m5_2_t: "Влагозащита IPX4",
+          m5_2_s: "Защита от брызг воды",
+          m5_3_t: "УЗО и термозащита",
+          m5_3_s: "Защита от утечки и перегрева",
+          m5_4_t: "Давление 0.08–0.8 Mpa",
+          m5_4_s: "Работает при слабом напоре",
+
+          s6_title: "Быстрый монтаж и 6 лет гарантии",
+          m6_1_t: "510 / 480 мм",
+          m6_1_s: "Стандарт и короткая",
+          m6_3_t: "1 + 6 лет",
+          m6_3_s: "Полная и сервис",
+          m6_4_t: "Монтаж за 30 мин",
+          m6_4_s: "Оплата при доставке",
+          s6_pay: "Без предоплаты",
+          cta: "WhatsApp · Проверить совместимость",
+          wa_msg: "Здравствуйте! Интересует умная крышка-биде. Отправляю фото унитаза для проверки."
+        },
+        en: {
+          s1_tag: "YEREVAN WINTER UPGRADE",
+          s1_title: "Smart Heated Bidet Seat",
+          m1_1_t: "Heated Seat & Water",
+          m1_1_s: "Instant 40°C Comfort",
+          m1_2_t: "Warm Air Dryer",
+          m1_2_s: "Hands-Free 4-Level Dry",
+          m1_3_t: "Healthier Than Paper",
+          m1_3_s: "Gentle Hygienic Water Wash",
+          m1_4_t: "Save 80% Toilet Paper",
+          m1_4_s: "Eco & Pipe-Friendly",
+          s1_price_note: "Installation Included",
+          swipe: "↓ Swipe down",
+
+          s2_title: "Instant Heating & Dual LCD Screen",
+          m2_1_t: "Dual LCD Display",
+          m2_1_s: "Real-time Water & Seat °C",
+          m2_2_t: "4-Level Seat Heat",
+          m2_2_s: "Room Temp – 40°C",
+          m2_3_t: "4-Level Water Heat",
+          m2_3_s: "Endless Warm Flow",
+          m2_4_t: "ECO Saver Mode",
+          m2_4_s: "Smart Power Saving",
+
+          s3_title: "6 Wash Modes & Self-Clean Nozzle",
+          m3_1_t: "Rear & Feminine",
+          m3_1_s: "Dual Dedicated Streams",
+          m3_2_t: "Kids & 1-Tap Auto",
+          m3_2_s: "Full Wash + Dry Cycle",
+          m3_3_t: "Oscillating & Turbo",
+          m3_3_s: "4-Level Water Pressure",
+          m3_4_t: "Self-Clean Nozzle",
+          m3_4_s: "Antibacterial Seat & Wand",
+
+          s4_title: "Effortless Control & Smart Sensors",
+          m4_1_t: "Built-In Side Panel",
+          m4_1_s: "No Batteries Needed",
+          m4_2_t: "Smart Seat Sensor",
+          m4_2_s: "Prevents Accidental Spray",
+          m4_3_t: "Silent Soft-Close",
+          m4_3_s: "Damped Lid & Seat Ring",
+          m4_4_t: "LED Night Light",
+          m4_4_s: "Soft Warm Glow",
+
+          s5_title: "Anti-Scale Filter & 5-Layer Safety",
+          m5_1_t: "Free Anti-Scale Filter",
+          m5_1_s: "Built for Yerevan Hard Water",
+          m5_2_t: "IPX4 Waterproof",
+          m5_2_s: "Splash-Proof Body",
+          m5_3_t: "Leakage & Heat Guard",
+          m5_3_s: "RCD Plug + Thermal Fuse",
+          m5_4_t: "0.08–0.8 Mpa Pressure",
+          m5_4_s: "Works on Low Water Pressure",
+
+          s6_title: "Easy Fit & 6-Year Warranty",
+          m6_1_t: "510 / 480mm",
+          m6_1_s: "Standard & Compact",
+          m6_3_t: "1 + 6 Years",
+          m6_3_s: "Full + Service Plan",
+          m6_4_t: "30-Min Clean Install",
+          m6_4_s: "Pay on Delivery",
+          s6_pay: "No Prepayment Required",
+          cta: "WhatsApp · Check Toilet Fit",
+          wa_msg: "Hi! I'm interested in the Smart Bidet Seat. Sending a photo of my toilet to check fit."
+        }
+      };
+
+      function setLang(lang) {
+        if (!dict[lang]) return;
+        document.documentElement.lang = lang;
+        var btns = document.querySelectorAll(".lang-btn");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-lang") === lang);
+        }
+        var els = document.querySelectorAll("[data-i18n]");
+        for (var j = 0; j < els.length; j++) {
+          var key = els[j].getAttribute("data-i18n");
+          if (dict[lang][key]) els[j].textContent = dict[lang][key];
+        }
+        var wa = document.getElementById("wa-link");
+        if (wa) {
+          wa.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(dict[lang].wa_msg);
+        }
+      }
+
+      /* Global click delegation for language buttons and pagination dots */
+      document.addEventListener("click", function (e) {
+        var langBtn = e.target.closest ? e.target.closest(".lang-btn") : null;
+        if (langBtn) {
+          e.preventDefault();
+          setLang(langBtn.getAttribute("data-lang"));
+          return;
+        }
+        var dotBtn = e.target.closest ? e.target.closest(".dot") : null;
+        if (dotBtn) {
+          var idx = Number(dotBtn.getAttribute("data-slide"));
+          var slides = document.querySelectorAll(".slide");
+          if (slides[idx]) slides[idx].scrollIntoView({ behavior: "smooth" });
+        }
+      });
+
+      /* Image fallback from .jpg to .png */
+      var imgs = document.querySelectorAll(".visual-box img");
+      for (var k = 0; k < imgs.length; k++) {
+        (function (img) {
+          img.addEventListener("error", function () {
+            if (!img.dataset.triedPng) {
+              img.dataset.triedPng = "1";
+              img.src = img.getAttribute("data-base") + ".png";
+            } else {
+              img.parentElement.classList.add("no-img");
+            }
+          });
+        })(imgs[k]);
+      }
+
+      /* Sync active dot on scroll */
+      var scroller = document.getElementById("scroller");
+      var slides = document.querySelectorAll(".slide");
+      var dots = document.querySelectorAll(".dot");
+
+      if ("IntersectionObserver" in window && scroller) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var activeIdx = Number(entry.target.getAttribute("data-index"));
+              for (var m = 0; m < dots.length; m++) {
+                dots[m].classList.toggle("active", m === activeIdx);
+              }
+            }
+          });
+        }, { root: scroller, threshold: 0.6 });
+
+        for (var n = 0; n < slides.length; n++) {
+          observer.observe(slides[n]);
+        }
+      }
+
+      setLang("hy");
+    })();
+  </script>
+</body>
+</html>
