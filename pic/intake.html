@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fit & Plumbing Check — Yerevan</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fdf6f3; color: #2e2022; padding: 18px; }
+    .box { max-width: 560px; margin: 0 auto; background: #fff; border: 1px solid rgba(190,105,118,0.22); border-radius: 18px; padding: 18px; }
+    h1 { font-size: 20px; margin-bottom: 6px; }
+    p { font-size: 13px; color: #6e595c; margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 4px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #dcc7cb; font-size: 14px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .preview { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .preview img { width: 88px; height: 88px; object-fit: cover; border-radius: 10px; border: 1px solid #eee; }
+    button { margin-top: 14px; width: 100%; padding: 12px; border: none; border-radius: 12px; background: #16a34a; color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .tip { margin-top: 10px; font-size: 12px; color: #6e595c; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Toilet & Plumbing Fit Check</h1>
+    <p>Fill basic info, select your photos (toilet shape, 220V outlet, valve/rust check), then send to WhatsApp/Telegram and attach the photos.</p>
+    <form id="f">
+      <div class="row">
+        <div><label>District / Street (Երևան)</label><input id="addr" required placeholder="e.g. Kentron / Komitas" /></div>
+        <div><label>Phone / WhatsApp</label><input id="phone" required placeholder="+374 ..." /></div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Toilet Type</label>
+          <select id="type">
+            <option value="Floor Standard (510mm)">Floor Standard (510mm)</option>
+            <option value="Floor Compact (480mm)">Floor Compact (480mm)</option>
+            <option value="Wall-Hung (Concealed)">Wall-Hung (Concealed)</option>
+          </select>
+        </div>
+        <div>
+          <label>220V Outlet Nearby?</label>
+          <select id="outlet">
+            <option value="Yes (EU 220V)">Yes (EU 220V)</option>
+            <option value="No / Need check">No / Need check</option>
+          </select>
+        </div>
+      </div>
+      <label>Valve & Fitting Rust Status</label>
+      <select id="rust">
+        <option value="Clean / No rust">Clean / No rust</option>
+        <option value="Slight rust / Scale">Slight rust / Scale</option>
+        <option value="Heavy rust / Hidden">Heavy rust / Hidden</option>
+      </select>
+      <label>Photos (Toilet, Outlet, Valve/Rust)</label>
+      <input id="photos" type="file" accept="image/*" multiple />
+      <div class="preview" id="preview"></div>
+      <label>Notes / Partner Code</label>
+      <textarea id="note" rows="2" placeholder="Optional..."></textarea>
+      <button type="submit">Generate Message & Open Chat</button>
+      <div class="tip">Tip: Browser links cannot auto-attach local files; after chat opens, attach the 3 photos from your gallery. Also see <a href="./FAQ.html">FAQ.html</a>.</div>
+    </form>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const wa = (params.get("wa") || "37495839992").replace(/\D/g, "");
+    const groupUrl = params.get("group") || "";
+    const shop = params.get("shop") || "";
+    document.getElementById("photos").addEventListener("change", (e) => {
+      const p = document.getElementById("preview"); p.innerHTML = "";
+      [...e.target.files].slice(0, 4).forEach(file => {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        p.appendChild(img);
+      });
+    });
+    document.getElementById("f").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg = [
+        shop ? `[Partner: ${shop}]` : "[Direct Check]",
+        `Address: ${addr.value}`,
+        `Phone: ${phone.value}`,
+        `Toilet: ${type.value}`,
+        `Outlet: ${outlet.value}`,
+        `Rust/Valve: ${rust.value}`,
+        note.value ? `Note: ${note.value}` : ""
+      ].filter(Boolean).join("\n");
+      navigator.clipboard?.writeText(msg).catch(() => {});
+      const target = groupUrl || `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
+      window.open(target, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
