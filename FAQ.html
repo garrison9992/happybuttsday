@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — Smart Bidet Seat · Yerevan</title>
+  <style>
+    :root {
+      --bg: #fdf6f3; --card: #ffffff; --text: #2e2022; --muted: #6e595c;
+      --accent: #c95b6b; --border: rgba(190,105,118,0.2); --green: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Armenian", sans-serif;
+      background: linear-gradient(165deg, #fffdf9, var(--bg));
+      color: var(--text); padding: 18px 16px 48px; line-height: 1.5;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 15px; }
+    .lang-switch { display: flex; gap: 4px; background: #fff; border: 1px solid var(--border); padding: 3px; border-radius: 999px; }
+    .lang-btn { border: none; background: transparent; padding: 5px 12px; border-radius: 999px; font-weight: 700; cursor: pointer; color: var(--muted); }
+    .lang-btn.active { background: var(--accent); color: #fff; }
+    .banner { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .banner-tag { font-size: 12px; color: var(--accent); font-weight: 700; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 13px; border: 1px solid var(--border); color: var(--text); background: #fff; }
+    .btn.primary { background: var(--green); color: #fff; border-color: transparent; }
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; }
+    .faq-q { font-weight: 800; font-size: 15px; margin-bottom: 6px; color: var(--text); }
+    .faq-a { font-size: 14px; color: var(--muted); }
+    .note { margin-top: 14px; font-size: 12px; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">SMART BIDET · EVN — FAQ</div>
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="hy">HY</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <div class="banner">
+      <div>
+        <div class="banner-tag" id="partner-label">Yerevan Direct & Partner Desk</div>
+        <h1 style="font-size:20px;margin-top:2px;" id="page-title">Հաճախ տրվող հարցեր (FAQ)</h1>
+      </div>
+      <div class="actions">
+        <a class="btn" href="./index.html" id="back-home">← Product</a>
+        <a class="btn primary" href="./intake.html" id="go-intake">Photo Check</a>
+        <a class="btn" id="chat-link" href="#" target="_blank" rel="noopener">Chat</a>
+      </div>
+    </div>
+
+    <div id="faq-list"></div>
+    <p class="note" id="foot-note">1 free filter included on delivery · Replace every 6 months · Pay after on-site inspection</p>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const shop = params.get("shop") || "";
+    const groupUrl = params.get("group") || "";
+    const wa = (params.get("wa") || "37400000000").replace(/\D/g, "");
+    const tg = params.get("tg") || "";
+
+    const data = {
+      hy: {
+        title: "Հաճախ տրվող հարցեր (FAQ)",
+        back: "← Գլխավոր",
+        intake: "Նկարով ստուգում",
+        chat: groupUrl ? "Խմբային չաթ" : "WhatsApp",
+        partner: shop ? ("Գործընկեր կետ՝ " + shop) : "Երևանի սպասարկում",
+        foot: "Նվեր՝ 1 ֆիլտր տեղադրման պահին · Փոխել 6 ամիսը մեկ · Վճարում՝ տեղում ստուգելուց հետո",
+        items: [
+          ["Ինչպե՞ս է կատարվում վճարումը։", "Առանց կանխավճարի։ Նախ ստուգում ենք չափսերն ու միացումը տեղում, վճարումից հետո կատարում ենք անվճար տեղադրում։ Անձնական փորձարկում մինչև վճարումը չի կիրառվում՝ հիգիենայի նկատառումներից։"],
+          ["Հարմար է՞ պատին ամրացվող (ինստալյացիայով) զուգարանակոնքին։", "Հիմնականում նախատեսված է 510/480 մմ ստանդարտ և կարճ հատակի մոդելների համար։ Եթե փականն ու վարդակը ամբողջությամբ թաքնված են պատի մեջ, նախ պետք է ուղարկել լուսանկար՝ համատեղելիությունը գնահատելու համար։"],
+          ["Ի՞նչ պետք է լինի լոգարանում։", "220V EU վարդակ անվտանգ հեռավորության վրա և ջրի փական (0.08–0.8 Mpa)։ Եթե խողովակի միացումը ժանգոտած է, տեղադրումից առաջ կարող է պահանջվել փոխարինում։"],
+          ["Ֆիլտրի մասին՝ մշտապե՞ս անվճար է։", "Ոչ։ Տրվում է 1 նվեր հականստվածք ֆիլտր Երևանի կոշտ ջրի համար։ Հետագայում խորհուրդ է տրվում փոխել յուրաքանչյուր 6 ամիսը մեկ՝ որպես սպառվող նյութ։"],
+          ["Ի՞նչ երաշխիք կա։", "Ապահովում ենք տեղական պահեստամասերի աջակցություն Երևանում և արագ փոխարինում տեղում՝ ըստ երաշխիքային պայմանների (չի ներառում կրաքարի կամ սխալ միացման հետևանքով առաջացած վնասները)։"]
+        ]
+      },
+      ru: {
+        title: "Частые вопросы (FAQ)",
+        back: "← Главная",
+        intake: "Проверка по фото",
+        chat: groupUrl ? "Чат группы" : "WhatsApp",
+        partner: shop ? ("Точка партнёра: " + shop) : "Сервис в Ереване",
+        foot: "1 фильтр в подарок при установке · Замена раз в 6 мес. · Оплата после осмотра на месте",
+        items: [
+          ["Как проходит оплата?", "Без предоплаты. Сначала сверяем размеры и подключение на месте; после оплаты выполняем бесплатную установку. Личная примерка до оплаты не предусмотрена по гигиеническим причинам."],
+          ["Подойдёт ли на подвесной унитаз?", "В первую очередь модель рассчитана на напольные чаши 510/480 мм. Если кран и розетка полностью зашиты в стену, сначала пришлите фото для оценки."],
+          ["Что нужно в санузле?", "Розетка 220V EU на безопасном расстоянии и запорный кран (0.08–0.8 Mpa). Если резьба или фитинг заржавели, перед монтажом нужна замена."],
+          ["Фильтр бесплатный навсегда?", "Нет. В комплекте 1 фильтр от накипи в подарок для воды Еревана; далее это расходник, который рекомендуется менять каждые 6 месяцев."],
+          ["Как устроен сервис и гарантия?", "Поддерживаем локальные запчасти в Ереване и быструю замену на месте в рамках условий гарантии (не покрывает ущерб от накипи или некорректного подключения)."]
+        ]
+      },
+      en: {
+        title: "Frequently Asked Questions (FAQ)",
+        back: "← Showcase",
+        intake: "Photo Check",
+        chat: groupUrl ? "Group Chat" : "WhatsApp",
+        partner: shop ? ("Partner Desk: " + shop) : "Yerevan Service",
+        foot: "1 free filter included on delivery · Replace every 6 months · Pay after on-site inspection",
+        items: [
+          ["How does payment work?", "No prepayment. We verify fit and connections on site, collect payment, then complete free installation. Personal trials prior to payment are not offered for hygiene reasons."],
+          ["Does it fit wall-hung toilets?", "Primarily designed for 510/480mm floor bowls. If valves and power are sealed inside the wall, send photos first so we can check feasibility."],
+          ["What bathroom setup is required?", "A 220V EU outlet at a safe distance and a working shut-off valve (0.08–0.8 Mpa). Rusted fittings should be replaced before installation."],
+          ["Is the filter free forever?", "No. 1 anti-scale filter is included free for Yerevan hard water; ongoing replacements every 6 months are consumables."],
+          ["How does warranty & service work?", "Local spare parts in Yerevan and fast on-site swaps under warranty terms (excludes scale buildup or improper wiring/plumbing)."]
+        ]
+      }
+    };
+
+    function render(lang) {
+      const d = data[lang] || data.hy;
+      document.documentElement.lang = lang;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.getElementById("page-title").textContent = d.title;
+      document.getElementById("back-home").textContent = d.back;
+      document.getElementById("go-intake").textContent = d.intake;
+      document.getElementById("chat-link").textContent = d.chat;
+      document.getElementById("partner-label").textContent = d.partner;
+      document.getElementById("foot-note").textContent = d.foot;
+      const targetUrl = groupUrl || (tg ? ("https://t.me/" + tg.replace(/^@/, "")) : ("https://wa.me/" + wa));
+      document.getElementById("chat-link").href = targetUrl;
+      document.getElementById("faq-list").innerHTML = d.items.map(([q, a]) =>
+        `<div class="faq-item"><div class="faq-q">${q}</div><div class="faq-a">${a}</div></div>`
+      ).join("");
+    }
+    document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => render(b.dataset.lang)));
+    render("hy");
+  </script>
+</body>
+</html>

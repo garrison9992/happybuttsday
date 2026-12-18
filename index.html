@@ -102,22 +102,25 @@
       right: 0;
       z-index: 9999;
       height: 50px;
-      padding: 0 16px;
+      padding: 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       background: linear-gradient(to bottom, rgba(255, 253, 249, 0.96) 65%, rgba(255, 253, 249, 0));
     }
 
     .brand {
       font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.05em;
+      font-size: 13.5px;
+      letter-spacing: 0.04em;
       color: var(--text);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       user-select: none;
+      white-space: nowrap;
+      min-width: 0;
     }
 
     .brand-dot {
@@ -126,6 +129,59 @@
       border-radius: 50%;
       background: linear-gradient(135deg, #f472b6, #f59e0b);
       box-shadow: 0 0 10px rgba(201, 91, 107, 0.40);
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    /* Floating pill FAQ link matching language switcher */
+    .faq-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(201, 91, 107, 0.28);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      box-shadow: 0 2px 10px rgba(140, 82, 88, 0.08);
+      touch-action: manipulation;
+      user-select: none;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .faq-pill:active {
+      transform: scale(0.96);
+    }
+
+    .faq-pill:hover {
+      background: var(--accent-soft);
+    }
+
+    .faq-pill-icon {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
     }
 
     .lang-switch {
@@ -144,7 +200,7 @@
       color: var(--muted);
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
       touch-action: manipulation;
@@ -156,6 +212,33 @@
       background: var(--accent);
       color: #ffffff;
       box-shadow: 0 2px 8px rgba(201, 91, 107, 0.28);
+    }
+
+    @media (max-width: 390px) {
+      header {
+        padding: 0 10px;
+        gap: 6px;
+      }
+      .brand {
+        font-size: 12px;
+        letter-spacing: 0.02em;
+        gap: 5px;
+      }
+      .header-actions {
+        gap: 5px;
+      }
+      .faq-pill {
+        height: 28px;
+        padding: 0 9px;
+        font-size: 11px;
+      }
+      .faq-pill-icon {
+        display: none;
+      }
+      .lang-btn {
+        font-size: 11px;
+        padding: 4px 8px;
+      }
     }
 
     /* Right-side pagination dots */
@@ -245,7 +328,7 @@
       align-items: center;
       justify-content: space-between;
       text-align: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .step-tag {
@@ -420,7 +503,7 @@
       flex-shrink: 0;
     }
 
-    /* 2x2 grid with tight inner spacing and bold icon presence */
+    /* 2x2 grid with tight inner spacing and tappable zoomable mini cards */
     .mini-grid {
       width: 100%;
       flex: 1;
@@ -431,10 +514,11 @@
     }
 
     .mini-card {
+      position: relative;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 15px;
-      padding: 7px 9px;
+      padding: 7px 18px 7px 9px;
       display: flex;
       flex-direction: row;
       align-items: center;
@@ -442,6 +526,45 @@
       text-align: left;
       gap: 9px;
       box-shadow: 0 5px 14px rgba(145, 78, 88, 0.05);
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    /* Subtle corner expand icon hinting the card pops up when tapped */
+    .mini-card::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 11px;
+      height: 11px;
+      opacity: 0.48;
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23c95b6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 2h4v4M14 2L9.5 6.5M6 14H2v-4M2 14l4.5-4.5'/%3E%3C/svg%3E");
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .mini-card:hover {
+      border-color: rgba(201, 91, 107, 0.36);
+      box-shadow: 0 8px 18px rgba(145, 78, 88, 0.10);
+    }
+
+    .mini-card:hover::after {
+      opacity: 0.92;
+      transform: scale(1.1);
+    }
+
+    .mini-card:active {
+      transform: scale(0.97);
+    }
+
+    .mini-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .mini-text {
@@ -483,17 +606,27 @@
       color: var(--muted);
     }
 
+    .slide-note {
+      width: 100%;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
     .cta-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 11px 18px;
+      padding: 10px 18px;
       border-radius: 14px;
       background: var(--green);
       color: #ffffff;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       text-decoration: none;
       box-shadow: 0 10px 24px rgba(22, 163, 74, 0.24);
@@ -504,6 +637,28 @@
 
     .cta-btn:active {
       transform: scale(0.98);
+    }
+
+    /* Subtle secondary FAQ text link below final WhatsApp button */
+    .faq-bottom-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 2px 10px;
+      border-radius: 999px;
+      touch-action: manipulation;
+      flex-shrink: 0;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .faq-bottom-link:hover {
+      background: var(--accent-soft);
     }
 
     .swipe-hint {
@@ -521,6 +676,271 @@
       50% { transform: translateY(3px); }
     }
 
+    /* ===========================
+       Floating Zoomable Card Carousel Modal
+       =========================== */
+    .card-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0 26px;
+      background: rgba(38, 22, 26, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    .card-modal.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-topbar {
+      width: 100%;
+      max-width: 440px;
+      padding: 0 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .modal-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 8px 20px rgba(24, 12, 16, 0.18);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      max-width: calc(100% - 56px);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .modal-counter {
+      color: var(--text);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .modal-close {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 91, 107, 0.24);
+      background: rgba(255, 253, 249, 0.98);
+      color: var(--text);
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(24, 12, 16, 0.26);
+      touch-action: manipulation;
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .modal-close:hover {
+      background: #fff1f3;
+      color: var(--accent);
+    }
+
+    .modal-close:active {
+      transform: scale(0.92);
+    }
+
+    .modal-carousel-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-track {
+      width: 100%;
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x;
+    }
+
+    .modal-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .modal-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px 22px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      min-height: 295px;
+      background: linear-gradient(175deg, #ffffff 0%, #fffaf7 100%);
+      border: 1.5px solid rgba(201, 91, 107, 0.28);
+      border-radius: 26px;
+      padding: 36px 26px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+      box-shadow:
+        0 28px 65px rgba(30, 14, 18, 0.34),
+        0 10px 24px rgba(201, 91, 107, 0.16);
+      transform: translateY(18px) scale(0.92);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-modal.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-pic {
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #ffeef1 0%, #fde8d2 100%);
+      border: 1.5px solid rgba(201, 91, 107, 0.22);
+      box-shadow: 0 12px 26px rgba(201, 91, 107, 0.14);
+      flex-shrink: 0;
+    }
+
+    .modal-pic svg {
+      width: 62px;
+      height: 62px;
+    }
+
+    .modal-title {
+      font-size: clamp(21px, 5.6vw, 24px);
+      font-weight: 800;
+      line-height: 1.28;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .modal-sub {
+      font-size: clamp(16px, 4.3vw, 18px);
+      font-weight: 500;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    .modal-extra-note {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-text);
+      background: var(--gold-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    .modal-nav {
+      display: none;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 91, 107, 0.24);
+      background: rgba(255, 253, 249, 0.96);
+      color: var(--text);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(24, 12, 16, 0.22);
+      transition: transform 0.15s ease, opacity 0.18s ease, background 0.16s ease;
+    }
+
+    .modal-nav.prev { left: 14px; }
+    .modal-nav.next { right: 14px; }
+    .modal-nav:hover { background: #fff1f3; color: var(--accent); }
+    .modal-nav:active { transform: translateY(-50%) scale(0.92); }
+    .modal-nav:disabled { opacity: 0.35; cursor: default; }
+
+    .modal-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .modal-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .modal-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 253, 249, 0.44);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .modal-dot.active {
+      width: 24px;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-hint {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 250, 246, 0.90);
+      letter-spacing: 0.02em;
+      text-align: center;
+      padding: 0 18px;
+    }
+
     /* 0.618 : 0.382 Golden Ratio Split on Tablet Landscape & Desktop */
     @media (min-width: 768px) {
       header {
@@ -532,9 +952,15 @@
         font-size: 15px;
       }
 
+      .faq-pill {
+        height: 33px;
+        padding: 0 14px;
+        font-size: 13px;
+      }
+
       .lang-btn {
         font-size: 13px;
-        padding: 6px 14px;
+        padding: 5px 13px;
       }
 
       .dots {
@@ -608,9 +1034,16 @@
         flex-direction: row;
         align-items: center;
         justify-content: flex-start;
-        padding: 10px 13px;
+        padding: 10px 26px 10px 13px;
         gap: 12px;
         border-radius: 16px;
+      }
+
+      .mini-card::after {
+        top: 10px;
+        right: 10px;
+        width: 13px;
+        height: 13px;
       }
 
       .mini-pic {
@@ -632,9 +1065,23 @@
         font-size: clamp(11.5px, 1.05vw, 13px);
       }
 
+      .slide-note {
+        text-align: left;
+        font-size: 12px;
+      }
+
       .cta-btn {
         padding: 13px 20px;
         font-size: 15px;
+      }
+
+      .faq-bottom-link {
+        font-size: 13px;
+        padding: 3px 2px;
+      }
+
+      .modal-nav {
+        display: inline-flex;
       }
     }
   </style>
@@ -667,10 +1114,16 @@
       <span class="brand-dot"></span>
       <span>SMART BIDET · EVN</span>
     </div>
-    <div class="lang-switch" id="lang-switch">
-      <button type="button" class="lang-btn active" data-lang="hy">HY</button>
-      <button type="button" class="lang-btn" data-lang="ru">RU</button>
-      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    <div class="header-actions">
+      <a class="faq-pill" href="FAQ.html" aria-label="FAQ">
+        <span class="faq-pill-icon">?</span>
+        <span>FAQ</span>
+      </a>
+      <div class="lang-switch" id="lang-switch">
+        <button type="button" class="lang-btn active" data-lang="hy">HY</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
     </div>
   </header>
 
@@ -701,7 +1154,7 @@
           </div>
           <div class="stage-pill">
             <span class="pill-main">??2,800 AMD</span>
-            <span class="pill-sub" data-i18n="s1_pill_sub">Առանց կանխավճարի · Անվճար տեղադրում</span>
+            <span class="pill-sub" data-i18n="s1_pill_sub">Անվճար տեղադրում</span>
           </div>
         </div>
 
@@ -822,7 +1275,7 @@
               </div>
               <div class="mini-text">
                 <div class="mini-title" data-i18n="mv_3_t">Ակնթարթային տաքացում</div>
-                <div class="mini-sub" data-i18n="mv_3_s">Առանց սպասելու</div>
+                <div class="mini-sub" data-i18n="mv_3_s">Տաք ջուր՝ վայրկյանների ընթացքում</div>
               </div>
             </div>
             <div class="mini-card">
@@ -853,7 +1306,7 @@
             </div>
           </div>
           <div class="stage-pill">
-            <span class="pill-sub" data-i18n="s2_pill">LCD էկրան · Ջուր և նստատեղ մինչև 40°C</span>
+            <span class="pill-sub" data-i18n="s2_pill">LCD էկրան* · Ջուր և նստատեղ մինչև 40°C</span>
           </div>
         </div>
 
@@ -871,7 +1324,7 @@
                 </svg>
               </div>
               <div class="mini-text">
-                <div class="mini-title" data-i18n="m2_1_t">Կրկնակի LCD էկրան</div>
+                <div class="mini-title" data-i18n="m2_1_t">Կրկնակի LCD էկրան*</div>
                 <div class="mini-sub" data-i18n="m2_1_s">Ջրի և նստատեղի °C</div>
               </div>
             </div>
@@ -884,7 +1337,7 @@
               </div>
               <div class="mini-text">
                 <div class="mini-title" data-i18n="m2_2_t">Նստատեղի 4 աստիճան</div>
-                <div class="mini-sub" data-i18n="m2_2_s">Սենյակային – 40°C</div>
+                <div class="mini-sub" data-i18n="m2_2_s">Սենյակային ~ 40°C</div>
               </div>
             </div>
             <div class="mini-card">
@@ -911,6 +1364,8 @@
               </div>
             </div>
           </div>
+
+          <div class="slide-note" data-i18n="s2_note">* Միայն Deluxe մոդելում</div>
         </div>
       </div>
     </section>
@@ -1028,7 +1483,7 @@
               </div>
               <div class="mini-text">
                 <div class="mini-title" data-i18n="m4_1_t">Կողային վահանակ</div>
-                <div class="mini-sub" data-i18n="m4_1_s">Պարզ և հասանելի</div>
+                <div class="mini-sub" data-i18n="m4_1_s">Միշտ պատրաստ, առանց մարտկոցի</div>
               </div>
             </div>
             <div class="mini-card">
@@ -1155,7 +1610,7 @@
       <div class="slide-inner">
         <div class="stage-left">
           <div class="visual-box">
-            <img src="pic/006.jpg" data-base="pic/001" alt="Fit Dimensions Silhouette" />
+            <img src="pic/006.jpg" data-base="pic/006" alt="Fit Dimensions Silhouette" />
             <span class="photo-badge left">510 / 480 mm</span>
             <span class="photo-badge right">220V EU</span>
             <div class="fallback-svg">
@@ -1165,7 +1620,7 @@
           </div>
           <div class="stage-pill">
             <span class="pill-main">??2,800 AMD</span>
-            <span class="pill-sub" data-i18n="s6_pill">Առանց կանխավճարի · Անվճար տեղադրում</span>
+            <span class="pill-sub" data-i18n="s6_pill">Անվճար տեղադրում</span>
           </div>
         </div>
 
@@ -1206,7 +1661,7 @@
               </div>
               <div class="mini-text">
                 <div class="mini-title" data-i18n="m6_3_t">Վճարում՝ տեղում ստուգելուց հետո</div>
-                <div class="mini-sub" data-i18n="m6_3_s">Առանց կանխավճարի · Անվճար տեղադրում</div>
+                <div class="mini-sub" data-i18n="m6_3_s">Անվճար տեղադրում՝ առանց թաքնված վճարների</div>
               </div>
             </div>
             <div class="mini-card">
@@ -1226,21 +1681,45 @@
           <a class="cta-btn" id="wa-link" href="https://wa.me/37495839992" target="_blank" rel="noopener">
             <span data-i18n="cta">WhatsApp · Ուղարկել զուգարանակոնքի լուսանկար</span>
           </a>
+          <a class="faq-bottom-link" href="FAQ.html" data-i18n="faq_link">Հաճախ տրվող հարցեր (FAQ) →</a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Floating Zoomable Card Carousel Modal -->
+  <div class="card-modal" id="card-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-topbar">
+      <div class="modal-meta">
+        <span class="modal-counter" id="modal-counter">1 / 4</span>
+        <span id="modal-tag"></span>
+      </div>
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">×</button>
+    </div>
+
+    <div class="modal-carousel-wrap">
+      <button type="button" class="modal-nav prev" id="modal-prev" aria-label="Previous card">‹</button>
+      <div class="modal-track" id="modal-track"></div>
+      <button type="button" class="modal-nav next" id="modal-next" aria-label="Next card">›</button>
+    </div>
+
+    <div class="modal-footer">
+      <div class="modal-dots" id="modal-dots"></div>
+      <div class="modal-hint" id="modal-hint">← Սահեցրեք քարտերը կամ սեղմեք × փակելու համար</div>
+    </div>
+  </div>
+
   <script>
     (function () {
-      // Replace with your Yerevan WhatsApp number (digits only, e.g. 37499123456)
+      // Yerevan WhatsApp number (digits only)
       var WHATSAPP_NUMBER = "37495839992";
+      var currentLang = "hy";
 
       var dict = {
         hy: {
           s1_tag: "ԵՐԵՎԱՆԻ ՁՄԵՌԱՅԻՆ ԹԱՐՄԱՑՈՒՄ",
           s1_title: "Խելացի տաքացվող բիդե նստատեղ",
-          s1_pill_sub: "Առանց կանխավճարի · Անվճար տեղադրում",
+          s1_pill_sub: "Անվճար տեղադրում",
           m1_1_t: "Տաք նստատեղ և ջուր",
           m1_1_s: "Ակնթարթային տաքացում 40°C",
           m1_2_t: "Տաք օդով չորացում",
@@ -1258,20 +1737,21 @@
           mv_2_t: "Պարզ 1 հպումով",
           mv_2_s: "Հարմար ողջ ընտանիքին",
           mv_3_t: "Ակնթարթային տաքացում",
-          mv_3_s: "Առանց սպասելու",
+          mv_3_s: "Տաք ջուր՝ վայրկյանների ընթացքում",
           mv_4_t: "Անաղմուկ աշխատանք",
           mv_4_s: "Միկրոլիֆտ կափարիչ",
 
-          s2_pill: "LCD էկրան · Ջուր և նստատեղ մինչև 40°C",
+          s2_pill: "LCD էկրան* · Ջուր և նստատեղ մինչև 40°C",
           s2_title: "Ակնթարթային տաքացում և LCD էկրան",
-          m2_1_t: "Կրկնակի LCD էկրան",
+          m2_1_t: "Կրկնակի LCD էկրան*",
           m2_1_s: "Ջրի և նստատեղի °C",
           m2_2_t: "Նստատեղի 4 աստիճան",
-          m2_2_s: "Սենյակային – 40°C",
+          m2_2_s: "Սենյակային ~ 40°C",
           m2_3_t: "Ջրի 4 աստիճան",
           m2_3_s: "Անսպառ տաք հոսք",
           m2_4_t: "ECO խնայող ռեժիմ",
           m2_4_s: "Ցածր էներգասպառում",
+          s2_note: "* Միայն Deluxe մոդելում",
 
           s3_pill: "Ինքնամաքրվող ծայրակալ · Հակաբակտերիալ",
           s3_title: "6 ռեժիմ լվացում և ինքնամաքրում",
@@ -1287,7 +1767,7 @@
           s4_pill: "Կողային վահանակ · Առանց մարտկոցի",
           s4_title: "Հարմար կառավարում և խելացի դետալներ",
           m4_1_t: "Կողային վահանակ",
-          m4_1_s: "Պարզ և հասանելի",
+          m4_1_s: "Միշտ պատրաստ, առանց մարտկոցի",
           m4_2_t: "Նստելու սենսոր",
           m4_2_s: "Պաշտպանություն սխալ սեղմումից",
           m4_3_t: "Անաղմուկ փակում",
@@ -1306,23 +1786,25 @@
           m5_4_t: "0.08–0.8 Mpa ճնշում",
           m5_4_s: "Աշխատում է ցածր ճնշմամբ",
 
-          s6_pill: "Առանց կանխավճարի · Անվճար տեղադրում",
+          s6_pill: "Անվճար տեղադրում",
           s6_title: "Արագ տեղադրում և տեղական սպասարկում",
           m6_1_t: "510 / 480 մմ",
           m6_1_s: "Ստանդարտ և կարճ մոդելներ",
           m6_2_t: "Պահեստամասեր Երևանում",
           m6_2_s: "Արագ փոխարինում տեղում",
           m6_3_t: "Վճարում՝ տեղում ստուգելուց հետո",
-          m6_3_s: "Առանց կանխավճարի · Անվճար տեղադրում",
+          m6_3_s: "Անվճար տեղադրում՝ առանց թաքնված վճարների",
           m6_4_t: "220V EU վարդակ",
           m6_4_s: "Առանց լրացուցիչ ադապտերի",
           cta: "WhatsApp · Ուղարկել զուգարանակոնքի լուսանկար",
+          faq_link: "Հաճախ տրվող հարցեր (FAQ) →",
+          modal_hint: "← Սահեցրեք քարտերը կամ սեղմեք × փակելու համար",
           wa_msg: "Բարև Ձեզ, հետաքրքրված եմ խելացի բիդե նստատեղով։ Կուղարկեմ զուգարանակոնքի լուսանկարը։"
         },
         ru: {
           s1_tag: "ЗИМНИЙ КОМФОРТ В ЕРЕВАНЕ",
           s1_title: "Умная крышка-биде с подогревом",
-          s1_pill_sub: "Без аванса · Бесплатный монтаж",
+          s1_pill_sub: "Бесплатный монтаж",
           m1_1_t: "Тёплое сиденье и вода",
           m1_1_s: "Мгновенный нагрев до 40°C",
           m1_2_t: "Сушка тёплым воздухом",
@@ -1340,20 +1822,21 @@
           mv_2_t: "Просто в 1 нажатие",
           mv_2_s: "Удобно для всей семьи",
           mv_3_t: "Мгновенный нагрев",
-          mv_3_s: "Без ожидания тёплой воды",
+          mv_3_s: "Тёплая вода за секунды",
           mv_4_t: "Тихая работа",
           mv_4_s: "Крышка с микролифтом",
 
-          s2_pill: "LCD-экран · Вода и сиденье до 40°C",
+          s2_pill: "LCD-экран* · Вода и сиденье до 40°C",
           s2_title: "Мгновенный нагрев и LCD-дисплей",
-          m2_1_t: "Двойной LCD-экран",
+          m2_1_t: "Двойной LCD-экран*",
           m2_1_s: "Температура воды и сиденья",
           m2_2_t: "4 уровня сиденья",
-          m2_2_s: "Комнатная – 40°C",
+          m2_2_s: "Комнатная ~ 40°C",
           m2_3_t: "4 уровня воды",
           m2_3_s: "Непрерывный тёплый поток",
           m2_4_t: "Режим ECO",
           m2_4_s: "Экономия электроэнергии",
+          s2_note: "* Только для модели Deluxe",
 
           s3_pill: "Самоочистка форсунки · Антибактериальный",
           s3_title: "6 режимов омывания и самоочистка",
@@ -1369,7 +1852,7 @@
           s4_pill: "Боковая панель · Без батареек",
           s4_title: "Удобное управление и умные детали",
           m4_1_t: "Боковая панель",
-          m4_1_s: "Простое управление рукой",
+          m4_1_s: "Всегда готова, без батареек",
           m4_2_t: "Датчик посадки",
           m4_2_s: "Защита от случайного пуска",
           m4_3_t: "Тихий микролифт",
@@ -1388,23 +1871,25 @@
           m5_4_t: "Давление 0.08–0.8 Mpa",
           m5_4_s: "Работает при слабом напоре",
 
-          s6_pill: "Без аванса · Бесплатный монтаж",
+          s6_pill: "Бесплатный монтаж",
           s6_title: "Быстрый монтаж и местный сервис",
           m6_1_t: "510 / 480 мм",
           m6_1_s: "Стандарт и короткая модель",
           m6_2_t: "Запчасти в Ереване",
           m6_2_s: "Быстрая замена на месте",
           m6_3_t: "Оплата после осмотра на месте",
-          m6_3_s: "Без аванса · Бесплатный монтаж",
+          m6_3_s: "Бесплатный монтаж без скрытых доплат",
           m6_4_t: "Вилка 220V EU",
           m6_4_s: "Подключение без переходников",
           cta: "WhatsApp · Проверить совместимость",
+          faq_link: "Частые вопросы (FAQ) →",
+          modal_hint: "← Листайте карточки или нажмите × чтобы закрыть",
           wa_msg: "Здравствуйте! Интересует умная крышка-биде. Отправляю фото унитаза для проверки."
         },
         en: {
           s1_tag: "YEREVAN WINTER UPGRADE",
           s1_title: "Smart Heated Bidet Seat",
-          s1_pill_sub: "No Prepayment · Free Installation",
+          s1_pill_sub: "Free Installation",
           m1_1_t: "Heated Seat & Water",
           m1_1_s: "Instant 40°C Comfort",
           m1_2_t: "Warm Air Dryer",
@@ -1422,20 +1907,21 @@
           mv_2_t: "1-Tap Simplicity",
           mv_2_s: "Easy for the Whole Family",
           mv_3_t: "Instant Heating",
-          mv_3_s: "Zero Wait for Warm Water",
+          mv_3_s: "Warm Water in Seconds",
           mv_4_t: "Quiet Operation",
           mv_4_s: "Soft-Close Damped Lid",
 
-          s2_pill: "Dual LCD · Water & Seat Up to 40°C",
+          s2_pill: "Dual LCD* · Water & Seat Up to 40°C",
           s2_title: "Instant Heating & Dual LCD Screen",
-          m2_1_t: "Dual LCD Display",
+          m2_1_t: "Dual LCD Display*",
           m2_1_s: "Real-time Water & Seat °C",
           m2_2_t: "4-Level Seat Heat",
-          m2_2_s: "Room Temp – 40°C",
+          m2_2_s: "Room Temp ~ 40°C",
           m2_3_t: "4-Level Water Heat",
           m2_3_s: "Endless Warm Flow",
           m2_4_t: "ECO Saver Mode",
           m2_4_s: "Smart Power Saving",
+          s2_note: "* Deluxe model only",
 
           s3_pill: "Self-Clean Nozzle · Antibacterial Seat",
           s3_title: "6 Wash Modes & Self-Clean Nozzle",
@@ -1451,7 +1937,7 @@
           s4_pill: "Built-In Side Panel · No Batteries",
           s4_title: "Effortless Control & Smart Sensors",
           m4_1_t: "Built-In Side Panel",
-          m4_1_s: "Always Ready, No Remote",
+          m4_1_s: "Always Ready, No Battery Needed",
           m4_2_t: "Smart Seat Sensor",
           m4_2_s: "Prevents Accidental Spray",
           m4_3_t: "Silent Soft-Close",
@@ -1470,23 +1956,28 @@
           m5_4_t: "0.08–0.8 Mpa Pressure",
           m5_4_s: "Works on Low Water Pressure",
 
-          s6_pill: "No Prepayment · Free Installation",
+          s6_pill: "Free Installation",
           s6_title: "Easy Fit & Local Yerevan Support",
           m6_1_t: "510 / 480mm",
           m6_1_s: "Standard & Compact Bowls",
           m6_2_t: "Local Parts in Yerevan",
           m6_2_s: "Fast On-Site Part Swap",
           m6_3_t: "Pay After On-Site Inspection",
-          m6_3_s: "No Prepayment · Free 30-Min Install",
+          m6_3_s: "Free Install without any hidden fees",
           m6_4_t: "220V EU Plug",
           m6_4_s: "Direct Fit, No Adapter Needed",
           cta: "WhatsApp · Check Toilet Fit",
+          faq_link: "Common Questions (FAQ) →",
+          modal_hint: "← Swipe cards or tap × to close",
           wa_msg: "Hi! I'm interested in the Smart Bidet Seat. Sending a photo of my toilet to check fit."
         }
       };
 
+      var modalHintEl = document.getElementById("modal-hint");
+
       function setLang(lang) {
         if (!dict[lang]) return;
+        currentLang = lang;
         document.documentElement.lang = lang;
         var btns = document.querySelectorAll(".lang-btn");
         for (var i = 0; i < btns.length; i++) {
@@ -1497,18 +1988,237 @@
           var key = els[j].getAttribute("data-i18n");
           if (dict[lang][key]) els[j].textContent = dict[lang][key];
         }
+        if (modalHintEl && dict[lang].modal_hint) {
+          modalHintEl.textContent = dict[lang].modal_hint;
+        }
         var wa = document.getElementById("wa-link");
         if (wa) {
           wa.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(dict[lang].wa_msg);
         }
       }
 
-      /* Global click delegation for language buttons and pagination dots */
+      /* ===========================
+         Floating Zoomable Card Carousel Modal Logic
+         =========================== */
+      var scroller = document.getElementById("scroller");
+      var cardModal = document.getElementById("card-modal");
+      var modalTrack = document.getElementById("modal-track");
+      var modalDots = document.getElementById("modal-dots");
+      var modalCounter = document.getElementById("modal-counter");
+      var modalTag = document.getElementById("modal-tag");
+      var modalClose = document.getElementById("modal-close");
+      var modalPrev = document.getElementById("modal-prev");
+      var modalNext = document.getElementById("modal-next");
+      var activeCardIdx = 0;
+      var totalModalCards = 0;
+      var scrollRaf = null;
+
+      function updateModalUI(idx) {
+        if (idx < 0) idx = 0;
+        if (idx >= totalModalCards) idx = totalModalCards - 1;
+        activeCardIdx = idx;
+
+        if (modalCounter) {
+          modalCounter.textContent = (idx + 1) + " / " + totalModalCards;
+        }
+        var dotItems = modalDots.querySelectorAll(".modal-dot");
+        for (var i = 0; i < dotItems.length; i++) {
+          dotItems[i].classList.toggle("active", i === idx);
+        }
+        if (modalPrev) modalPrev.disabled = (idx === 0);
+        if (modalNext) modalNext.disabled = (idx === totalModalCards - 1);
+      }
+
+      function scrollModalTo(idx, smooth) {
+        if (!modalTrack || idx < 0 || idx >= totalModalCards) return;
+        var w = modalTrack.clientWidth || window.innerWidth;
+        modalTrack.style.scrollBehavior = smooth ? "smooth" : "auto";
+        modalTrack.scrollLeft = idx * w;
+        if (!smooth) {
+          requestAnimationFrame(function () {
+            modalTrack.style.scrollBehavior = "smooth";
+          });
+        }
+        updateModalUI(idx);
+      }
+
+      function openCardModal(slideEl, startIdx) {
+        if (!slideEl || !cardModal || !modalTrack) return;
+        var cards = slideEl.querySelectorAll(".mini-card");
+        if (!cards.length) return;
+
+        var stepTagEl = slideEl.querySelector(".step-tag");
+        var slideNoteEl = slideEl.querySelector(".slide-note");
+        var slideNoteText = slideNoteEl ? slideNoteEl.textContent.trim() : "";
+
+        if (modalTag) {
+          modalTag.textContent = stepTagEl ? ("· " + stepTagEl.textContent.trim()) : "";
+        }
+
+        modalTrack.innerHTML = "";
+        modalDots.innerHTML = "";
+        totalModalCards = cards.length;
+
+        for (var i = 0; i < cards.length; i++) {
+          var card = cards[i];
+          var slideWrap = document.createElement("div");
+          slideWrap.className = "modal-slide";
+
+          var zoomed = document.createElement("div");
+          zoomed.className = "modal-card";
+
+          var srcSvg = card.querySelector(".mini-pic svg");
+          if (srcSvg) {
+            var picWrap = document.createElement("div");
+            picWrap.className = "modal-pic";
+            picWrap.appendChild(srcSvg.cloneNode(true));
+            zoomed.appendChild(picWrap);
+          }
+
+          var titleText = card.querySelector(".mini-title") ? card.querySelector(".mini-title").textContent : "";
+          var subText = card.querySelector(".mini-sub") ? card.querySelector(".mini-sub").textContent : "";
+
+          var tEl = document.createElement("div");
+          tEl.className = "modal-title";
+          tEl.textContent = titleText;
+          zoomed.appendChild(tEl);
+
+          var sEl = document.createElement("div");
+          sEl.className = "modal-sub";
+          sEl.textContent = subText;
+          zoomed.appendChild(sEl);
+
+          if (slideNoteText && titleText.indexOf("*") !== -1) {
+            var nEl = document.createElement("div");
+            nEl.className = "modal-extra-note";
+            nEl.textContent = slideNoteText;
+            zoomed.appendChild(nEl);
+          }
+
+          slideWrap.appendChild(zoomed);
+          modalTrack.appendChild(slideWrap);
+
+          var dotBtn = document.createElement("button");
+          dotBtn.type = "button";
+          dotBtn.className = "modal-dot";
+          dotBtn.setAttribute("data-m-idx", String(i));
+          dotBtn.setAttribute("aria-label", "Card " + (i + 1));
+          modalDots.appendChild(dotBtn);
+        }
+
+        if (modalHintEl && dict[currentLang] && dict[currentLang].modal_hint) {
+          modalHintEl.textContent = dict[currentLang].modal_hint;
+        }
+
+        if (scroller) scroller.style.overflowY = "hidden";
+        cardModal.classList.add("open");
+        cardModal.setAttribute("aria-hidden", "false");
+
+        requestAnimationFrame(function () {
+          scrollModalTo(startIdx, false);
+        });
+      }
+
+      function closeCardModal() {
+        if (!cardModal || !cardModal.classList.contains("open")) return;
+        cardModal.classList.remove("open");
+        cardModal.setAttribute("aria-hidden", "true");
+        if (scroller) scroller.style.overflowY = "";
+      }
+
+      /* Keyboard accessibility for mini-cards */
+      var allMiniCards = document.querySelectorAll(".mini-card");
+      for (var c = 0; c < allMiniCards.length; c++) {
+        allMiniCards[c].setAttribute("role", "button");
+        allMiniCards[c].setAttribute("tabindex", "0");
+      }
+
+      /* Sync dots and counter when swiping modal track */
+      if (modalTrack) {
+        modalTrack.addEventListener("scroll", function () {
+          if (scrollRaf) return;
+          scrollRaf = requestAnimationFrame(function () {
+            scrollRaf = null;
+            var w = modalTrack.clientWidth;
+            if (w > 0) {
+              var idx = Math.round(modalTrack.scrollLeft / w);
+              if (idx !== activeCardIdx) {
+                updateModalUI(idx);
+              }
+            }
+          });
+        }, { passive: true });
+      }
+
+      if (modalClose) {
+        modalClose.addEventListener("click", closeCardModal);
+      }
+
+      if (modalPrev) {
+        modalPrev.addEventListener("click", function (e) {
+          e.stopPropagation();
+          scrollModalTo(activeCardIdx - 1, true);
+        });
+      }
+
+      if (modalNext) {
+        modalNext.addEventListener("click", function (e) {
+          e.stopPropagation();
+          scrollModalTo(activeCardIdx + 1, true);
+        });
+      }
+
+      if (cardModal) {
+        cardModal.addEventListener("click", function (e) {
+          if (e.target === cardModal || e.target.classList.contains("modal-slide")) {
+            closeCardModal();
+          }
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (cardModal && cardModal.classList.contains("open")) {
+          if (e.key === "Escape") {
+            closeCardModal();
+          } else if (e.key === "ArrowLeft") {
+            scrollModalTo(activeCardIdx - 1, true);
+          } else if (e.key === "ArrowRight") {
+            scrollModalTo(activeCardIdx + 1, true);
+          }
+          return;
+        }
+        if ((e.key === "Enter" || e.key === " ") && document.activeElement && document.activeElement.classList.contains("mini-card")) {
+          e.preventDefault();
+          var card = document.activeElement;
+          var slideEl = card.closest(".slide");
+          if (slideEl) {
+            var siblings = Array.prototype.slice.call(slideEl.querySelectorAll(".mini-card"));
+            openCardModal(slideEl, siblings.indexOf(card));
+          }
+        }
+      });
+
+      /* Global click delegation for language buttons, pagination dots, mini-cards, and modal dots */
       document.addEventListener("click", function (e) {
         var langBtn = e.target.closest ? e.target.closest(".lang-btn") : null;
         if (langBtn) {
           e.preventDefault();
           setLang(langBtn.getAttribute("data-lang"));
+          return;
+        }
+        var modalDotBtn = e.target.closest ? e.target.closest(".modal-dot") : null;
+        if (modalDotBtn) {
+          scrollModalTo(Number(modalDotBtn.getAttribute("data-m-idx")), true);
+          return;
+        }
+        var miniCard = e.target.closest ? e.target.closest(".mini-card") : null;
+        if (miniCard) {
+          var parentSlide = miniCard.closest(".slide");
+          if (parentSlide) {
+            var cards = Array.prototype.slice.call(parentSlide.querySelectorAll(".mini-card"));
+            var cardIndex = cards.indexOf(miniCard);
+            openCardModal(parentSlide, cardIndex >= 0 ? cardIndex : 0);
+          }
           return;
         }
         var dotBtn = e.target.closest ? e.target.closest(".dot") : null;
@@ -1569,7 +2279,6 @@
       }
 
       /* Sync active dot and auto play/pause video when slide enters/leaves view */
-      var scroller = document.getElementById("scroller");
       var slides = document.querySelectorAll(".slide");
       var dots = document.querySelectorAll(".dot");
 
