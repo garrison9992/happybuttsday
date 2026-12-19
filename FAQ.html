@@ -3,89 +3,174 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FAQ — Smart Bidet Seat · Yerevan</title>
+  <title>FAQ — Smart Bidet Seat</title>
   <style>
-    :root {
-      --bg: #fdf6f3; --card: #ffffff; --text: #2e2022; --muted: #6e595c;
-      --accent: #c95b6b; --border: rgba(190,105,118,0.2); --green: #16a34a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Armenian", sans-serif;
-      background: linear-gradient(165deg, #fffdf9, var(--bg));
-      color: var(--text); padding: 18px 16px 48px; line-height: 1.5;
+      background: #fdf6f3;
+      color: #2e2022;
+      margin: 0;
+      padding: 16px;
+      line-height: 1.5;
     }
-    .wrap { max-width: 780px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .brand { font-weight: 800; font-size: 15px; }
-    .lang-switch { display: flex; gap: 4px; background: #fff; border: 1px solid var(--border); padding: 3px; border-radius: 999px; }
-    .lang-btn { border: none; background: transparent; padding: 5px 12px; border-radius: 999px; font-weight: 700; cursor: pointer; color: var(--muted); }
-    .lang-btn.active { background: var(--accent); color: #fff; }
-    .banner { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .banner-tag { font-size: 12px; color: var(--accent); font-weight: 700; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 13px; border: 1px solid var(--border); color: var(--text); background: #fff; }
-    .btn.primary { background: var(--green); color: #fff; border-color: transparent; }
-    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; }
-    .faq-q { font-weight: 800; font-size: 15px; margin-bottom: 6px; color: var(--text); }
-    .faq-a { font-size: 14px; color: var(--muted); }
+    .box {
+      max-width: 560px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid rgba(190,105,118,0.22);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(145, 78, 88, 0.06);
+    }
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: #fff7f8;
+      border: 1px solid rgba(201, 91, 107, 0.24);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #6e595c;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #c95b6b;
+      color: #fff;
+    }
+    .top-nav, .bottom-nav {
+      display: flex;
+      gap: 10px;
+    }
+    .top-nav {
+      margin-bottom: 14px;
+    }
+    .bottom-nav {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #f0e2e5;
+    }
+    .nav-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid rgba(201, 91, 107, 0.28);
+      background: #fff7f8;
+      color: #c95b6b;
+    }
+    .nav-btn:hover { background: #ffeef1; }
+    .nav-btn.primary {
+      background: #16a34a;
+      color: #fff;
+      border-color: transparent;
+    }
+    .nav-btn.primary:hover { background: #15803d; }
+    h1 { font-size: 20px; margin: 0 0 12px; }
+    .faq-item {
+      background: #fffdfb;
+      border: 1px solid rgba(190,105,118,0.18);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .faq-q { font-weight: 800; font-size: 15px; margin-bottom: 6px; color: #2e2022; }
+    .faq-a { font-size: 14px; color: #6e595c; }
     .faq-a p { margin: 0; }
     .faq-a p + p { margin-top: 10px; }
-    .note { margin-top: 14px; font-size: 12px; color: var(--muted); text-align: center; }
+    .chat-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      background: #fff7f8;
+      color: #c95b6b;
+      border: 1px solid rgba(201, 91, 107, 0.28);
+    }
+    .chat-btn:hover { background: #ffeef1; }
+    .note { margin-top: 12px; font-size: 12px; color: #6e595c; text-align: center; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">SMART BIDET · EVN — FAQ</div>
-      <div class="lang-switch">
-        <button class="lang-btn active" data-lang="hy">HY</button>
-        <button class="lang-btn" data-lang="ru">RU</button>
-        <button class="lang-btn" data-lang="en">EN</button>
-      </div>
-    </header>
-
-    <div class="banner">
-      <div>
-        <div class="banner-tag" id="partner-label">Yerevan Direct & Partner Desk</div>
-        <h1 style="font-size:20px;margin-top:2px;" id="page-title">Հաճախ տրվող հարցեր (FAQ)</h1>
-      </div>
-      <div class="actions">
-        <a class="btn" href="./index.html" id="back-home">← Product</a>
-        <a class="btn primary" href="./intake.html" id="go-intake">Photo Check</a>
-        <a class="btn" id="chat-link" href="#" target="_blank" rel="noopener">Chat</a>
+  <div class="box">
+    <div class="header-bar">
+      <div class="lang-switch" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="hy">HY</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
       </div>
     </div>
 
+    <nav class="top-nav" aria-label="Page navigation">
+      <a class="nav-btn" href="./index.html" id="top-home-link">← Գլխավոր</a>
+      <a class="nav-btn primary" href="./intake.html" id="top-intake-link">Ստուգել համատեղելիությունը</a>
+    </nav>
+
+    <h1 id="page-title">Հաճախ տրվող հարցեր (FAQ)</h1>
+
     <div id="faq-list"></div>
-    <p class="note" id="foot-note">1 free filter included on delivery · Replace every 6 months · Pay after on-site inspection</p>
+
+    <a class="chat-btn" id="chat-link" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <p class="note" id="foot-note">Նվեր՝ 1 ֆիլտր տեղադրման պահին · Փոխել 6 ամիսը մեկ · Վճարում՝ տեղում ստուգելուց հետո</p>
+
+    <nav class="bottom-nav" aria-label="Bottom page navigation">
+      <a class="nav-btn" href="./index.html" id="bot-home-link">← Գլխավոր</a>
+      <a class="nav-btn primary" href="./intake.html" id="bot-intake-link">Ստուգել համատեղելիությունը</a>
+    </nav>
   </div>
 
   <script>
     const DEFAULT_WA = "37495839992";
     const params = new URLSearchParams(location.search);
     const shop = (params.get("shop") || "").trim();
+    const refCode = (params.get("ref") || shop || "").trim();
     const groupUrl = (params.get("group") || "").trim();
     const rawWa = (params.get("wa") || "").replace(/\D/g, "");
     const wa = rawWa || DEFAULT_WA;
     const tg = (params.get("tg") || "").trim();
 
-    function withParams(href) {
+    function withParams(href, lang) {
       const url = new URL(href, location.href);
-      if (shop) url.searchParams.set("shop", shop);
+      if (refCode) url.searchParams.set("ref", refCode);
       if (rawWa) url.searchParams.set("wa", rawWa);
       if (groupUrl) url.searchParams.set("group", groupUrl);
       if (tg) url.searchParams.set("tg", tg);
+      url.searchParams.set("lang", lang);
       return url.toString();
     }
 
     const data = {
       hy: {
         title: "Հաճախ տրվող հարցեր (FAQ)",
-        back: "← Գլխավոր",
-        intake: "Նկարով ստուգում",
+        home: "← Գլխավոր",
+        intake: "Ստուգել համատեղելիությունը",
         chat: groupUrl ? "Խմբային չաթ" : "WhatsApp",
-        partner: shop ? ("Գործընկեր կետ՝ " + shop) : "Երևանի սպասարկում",
         foot: "Նվեր՝ 1 ֆիլտր տեղադրման պահին · Փոխել 6 ամիսը մեկ · Վճարում՝ տեղում ստուգելուց հետո",
         items: [
           ["Ինչպե՞ս է կատարվում վճարումը։", [
@@ -96,15 +181,14 @@
           ["Հարմար է՞ պատին ամրացվող (ինստալյացիայով) զուգարանակոնքին։", "Հիմնականում նախատեսված է 510/480 մմ ստանդարտ և կարճ հատակի մոդելների համար։ Եթե փականն ու վարդակը ամբողջությամբ թաքնված են պատի մեջ, նախ պետք է ուղարկել լուսանկար՝ համատեղելիությունը գնահատելու համար։"],
           ["Ի՞նչ պետք է լինի լոգարանում։", "220V EU վարդակ անվտանգ հեռավորության վրա և ջրի փական (0.08–0.8 Mpa)։ Եթե խողովակի միացումը ժանգոտած է, տեղադրումից առաջ կարող է պահանջվել փոխարինում։"],
           ["Ֆիլտրի մասին՝ մշտապե՞ս անվճար է։", "Ոչ։ Տրվում է 1 նվեր հականստվածք ֆիլտր Երևանի կոշտ ջրի համար։ Հետագայում խորհուրդ է տրվում փոխել յուրաքանչյուր 6 ամիսը մեկ՝ որպես սպառվող նյութ։"],
-          ["Ի՞նչ երաշխիք կա։", "Ապահովում ենք տեղական պահեստամասերի աջակցություն Երևանում և արագ փոխարինում տեղում՝ ըստ երաշխիքային պայմանների (չի ներառում կրաքարի կամ սխալ միացման հետևանքով առաջացած վնասները)։"]
+          ["Ի՞նչ երաշխիք կա։", "Ապահովում ենք տեղական պահեստամասերի աջակցություն և արագ փոխարինում տեղում՝ ըստ երաշխիքային պայմանների (չի ներառում կրաքարի կամ սխալ միացման հետևանքով առաջացած վնասները)։"]
         ]
       },
       ru: {
         title: "Частые вопросы (FAQ)",
-        back: "← Главная",
-        intake: "Проверка по фото",
+        home: "← Главная",
+        intake: "Проверить совместимость",
         chat: groupUrl ? "Чат группы" : "WhatsApp",
-        partner: shop ? ("Точка партнёра: " + shop) : "Сервис в Ереване",
         foot: "1 фильтр в подарок при установке · Замена раз в 6 мес. · Оплата после осмотра на месте",
         items: [
           ["Как проходит оплата?", [
@@ -114,16 +198,15 @@
           ]],
           ["Подойдёт ли на подвесной унитаз?", "В первую очередь модель рассчитана на напольные чаши 510/480 мм. Если кран и розетка полностью зашиты в стену, сначала пришлите фото для оценки."],
           ["Что нужно в санузле?", "Розетка 220V EU на безопасном расстоянии и запорный кран (0.08–0.8 Mpa). Если резьба или фитинг заржавели, перед монтажом нужна замена."],
-          ["Фильтр бесплатный навсегда?", "Нет. В комплекте 1 фильтр от накипи в подарок для воды Еревана; далее это расходник, который рекомендуется менять каждые 6 месяцев."],
-          ["Как устроен сервис и гарантия?", "Поддерживаем локальные запчасти в Ереване и быструю замену на месте в рамках условий гарантии (не покрывает ущерб от накипи или некорректного подключения)."]
+          ["Фильтр бесплатный навсегда?", "Нет. В комплекте 1 фильтр от накипи в подарок; далее это расходник, который рекомендуется менять каждые 6 месяцев."],
+          ["Как устроен сервис и гарантия?", "Поддерживаем локальные запчасти и быструю замену на месте в рамках условий гарантии (не покрывает ущерб от накипи или некорректного подключения)."]
         ]
       },
       en: {
         title: "Frequently Asked Questions (FAQ)",
-        back: "← Showcase",
-        intake: "Photo Check",
+        home: "← Home",
+        intake: "Check Fit",
         chat: groupUrl ? "Group Chat" : "WhatsApp",
-        partner: shop ? ("Partner Desk: " + shop) : "Yerevan Service",
         foot: "1 free filter included on delivery · Replace every 6 months · Pay after on-site inspection",
         items: [
           ["How does payment work?", [
@@ -133,8 +216,8 @@
           ]],
           ["Does it fit wall-hung toilets?", "Primarily designed for 510/480mm floor bowls. If valves and power are sealed inside the wall, send photos first so we can check feasibility."],
           ["What bathroom setup is required?", "A 220V EU outlet at a safe distance and a working shut-off valve (0.08–0.8 Mpa). Rusted fittings should be replaced before installation."],
-          ["Is the filter free forever?", "No. 1 anti-scale filter is included free for Yerevan hard water; ongoing replacements every 6 months are consumables."],
-          ["How does warranty & service work?", "Local spare parts in Yerevan and fast on-site swaps under warranty terms (excludes scale buildup or improper wiring/plumbing)."]
+          ["Is the filter free forever?", "No. 1 anti-scale filter is included free; ongoing replacements every 6 months are consumables."],
+          ["How does warranty & service work?", "Local spare parts and fast on-site swaps under warranty terms (excludes scale buildup or improper wiring/plumbing)."]
         ]
       }
     };
@@ -144,17 +227,24 @@
       document.documentElement.lang = lang;
       document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
       document.getElementById("page-title").textContent = d.title;
-      const backHome = document.getElementById("back-home");
-      const goIntake = document.getElementById("go-intake");
-      backHome.textContent = d.back;
-      backHome.href = withParams("./index.html");
-      goIntake.textContent = d.intake;
-      goIntake.href = withParams("./intake.html");
+
+      ["top-home-link", "bot-home-link"].forEach(id => {
+        const el = document.getElementById(id);
+        el.textContent = d.home;
+        el.href = withParams("./index.html", lang);
+      });
+
+      ["top-intake-link", "bot-intake-link"].forEach(id => {
+        const el = document.getElementById(id);
+        el.textContent = d.intake;
+        el.href = withParams("./intake.html", lang);
+      });
+
       document.getElementById("chat-link").textContent = d.chat;
-      document.getElementById("partner-label").textContent = d.partner;
       document.getElementById("foot-note").textContent = d.foot;
       const targetUrl = groupUrl || (tg ? ("https://t.me/" + tg.replace(/^@/, "")) : ("https://wa.me/" + wa));
       document.getElementById("chat-link").href = targetUrl;
+
       document.getElementById("faq-list").innerHTML = d.items.map(([q, a]) => {
         const body = Array.isArray(a)
           ? a.map(p => `<p>${p}</p>`).join("")
@@ -162,8 +252,10 @@
         return `<div class="faq-item"><div class="faq-q">${q}</div><div class="faq-a">${body}</div></div>`;
       }).join("");
     }
+
     document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => render(b.dataset.lang)));
-    render(params.get("lang") || "hy");
+    const initialLang = (params.get("lang") || "").toLowerCase();
+    render(data[initialLang] ? initialLang : "hy");
   </script>
 </body>
 </html>
