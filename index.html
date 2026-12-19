@@ -331,6 +331,39 @@
       gap: 6px;
     }
 
+    /* Slide 7 (index 6) fix: prevent long Armenian heading wrap from overlapping WhatsApp CTA */
+    section.slide[data-index="6"] .stage-left {
+      flex: 0.92;
+    }
+
+    section.slide[data-index="6"] .stage-right {
+      flex: 1.18;
+      min-height: 0;
+      gap: 5px;
+    }
+
+    section.slide[data-index="6"] .stage-right h2 {
+      font-size: clamp(16px, 4vw, 20px);
+      line-height: 1.15;
+    }
+
+    section.slide[data-index="6"] .mini-grid {
+      min-height: 0;
+      overflow: hidden;
+      gap: 5px;
+    }
+
+    section.slide[data-index="6"] .mini-card {
+      padding: 5px 14px 5px 8px;
+    }
+
+    section.slide[data-index="6"] .cta-btn {
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+      padding: 9px 14px;
+    }
+
     .step-tag {
       font-size: 11px;
       font-weight: 700;
@@ -1538,9 +1571,10 @@
         }, { root: scroller, threshold: 0.6 });
         for (var n = 0; n < slides.length; n++) observer.observe(slides[n]);
       }
+
       var params = new URLSearchParams(location.search);
       var rawWa = (params.get("wa") || "").replace(/\D/g, "");
-      var shop = (params.get("shop") || "").trim();
+      var refCode = (params.get("ref") || params.get("shop") || "").trim();
       var groupUrl = (params.get("group") || "").trim();
       var tg = (params.get("tg") || "").trim();
       if (rawWa) WHATSAPP_NUMBER = rawWa;
@@ -1552,7 +1586,7 @@
         if (!href) continue;
         if (href.indexOf("FAQ.html") !== -1 || href.indexOf("intake.html") !== -1) {
           var u = new URL(a.href, location.href);
-          if (shop) u.searchParams.set("shop", shop);
+          if (refCode) u.searchParams.set("ref", refCode);
           if (rawWa) u.searchParams.set("wa", rawWa);
           if (groupUrl) u.searchParams.set("group", groupUrl);
           if (tg) u.searchParams.set("tg", tg);

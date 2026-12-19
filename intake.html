@@ -53,7 +53,7 @@
       <label>Photos (Toilet, Outlet, Valve/Rust)</label>
       <input id="photos" type="file" accept="image/*" multiple />
       <div class="preview" id="preview"></div>
-      <label>Notes / Partner Code</label>
+      <label>Notes / Reference Code</label>
       <textarea id="note" rows="2" placeholder="Optional..."></textarea>
       <button type="submit">Generate Message & Open Chat</button>
       <div class="tip">Tip: Browser links cannot auto-attach local files; after chat opens, attach the 3 photos from your gallery. Also see <a href="./FAQ.html" id="faq-link">FAQ.html</a>.</div>
@@ -65,13 +65,13 @@
     const rawWa = (params.get("wa") || "").replace(/\D/g, "");
     const wa = rawWa || DEFAULT_WA;
     const groupUrl = (params.get("group") || "").trim();
-    const shop = (params.get("shop") || "").trim();
+    const refCode = (params.get("ref") || params.get("shop") || "").trim();
     const tg = (params.get("tg") || "").trim();
 
     const faqLink = document.getElementById("faq-link");
     if (faqLink) {
       const u = new URL(faqLink.href, location.href);
-      if (shop) u.searchParams.set("shop", shop);
+      if (refCode) u.searchParams.set("ref", refCode);
       if (rawWa) u.searchParams.set("wa", rawWa);
       if (groupUrl) u.searchParams.set("group", groupUrl);
       if (tg) u.searchParams.set("tg", tg);
@@ -89,7 +89,7 @@
     document.getElementById("f").addEventListener("submit", (e) => {
       e.preventDefault();
       const msg = [
-        shop ? `[Partner: ${shop}]` : "[Direct Check]",
+        refCode ? `[Ref: ${refCode}]` : "[Direct Check]",
         `Address: ${addr.value}`,
         `Phone: ${phone.value}`,
         `Toilet: ${type.value}`,
