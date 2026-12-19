@@ -56,14 +56,28 @@
       <label>Notes / Partner Code</label>
       <textarea id="note" rows="2" placeholder="Optional..."></textarea>
       <button type="submit">Generate Message & Open Chat</button>
-      <div class="tip">Tip: Browser links cannot auto-attach local files; after chat opens, attach the 3 photos from your gallery. Also see <a href="./FAQ.html">FAQ.html</a>.</div>
+      <div class="tip">Tip: Browser links cannot auto-attach local files; after chat opens, attach the 3 photos from your gallery. Also see <a href="./FAQ.html" id="faq-link">FAQ.html</a>.</div>
     </form>
   </div>
   <script>
+    const DEFAULT_WA = "37495839992";
     const params = new URLSearchParams(location.search);
-    const wa = (params.get("wa") || "37495839992").replace(/\D/g, "");
-    const groupUrl = params.get("group") || "";
-    const shop = params.get("shop") || "";
+    const rawWa = (params.get("wa") || "").replace(/\D/g, "");
+    const wa = rawWa || DEFAULT_WA;
+    const groupUrl = (params.get("group") || "").trim();
+    const shop = (params.get("shop") || "").trim();
+    const tg = (params.get("tg") || "").trim();
+
+    const faqLink = document.getElementById("faq-link");
+    if (faqLink) {
+      const u = new URL(faqLink.href, location.href);
+      if (shop) u.searchParams.set("shop", shop);
+      if (rawWa) u.searchParams.set("wa", rawWa);
+      if (groupUrl) u.searchParams.set("group", groupUrl);
+      if (tg) u.searchParams.set("tg", tg);
+      faqLink.href = u.toString();
+    }
+
     document.getElementById("photos").addEventListener("change", (e) => {
       const p = document.getElementById("preview"); p.innerHTML = "";
       [...e.target.files].slice(0, 4).forEach(file => {

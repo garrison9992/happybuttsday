@@ -1538,7 +1538,29 @@
         }, { root: scroller, threshold: 0.6 });
         for (var n = 0; n < slides.length; n++) observer.observe(slides[n]);
       }
-      setLang("hy");
+      var params = new URLSearchParams(location.search);
+      var rawWa = (params.get("wa") || "").replace(/\D/g, "");
+      var shop = (params.get("shop") || "").trim();
+      var groupUrl = (params.get("group") || "").trim();
+      var tg = (params.get("tg") || "").trim();
+      if (rawWa) WHATSAPP_NUMBER = rawWa;
+
+      var allLinks = document.querySelectorAll("a[href]");
+      for (var pIdx = 0; pIdx < allLinks.length; pIdx++) {
+        var a = allLinks[pIdx];
+        var href = a.getAttribute("href");
+        if (!href) continue;
+        if (href.indexOf("FAQ.html") !== -1 || href.indexOf("intake.html") !== -1) {
+          var u = new URL(a.href, location.href);
+          if (shop) u.searchParams.set("shop", shop);
+          if (rawWa) u.searchParams.set("wa", rawWa);
+          if (groupUrl) u.searchParams.set("group", groupUrl);
+          if (tg) u.searchParams.set("tg", tg);
+          a.href = u.toString();
+        }
+      }
+
+      setLang(params.get("lang") || "hy");
     })();
   </script>
 </body>

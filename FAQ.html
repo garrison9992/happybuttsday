@@ -62,11 +62,22 @@
   </div>
 
   <script>
+    const DEFAULT_WA = "37495839992";
     const params = new URLSearchParams(location.search);
-    const shop = params.get("shop") || "";
-    const groupUrl = params.get("group") || "";
-    const wa = (params.get("wa") || "37495839992").replace(/\D/g, "");
-    const tg = params.get("tg") || "";
+    const shop = (params.get("shop") || "").trim();
+    const groupUrl = (params.get("group") || "").trim();
+    const rawWa = (params.get("wa") || "").replace(/\D/g, "");
+    const wa = rawWa || DEFAULT_WA;
+    const tg = (params.get("tg") || "").trim();
+
+    function withParams(href) {
+      const url = new URL(href, location.href);
+      if (shop) url.searchParams.set("shop", shop);
+      if (rawWa) url.searchParams.set("wa", rawWa);
+      if (groupUrl) url.searchParams.set("group", groupUrl);
+      if (tg) url.searchParams.set("tg", tg);
+      return url.toString();
+    }
 
     const data = {
       hy: {
@@ -133,8 +144,12 @@
       document.documentElement.lang = lang;
       document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
       document.getElementById("page-title").textContent = d.title;
-      document.getElementById("back-home").textContent = d.back;
-      document.getElementById("go-intake").textContent = d.intake;
+      const backHome = document.getElementById("back-home");
+      const goIntake = document.getElementById("go-intake");
+      backHome.textContent = d.back;
+      backHome.href = withParams("./index.html");
+      goIntake.textContent = d.intake;
+      goIntake.href = withParams("./intake.html");
       document.getElementById("chat-link").textContent = d.chat;
       document.getElementById("partner-label").textContent = d.partner;
       document.getElementById("foot-note").textContent = d.foot;
@@ -148,7 +163,7 @@
       }).join("");
     }
     document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => render(b.dataset.lang)));
-    render("hy");
+    render(params.get("lang") || "hy");
   </script>
 </body>
 </html>
