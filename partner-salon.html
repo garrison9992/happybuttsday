@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner Guide — Beauty Spas & Salons</title>
+  <style>
+    :root {
+      --bg-top: #fffdf9;
+      --bg-mid: #fdf4f2;
+      --bg-bot: #f9ece8;
+      --card: rgba(255, 255, 255, 0.96);
+      --border: rgba(201, 91, 107, 0.22);
+      --text: #2f2023;
+      --muted: #5c484c;
+      --accent: #c95b6b;
+      --accent-soft: rgba(201, 91, 107, 0.12);
+      --gold: #9a4506;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --green: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, "Noto Sans Armenian", sans-serif;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 52px;
+      padding: 0 18px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(to bottom, rgba(255, 253, 249, 0.97) 75%, rgba(255, 253, 249, 0));
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, #f472b6, #f59e0b);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active { background: var(--accent); color: #fff; }
+
+    .dots {
+      position: fixed;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px; height: 7px; border-radius: 999px;
+      border: none;
+      background: rgba(201, 91, 107, 0.28);
+      cursor: pointer;
+    }
+
+    .dot.active { height: 22px; background: var(--accent); }
+
+    main {
+      height: 100dvh;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    main::-webkit-scrollbar { display: none; }
+
+    section.deck {
+      min-height: 100dvh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      padding: 58px 24px 18px 14px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 100%;
+      min-height: calc(100dvh - 76px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 12px 30px rgba(145, 78, 88, 0.08);
+    }
+
+    .panel-head { display: flex; flex-direction: column; gap: 8px; }
+
+    .module-chip {
+      align-self: flex-start;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    h1, h2 { font-size: clamp(22px, 2.8vw, 32px); line-height: 1.22; }
+    .lead { font-size: clamp(15px, 1.8vw, 18px); color: var(--muted); line-height: 1.48; }
+
+    .accordion { display: flex; flex-direction: column; gap: 12px; }
+
+    .acc-item {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fffdfb;
+      overflow: hidden;
+    }
+
+    .acc-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      font-size: clamp(17px, 2vw, 21px);
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .acc-btn span.sign {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .acc-body {
+      display: none;
+      min-height: 112px;
+      padding: 0 20px 20px;
+      font-size: clamp(16px, 1.85vw, 19px);
+      line-height: 1.68;
+      color: var(--text);
+      border-top: 1px dashed rgba(201, 91, 107, 0.18);
+    }
+
+    .acc-item.open .acc-body { display: block; padding-top: 16px; }
+    .acc-item.open .acc-btn { color: var(--accent); }
+    .acc-body ul { padding-left: 22px; }
+    .acc-body li + li { margin-top: 8px; }
+
+    .highlight-box {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: clamp(15px, 1.65vw, 17px);
+      font-weight: 700;
+    }
+
+    .next-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .next-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      background: var(--green);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) and (orientation: landscape) {
+      section.deck { padding: 62px 32px 18px 20px; }
+      .panel {
+        display: grid;
+        grid-template-columns: 0.36fr 0.64fr;
+        grid-template-rows: 1fr auto;
+        align-items: center;
+        gap: 16px 28px;
+        padding: 28px 32px;
+      }
+      .panel-head {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: center;
+        justify-content: center;
+        gap: 12px;
+      }
+      .accordion {
+        grid-column: 2;
+        grid-row: 1;
+        flex: none;
+        align-self: center;
+        justify-content: center;
+        width: 100%;
+      }
+      .next-row {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        align-self: end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span id="brand-text">HAPPYBUTTSDAY · Beauty Spas</span>
+    </div>
+    <div class="lang-switch" id="lang-switch" aria-label="Language switcher">
+      <button type="button" class="lang-btn" data-lang="zh">ZH</button>
+      <button type="button" class="lang-btn" data-lang="hy">HY</button>
+      <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      <button type="button" class="lang-btn active" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <nav class="dots" id="dots" aria-label="Module navigation"></nav>
+  <main id="scroller"></main>
+
+  <script>
+    (function () {
+      const SUPPORTED = ["zh", "hy", "ru", "en"];
+
+      const I18N = {
+        zh: {
+          brand: "HAPPYBUTTSDAY · 美体馆合作说明",
+          swipeHint: (n) => `向下滑动进入模块 ${n}`,
+          doneHint: "已浏览全部 4 个模块",
+          nextBtn: "下一模块 →",
+          intakeBtn: "去填写/报备 →",
+          modules: [
+            {
+              chip: "模块 1 / 4 · 合作缘由",
+              title: "为什么来找美体馆？",
+              lead: "提升客单体验，顺便多一条零成本增收。",
+              items: [
+                { q: "来意：免费试放体验 + 零成本返佣", html: "想在你们卫生间免费放一台 220V 智能马桶盖做体验（前提是马桶旁有带接地的合格插座），顺便给你们多一条零成本的增收渠道。" },
+                { q: "顾虑化解：不强迫推销、不破坏调性", html: "如果你觉得推销马桶盖影响美容院调性，二维码可以只挂门店编号、不留你的 WhatsApp；有人咨询我们先跟你报备，由你决定怎么跟进。" }
+              ]
+            },
+            {
+              chip: "模块 2 / 4 · 收益与样机",
+              title: "对馆里有什么好处？样机怎么放？",
+              lead: "70 天免费试放，不压货、不强迫买断。",
+              items: [
+                { q: "佣金结算：20,000 AMD / 单", html: "客户上完厕所觉得舒服，扫码了解后成交并回款，<strong>次日结 20,000 AMD 佣金</strong>。" },
+                { q: "70 天试放与去留", html: "免费试放 70 天，不压货、不强迫买断。出单了就继续合作；70 天没出单，觉得好用想留着也行，不想留了我们免费拆走。" },
+                { q: "清洁与滤芯分工", html: "日常清洁按你们平时卫生间保洁走；<strong>我们每年固定提供 4 支阻垢滤芯</strong>，适配埃里温硬水。" }
+              ]
+            },
+            {
+              chip: "模块 3 / 4 · 水电与安全",
+              title: "水电与安全规矩",
+              lead: "先看接地条件，再谈安装与补贴。",
+              items: [
+                { q: "接地底线与首单改电支持", html: "没有合格接地插座不能装，安全第一。若确实需要改电且出单了，首单可按约定提供 10,000 AMD 改电补贴支持；我方只做安装与标准三通对接，不做墙内电路改造。" },
+                { q: "老化水管与试水铁律", html: "若遇老旧进水管需更换，提前按实价确认（备用管参考约 1,900 AMD/条）。坚持先验机、后结清、再接水安装，不开放个人通水试用。" }
+              ]
+            },
+            {
+              chip: "模块 4 / 4 · 价格与售后",
+              title: "标价、电压与售后保障",
+              lead: "统一标价 122,800 AMD，规则写明在先。",
+              items: [
+                { q: "定价与电压说明", html: "统一标价 <strong>122,800 AMD</strong>（宽幅抗电压波动主板，停电时无冲洗/烘干）。含免费安装与 1 年整机换修。" },
+                { q: "2–5 年上门与财税口径", html: "第 2–5 年上门检测 7,500 AMD/次，配件另算。开票/财税口径在正式签约前确认。<div class=\"highlight-box\">不强迫买断、不乱承诺、尾款核销后次日结算。</div>" }
+              ]
+            }
+          ]
+        },
+        hy: {
+          brand: "HAPPYBUTTSDAY · Սրահների համագործակցություն",
+          swipeHint: (n) => `Սահեցրեք ներքև՝ բաժին ${n}`,
+          doneHint: "Բոլոր 4 բաժինները դիտված են",
+          nextBtn: "Հաջորդը →",
+          intakeBtn: "Գրանցվել / Հաստատել →",
+          modules: [
+            {
+              chip: "Բաժին 1 / 4 · Առաջարկ",
+              title: "Ինչո՞ւ ենք առաջարկում սրահին",
+              lead: "Ավելի հարմարավետ սանհանգույց հյուրերի համար և լրացուցիչ եկամուտ։",
+              items: [
+                { q: "Անվճար փորձնական տեղադրում", html: "Առաջարկում ենք սրահի սանհանգույցում անվճար փորձնական տեղադրել 220V խելացի բիդե նստատեղ՝ հողանցված վարդակի առկայության դեպքում։" },
+                { q: "Առանց ավելորդ «վաճառքի» տպավորության", html: "Եթե չեք ուզում սրահում վաճառքի տպավորություն թողնել, QR-ում կարող ենք դնել միայն սրահի կոդը՝ առանց ձեր WhatsApp-ի։ Հարցում լինելու դեպքում նախ կապվում ենք ձեզ հետ։" }
+              ]
+            },
+            {
+              chip: "Բաժին 2 / 4 · Եկամուտ և նմուշ",
+              title: "Ի՞նչ եք ստանում և ինչպե՞ս է գործում նմուշը",
+              lead: "70 օր փորձնական՝ առանց պահեստավորման և պարտադիր գնման։",
+              items: [
+                { q: "20,000 AMD միջնորդավճար", html: "Հյուրը սկանավորում է QR-ը, և <strong>յուրաքանչյուր վաճառքի ու վճարման դեպքում հաջորդ օրը վճարում ենք 20,000 AMD</strong>։" },
+                { q: "70 օրվա պայմանները", html: "Դնում ենք 70 օրով՝ առանց պարտադիր գնման։ Վաճառքներ լինեն՝ շարունակում ենք․ չլինեն՝ ուզեք կմնա, չուզեք՝ անվճար կհանենք։" },
+                { q: "Մաքրություն և ֆիլտրեր", html: "Ամենօրյա մաքրությունը՝ ինչպես սովորաբար սրահում, իսկ <strong>տարեկան 4 հականստվածք ֆիլտր տրամադրում ենք մենք</strong>։" }
+              ]
+            },
+            {
+              chip: "Բաժին 3 / 4 · Անվտանգություն",
+              title: "Հոսանք, անվտանգություն և կանոններ",
+              lead: "Նախ հողանցման ստուգում, հետո՝ միացում։",
+              items: [
+                { q: "Հողանցում և առաջին պատվերի աջակցություն", html: "Պարտադիր է հողանցումով 220V վարդակ․ առանց դրա չենք տեղադրում։ Լարանցման փոփոխության և պատվերի դեպքում առաջին պատվերին հնարավոր է 10,000 AMD աջակցություն։ Կատարում ենք միայն տեղադրում։" },
+                { q: "Խողովակներ և առանց նախնական փորձարկման", html: "Մաշված խողովակի փոխարինումը նախապես համաձայնեցվում է (~1,900 AMD պահեստային խողովակ)։ Նախ ստուգում և վճարում տեղում, հետո՝ ջրին միացում։" }
+              ]
+            },
+            {
+              chip: "Բաժին 4 / 4 · Գին և երաշխիք",
+              title: "Գին, լարում և սպասարկում",
+              lead: "Միասնական գին՝ 122,800 AMD։",
+              items: [
+                { q: "Գին և հոսանքազրկում", html: "Միասնական գինը՝ <strong>122,800 AMD</strong> (լայն լարման պաշտպանությամբ․ հոսանքազրկման ժամանակ լվացումն ու չորացումը չեն աշխատում)։ Ներառում է տեղադրում և 1-ին տարվա երաշխիք։" },
+                { q: "2–5-րդ տարի և փաստաթղթեր", html: "2–5-րդ տարում՝ տեղում այց 7,500 AMD, դետալները՝ առանձին։ Հաշվարկային/փաստաթղթային մանրամասները հստակեցնում ենք մինչև պայմանագիրը։<div class=\"highlight-box\">Առանց պարտադիր գնման, թափանցիկ պայմաններով։</div>" }
+              ]
+            }
+          ]
+        },
+        ru: {
+          brand: "HAPPYBUTTSDAY · Салонам и студиям",
+          swipeHint: (n) => `Листайте вниз к модулю ${n}`,
+          doneHint: "Все 4 модуля просмотрены",
+          nextBtn: "Далее →",
+          intakeBtn: "Оставить заявку →",
+          modules: [
+            {
+              chip: "Модуль 1 / 4 · Зачем это салону",
+              title: "Зачем ставим демо-крышку в салон?",
+              lead: "Комфорт для гостей и дополнительный заработок без вложений.",
+              items: [
+                { q: "Бесплатная установка для теста", html: "Предлагаем бесплатно поставить в санузел умную крышку-биде 220V — при наличии исправной розетки с заземлением." },
+                { q: "Без навязчивых продаж", html: "Если не хочется лишних продаж в бьюти-атмосфере, в QR можно оставить только код салона без вашего WhatsApp; при заявке сначала согласуем её с вами." }
+              ]
+            },
+            {
+              chip: "Модуль 2 / 4 · Выгода и демо",
+              title: "Как зарабатывает салон и что с крышкой",
+              lead: "70 дней бесплатно, без выкупа «в нагрузку».",
+              items: [
+                { q: "Выплата 20 000 AMD за заказ", html: "Гость сканирует QR-код — <strong>за каждую оплаченную продажу на следующий день выплачиваем 20 000 AMD</strong>." },
+                { q: "Условия на 70 дней", html: "Ставим на 70 дней без обязательного выкупа. Пойдут продажи — работаем дальше; не пойдут — понравится, оставите, не захотите — снимем сами." },
+                { q: "Уборка и фильтры", html: "Обычная уборка остаётся на салоне как обычно, а <strong>4 фильтра от накипи в год мы даём от себя</strong>." }
+              ]
+            },
+            {
+              chip: "Модуль 3 / 4 · Безопасность",
+              title: "Электрика, сантехника и правила",
+              lead: "Сначала проверка заземления, затем монтаж.",
+              items: [
+                { q: "Заземление и поддержка по первому заказу", html: "Нужна исправная розетка 220V с заземлением — без неё не ставим. Если понадобится доработка питания и заказ закроется, по первому заказу можем заложить 10 000 AMD поддержки. Проводку в стенах не тянем." },
+                { q: "Шланги и без «примерки» с водой", html: "Замену старого шланга согласуем заранее (запасной шланг ~1 900 AMD). Сначала проверка и оплата на месте, потом подключение к воде." }
+              ]
+            },
+            {
+              chip: "Модуль 4 / 4 · Цена и сервис",
+              title: "Цена, напряжение и гарантия",
+              lead: "Единая цена 122 800 AMD.",
+              items: [
+                { q: "Цена и отключения света", html: "Единая цена <strong>122 800 AMD</strong> (плата с защитой от скачков напряжения; при отключении света обмыв и сушка не работают). Внутри — монтаж и 1 год гарантии." },
+                { q: "2–5-й годы и оформление", html: "Со 2-го по 5-й год — выезд 7 500 AMD, детали отдельно. Вопросы по чекам и оформлению фиксируем до договора.<div class=\"highlight-box\">Без выкупа «в нагрузку», расчёт на следующий день.</div>" }
+              ]
+            }
+          ]
+        },
+        en: {
+          brand: "HAPPYBUTTSDAY · Beauty Spas",
+          swipeHint: (n) => `Swipe down to Module ${n}`,
+          doneHint: "All 4 modules reviewed",
+          nextBtn: "Next →",
+          intakeBtn: "Partner Intake →",
+          modules: [
+            {
+              chip: "Module 1 / 4 · Fit for Spas",
+              title: "Why Place a Demo Seat in Your Spa?",
+              lead: "Guest comfort plus zero-cost referral income.",
+              items: [
+                { q: "Complimentary trial setup", html: "Place a 220V smart bidet seat in your restroom for free when a grounded outlet is available." },
+                { q: "Low-key salon branding", html: "If direct selling feels off-brand, the QR can carry a salon code only instead of your WhatsApp; we check in with you first." }
+              ]
+            },
+            {
+              chip: "Module 2 / 4 · Payout & Trial",
+              title: "How Payouts & the Demo Unit Work",
+              lead: "70-day trial, no forced buyout.",
+              items: [
+                { q: "20,000 AMD per paid sale", html: "Guests scan the QR, and <strong>we pay 20,000 AMD the next day</strong> after each completed, paid order." },
+                { q: "70-day trial terms", html: "70 days with no mandatory purchase. If orders flow, we continue; if not, keep it if you like or let us remove it for free." },
+                { q: "Cleaning & filters", html: "Standard restroom cleaning stays with the spa; <strong>we supply 4 anti-scale filters per year</strong>." }
+              ]
+            },
+            {
+              chip: "Module 3 / 4 · Safety & Rules",
+              title: "Wiring, Plumbing & Boundaries",
+              lead: "Verify ground first, connect water last.",
+              items: [
+                { q: "Ground requirement & first-order support", html: "A grounded 220V outlet is required—no install without it. If rewiring is needed and an order closes, 10,000 AMD support may apply on the first sale. No in-wall rewiring." },
+                { q: "Hoses & no wet trials", html: "Worn hoses are confirmed upfront (~1,900 AMD spare). On-site check and payment come before unsealing and water hookup." }
+              ]
+            },
+            {
+              chip: "Module 4 / 4 · Pricing & Care",
+              title: "Pricing, Voltage & Warranty",
+              lead: "Anchored at 122,800 AMD.",
+              items: [
+                { q: "Price & power cuts", html: "List price <strong>122,800 AMD</strong> (wide-voltage board; wash and drying pause during outages). Includes install and Year 1 warranty." },
+                { q: "Years 2–5 & invoicing", html: "Years 2–5: 7,500 AMD/visit plus parts. Invoice and tax terms are confirmed before formal signing.<div class=\"highlight-box\">No forced buyout; next-day settlement after collection.</div>" }
+              ]
+            }
+          ]
+        }
+      };
+
+      const params = new URLSearchParams(location.search);
+      const rawWa = (params.get("wa") || "").replace(/\D/g, "");
+      const shop = (params.get("shop") || "").trim();
+      const ref = (params.get("ref") || "").trim();
+      const groupUrl = (params.get("group") || "").trim();
+      const tg = (params.get("tg") || "").trim();
+
+      function normalizeLang(v) {
+        if (!v) return "";
+        const base = String(v).toLowerCase().trim().split(/[-_]/)[0];
+        return SUPPORTED.includes(base) ? base : "";
+      }
+
+      function detectLang() {
+        const fromUrl = normalizeLang(params.get("lang"));
+        if (fromUrl) return fromUrl;
+        const list = (navigator.languages && navigator.languages.length)
+          ? navigator.languages
+          : [navigator.language || navigator.userLanguage || ""];
+        for (const entry of list) {
+          const match = normalizeLang(entry);
+          if (match) return match;
+        }
+        return "en";
+      }
+
+      function buildIntakeUrl(lang) {
+        const u = new URL("./intake.html", location.href);
+        if (ref) u.searchParams.set("ref", ref);
+        if (shop) u.searchParams.set("shop", shop);
+        if (rawWa) u.searchParams.set("wa", rawWa);
+        if (groupUrl) u.searchParams.set("group", groupUrl);
+        if (tg) u.searchParams.set("tg", tg);
+        u.searchParams.set("lang", lang);
+        return u.toString();
+      }
+
+      const scroller = document.getElementById("scroller");
+      const dotsBox = document.getElementById("dots");
+      let currentLang = detectLang();
+      let observer = null;
+
+      function render(lang) {
+        currentLang = SUPPORTED.includes(lang) ? lang : "en";
+        const d = I18N[currentLang];
+        document.documentElement.lang = currentLang;
+        document.getElementById("brand-text").textContent = d.brand;
+
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.lang === currentLang);
+        });
+
+        scroller.innerHTML = d.modules.map((m, idx) => {
+          const isLast = idx === d.modules.length - 1;
+          const itemsHtml = m.items.map((it, i) => `
+            <div class="acc-item${i === 0 ? " open" : ""}">
+              <button type="button" class="acc-btn">${it.q}<span class="sign">${i === 0 ? "−" : "+"}</span></button>
+              <div class="acc-body">${it.html}</div>
+            </div>
+          `).join("");
+          const actionHtml = isLast
+            ? `<a class="next-btn" href="${buildIntakeUrl(currentLang)}">${d.intakeBtn}</a>`
+            : `<button type="button" class="next-btn" data-go="${idx + 1}">${d.nextBtn}</button>`;
+          return `
+            <section class="deck" data-index="${idx}">
+              <div class="panel">
+                <div class="panel-head">
+                  <span class="module-chip">${m.chip}</span>
+                  ${idx === 0 ? `<h1>${m.title}</h1>` : `<h2>${m.title}</h2>`}
+                  <p class="lead">${m.lead}</p>
+                </div>
+                <div class="accordion">${itemsHtml}</div>
+                <div class="next-row">
+                  <span>${isLast ? d.doneHint : d.swipeHint(idx + 2)}</span>
+                  ${actionHtml}
+                </div>
+              </div>
+            </section>
+          `;
+        }).join("");
+
+        dotsBox.innerHTML = d.modules.map((_, i) =>
+          `<button type="button" class="dot${i === 0 ? " active" : ""}" data-go="${i}" aria-label="Module ${i + 1}"></button>`
+        ).join("");
+
+        if (observer) observer.disconnect();
+        const decks = Array.from(scroller.querySelectorAll("section.deck"));
+        const dots = Array.from(dotsBox.querySelectorAll(".dot"));
+        if ("IntersectionObserver" in window) {
+          observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const idx = Number(entry.target.dataset.index);
+                dots.forEach((dot, i) => dot.classList.toggle("active", i === idx));
+              }
+            });
+          }, { root: scroller, threshold: 0.55 });
+          decks.forEach((deck) => observer.observe(deck));
+        }
+
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set("lang", currentLang);
+          history.replaceState(null, "", u.toString());
+        } catch (e) {}
+      }
+
+      document.getElementById("lang-switch").addEventListener("click", (e) => {
+        const btn = e.target.closest(".lang-btn");
+        if (btn) render(btn.dataset.lang);
+      });
+
+      document.addEventListener("click", (e) => {
+        const navBtn = e.target.closest("[data-go]");
+        if (navBtn) {
+          const idx = Number(navBtn.dataset.go);
+          const target = scroller.querySelector(`section.deck[data-index="${idx}"]`);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        const accBtn = e.target.closest(".acc-btn");
+        if (!accBtn) return;
+        const acc = accBtn.closest(".accordion");
+        const item = accBtn.closest(".acc-item");
+        if (!acc || !item) return;
+        const willOpen = !item.classList.contains("open");
+        acc.querySelectorAll(".acc-item").forEach((el) => {
+          el.classList.remove("open");
+          const s = el.querySelector(".sign");
+          if (s) s.textContent = "+";
+        });
+        if (willOpen) {
+          item.classList.add("open");
+          const s = accBtn.querySelector(".sign");
+          if (s) s.textContent = "−";
+        }
+      });
+
+      render(currentLang);
+    })();
+  </script>
+</body>
+</html>
+```[cite: 1, 2]

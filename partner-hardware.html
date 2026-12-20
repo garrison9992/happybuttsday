@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner Guide — Hardware Stores</title>
+  <style>
+    :root {
+      --bg-top: #fffdf9;
+      --bg-mid: #fdf4f2;
+      --bg-bot: #f9ece8;
+      --card: rgba(255, 255, 255, 0.96);
+      --border: rgba(201, 91, 107, 0.22);
+      --text: #2f2023;
+      --muted: #5c484c;
+      --accent: #c95b6b;
+      --accent-soft: rgba(201, 91, 107, 0.12);
+      --gold: #9a4506;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --green: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, "Noto Sans Armenian", sans-serif;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 52px;
+      padding: 0 18px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(to bottom, rgba(255, 253, 249, 0.97) 75%, rgba(255, 253, 249, 0));
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, #f472b6, #f59e0b);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active { background: var(--accent); color: #fff; }
+
+    .dots {
+      position: fixed;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px; height: 7px; border-radius: 999px;
+      border: none;
+      background: rgba(201, 91, 107, 0.28);
+      cursor: pointer;
+    }
+
+    .dot.active { height: 22px; background: var(--accent); }
+
+    main {
+      height: 100dvh;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    main::-webkit-scrollbar { display: none; }
+
+    section.deck {
+      min-height: 100dvh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      padding: 58px 24px 18px 14px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 100%;
+      min-height: calc(100dvh - 76px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 12px 30px rgba(145, 78, 88, 0.08);
+    }
+
+    .panel-head { display: flex; flex-direction: column; gap: 6px; }
+
+    .module-chip {
+      align-self: flex-start;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    h1, h2 { font-size: clamp(22px, 2.8vw, 32px); line-height: 1.22; }
+    .lead { font-size: clamp(15px, 1.8vw, 18px); color: var(--muted); line-height: 1.45; }
+
+    .accordion { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+    .acc-item {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #fffdfb;
+      overflow: hidden;
+    }
+
+    .acc-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      font-size: clamp(17px, 2vw, 21px);
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .acc-btn span.sign {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: clamp(16px, 1.85vw, 19px);
+      line-height: 1.65;
+      color: var(--text);
+      border-top: 1px dashed rgba(201, 91, 107, 0.18);
+    }
+
+    .acc-item.open .acc-body { display: block; padding-top: 14px; }
+    .acc-item.open .acc-btn { color: var(--accent); }
+    .acc-body ul { padding-left: 22px; }
+    .acc-body li + li { margin-top: 8px; }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(15px, 1.65vw, 18px);
+    }
+    .compare-table th, .compare-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(201, 91, 107, 0.16);
+      text-align: left;
+      vertical-align: top;
+    }
+    .compare-table th { color: var(--accent); font-weight: 800; }
+
+    .highlight-box {
+      margin-top: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: clamp(15px, 1.65vw, 17px);
+      font-weight: 700;
+    }
+
+    .next-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .next-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      background: var(--green);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (min-width: 768px) and (orientation: landscape) {
+      section.deck { padding: 62px 32px 18px 20px; }
+      .panel {
+        display: grid;
+        grid-template-columns: 0.36fr 0.64fr;
+        grid-template-rows: 1fr auto;
+        gap: 14px 24px;
+        padding: 26px 28px;
+      }
+      .panel-head { grid-column: 1; grid-row: 1; justify-content: center; gap: 12px; }
+      .accordion { grid-column: 2; grid-row: 1; align-content: center; }
+      .next-row { grid-column: 1 / -1; grid-row: 2; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span id="brand-text">HAPPYBUTTSDAY · Partner Guide</span>
+    </div>
+    <div class="lang-switch" id="lang-switch" aria-label="Language switcher">
+      <button type="button" class="lang-btn" data-lang="zh">ZH</button>
+      <button type="button" class="lang-btn" data-lang="hy">HY</button>
+      <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      <button type="button" class="lang-btn active" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <nav class="dots" id="dots" aria-label="Module navigation"></nav>
+  <main id="scroller"></main>
+
+  <script>
+    (function () {
+      const SUPPORTED = ["zh", "hy", "ru", "en"];
+
+      const I18N = {
+        zh: {
+          brand: "HAPPYBUTTSDAY · 渠道合作说明",
+          swipeHint: (n) => `向下滑动进入模块 ${n}`,
+          doneHint: "已浏览全部 5 个模块",
+          nextBtn: "下一模块 →",
+          topBtn: "回到顶部",
+          modules: [
+            {
+              chip: "模块 1 / 5 · 合作定位",
+              title: "我们来干什么？门店零压货增收",
+              lead: "轻资产接入 220V 智能马桶盖，不占资金与人力。",
+              items: [
+                { q: "核心定位：零压货、零陈列损耗、零技术兜底", html: "我们把 220V 智能马桶盖做成门店轻资产增收项。不用占用进货资金，不用让店员背技术参数，客户成交后由我方负责核对、装机与售后。" },
+                { q: "为什么不放实物样机？", html: "智能马桶盖是通水通电体验品，静态摆在货架上看不出温水洗、暖风干与双屏显效果，反而挤占店里黄金陈列位。改用三语三角立牌扫码看实拍与案例。" },
+                { q: "门店只需要做哪两件事？", html: "<ul><li>在显眼位置放置带专属编号的三语三角立牌（HY / RU / EN）。</li><li>客户扫码咨询后，拉三方 WhatsApp 群（客户 + 店主 + 我方技术），或由我方按编号报备跟进。</li></ul>" }
+              ]
+            },
+            {
+              chip: "模块 2 / 5 · 核心竞争力",
+              title: "为什么顾客买我们，而不是去 Ozon？",
+              lead: "以莫斯科发货同类款（约 123,688 AMD）为参考，本地服务更有确定性。",
+              items: [
+                {
+                  q: "关键维度对比表",
+                  html: `<table class="compare-table"><thead><tr><th>维度</th><th>Ozon 参考</th><th>本地方案</th></tr></thead><tbody><tr><td>标价</td><td>约 123,688 AMD（另计运费）</td><td><strong>122,800 AMD</strong>（含标准安装）</td></tr><tr><td>适配核对</td><td>买家自测，易买错</td><td>提前拍 3 张照核对（510/480mm）</td></tr><tr><td>滤芯与耗材</td><td>后续型号不明</td><td>随箱 1 支阻垢滤芯，本地续供</td></tr><tr><td>售后保修</td><td>跨国退换繁琐</td><td>1 年整机换修；2–5 年上门 7,500 AMD/次</td></tr></tbody></table>`
+                },
+                { q: "电压与停电说明", html: "采用宽幅抗电压波动主板，适配埃里温供电环境；如遇停电，冲洗与烘干功能暂停，不作断电全功能宣传。" }
+              ]
+            },
+            {
+              chip: "模块 3 / 5 · 防飞单与算账",
+              title: "怎么防飞单、怎么算钱？",
+              lead: "门店毛利固定锁定 32,800 AMD / 台，补贴从我方结算价中扣减。",
+              items: [
+                {
+                  q: "价格、结算与门店毛利（锁定 32,800 AMD）",
+                  html: `<ul><li><strong>标准单（无需改电）：</strong>标价 122,800 AMD，我方结算 90,000 AMD，门店毛利 <strong>32,800 AMD</strong>。</li><li><strong>前 50 户插座补贴单：</strong>客户实付立减 10,000 AMD 至 112,800 AMD，我方结算降至 80,000 AMD，门店毛利仍为 <strong>32,800 AMD</strong>。</li></ul><div class="highlight-box">禁止私自低于 122,800 AMD 公开砸价；遇议价以安装、质保与滤芯上限筹码沟通。</div>`
+                },
+                { q: "专属二维码防飞单机制", html: "立牌二维码绑定门店编号与店主 WhatsApp，客户点击联系直接进店主手机并透传参数，三方群全程留痕。" },
+                { q: "收款、次日一结与开票口径", html: "门店收定金、我方上门验机收尾款，尾款到账后最晚次日一单一结。当前处于测款与 IE 财税合规完善阶段，正式签约前与会计确认定金/尾款分工凭证与开票口径。" }
+              ]
+            },
+            {
+              chip: "模块 4 / 5 · 施工与风控",
+              title: "安装、卫生与老房风险怎么切分？",
+              lead: "先核对、后验机、再接水，把扯皮挡在进门之前。",
+              items: [
+                { q: "上门前 3 张照与责任边界", html: "提前提交马桶、角阀与 220V 插座照片。我方负责固定安装与标准三通对接；墙内暗管/暗阀损坏、无合格接地插座由业主自请水电/电工处理。" },
+                { q: "老化进水管与锈蚀处理", html: "原进水管老化需更换时，提前按市场实价确认（备用管参考约 1,900 AMD/条）；遇严重锈死渗漏拍照留证并暂停硬装。" },
+                { q: "不开放个人试水铁律", html: "贴身卫生用品不支持通水试用后退货。现场通电验机 → 结清尾款 → 拆封全新原封机并免费接水安装。" }
+              ]
+            },
+            {
+              chip: "模块 5 / 5 · 退换与质保",
+              title: "退换货与售后保修边界",
+              lead: "规则写明在先，售后响应有据可查。",
+              items: [
+                { q: "退换货规则", html: "未拆封、未通水且确认无法安装可按规则取消或退回定金；已通水安装完毕，非产品质量问题不接受无理由退货。" },
+                { q: "1 年换修与 2–5 年上门收费", html: "第 1 年非人为质量故障本地免费维修或更换；第 2–5 年本地上门检测 7,500 AMD/次，配件另算（不含跨城或拆改）。" },
+                { q: "保修除外条款", html: "未按建议周期（约每 6 个月）更换阻垢滤芯导致的严重结垢、违规接线、电压外损或人为砸损不在免费保修内。" }
+              ]
+            }
+          ]
+        },
+        hy: {
+          brand: "HAPPYBUTTSDAY · Գործընկերոջ ուղեցույց",
+          swipeHint: (n) => `Սահեցրեք ներքև՝ բաժին ${n}`,
+          doneHint: "Բոլոր 5 բաժինները դիտված են",
+          nextBtn: "Հաջորդը →",
+          topBtn: "Վերադառնալ սկիզբ",
+          modules: [
+            {
+              chip: "Բաժին 1 / 5 · Ձևաչափ",
+              title: "Ինչ ենք առաջարկում՝ առանց պահեստի",
+              lead: "220V խելացի բիդե նստատեղ՝ առանց կապիտալի սառեցման։",
+              items: [
+                { q: "Հիմնական ձևաչափ՝ առանց պահեստի և տեխնիկական բեռի", html: "Առաջարկում ենք լրացուցիչ եկամտի ուղղություն՝ առանց ապրանքի մնացորդի ու բարդ տեխնիկական պարտավորությունների։ Ստուգումը, տեղադրումը և սպասարկումը մեր կողմից են։" },
+                { q: "Ինչու՞ ֆիզիկական նմուշ չենք դնում", html: "Առանց ջրի և հոսանքի ցուցադրությունը չի փոխանցում տաք ջրի, չորացման և էկրանի առավելությունները։ Օգտագործում ենք եռալեզու QR ցուցանակ՝ իրական տեսանյութերով։" },
+                { q: "Ի՞նչ է անում խանութը", html: "<ul><li>Տեղադրում է անհատական QR կոդով եռալեզու ցուցանակը (HY / RU / EN)։</li><li>Հաճախորդի դիմումից հետո բացում է եռակողմ WhatsApp խումբ (հաճախորդ + սեփականատեր + տեխնիկ) կամ փոխանցում ըստ կոդի։</li></ul>" }
+              ]
+            },
+            {
+              chip: "Բաժին 2 / 5 · Առավելություններ",
+              title: "Ինչու՞ մեր տեղական ծառայությունը, ոչ թե Ozon-ը",
+              lead: "Համեմատություն Մոսկվայից առաքվող նմանատիպ մոդելի հետ (~123,688 AMD)։",
+              items: [
+                {
+                  q: "Համեմատական աղյուսակ",
+                  html: `<table class="compare-table"><thead><tr><th>Չափանիշ</th><th>Ozon</th><th>Երևանյան փաթեթ</th></tr></thead><tbody><tr><td>Գին</td><td>~123,688 AMD (+ առաքում)</td><td><strong>122,800 AMD</strong> (տեղադրումը ներառված)</td></tr><tr><td>Չափսի ստուգում</td><td>Գնորդի ռիսկով</td><td>3 լուսանկարով նախնական ստուգում (510/480 մմ)</td></tr><tr><td>Ֆիլտր</td><td>Տեսակը հաճախ անհստակ է</td><td>1 նվեր հականստվածք ֆիլտր + տեղական մատակարարում</td></tr><tr><td>Երաշխիք</td><td>Անդրսահմանային վերադարձ</td><td>1 տարի փոխարինում/վերանորոգում; 2–5-րդ տարի՝ 7,500 AMD/այց</td></tr></tbody></table>`
+                },
+                { q: "Լարում և հոսանքազրկում", html: "Լայն լարման պաշտպանությամբ սալիկ՝ հարմարեցված Երևանի տատանումներին։ Հոսանքազրկման դեպքում լվացումն ու չորացումը ժամանակավորապես չեն աշխատում։" }
+              ]
+            },
+            {
+              chip: "Բաժին 3 / 5 · Պաշտպանություն և հաշվարկ",
+              title: "Ինչպե՞ս են բացառվում արտահոսքերը և հաշվարկվում գումարները",
+              lead: "Խանութի ֆիքսված շահույթը՝ 32,800 AMD / հատ։",
+              items: [
+                {
+                  q: "Գին, հաշվարկ և 32,800 AMD շահույթ",
+                  html: `<ul><li><strong>Ստանդարտ պատվեր՝</strong> 122,800 AMD, մեր հաշվարկը՝ 90,000 AMD, խանութին՝ <strong>32,800 AMD</strong>։</li><li><strong>Առաջին 50 վարդակի սուբսիդիա՝</strong> -10,000 AMD (հաճախորդը՝ 112,800 AMD), մեր հաշվարկը՝ 80,000 AMD, խանութին՝ նույն <strong>32,800 AMD</strong>-ն։</li></ul><div class="highlight-box">122,800 AMD-ից ցածր հրապարակային զեղչ չի թույլատրվում։</div>`
+                },
+                { q: "Անհատական QR պաշտպանություն", html: "QR-ը կապված է խանութի կոդին և սեփականատիրոջ WhatsApp-ին՝ պահպանելով պարամետրերն ու եռակողմ խմբի պատմությունը։" },
+                { q: "Վճարում, հաջորդ օրվա հաշվարկ և հաշվետվություն", html: "Խանութը՝ կանխավճար, մենք տեղում ստուգում և ստանում ենք մնացորդը՝ հաշվարկը մինչև հաջորդ օրը։ Հարկային/IE ձևակերպումները հստակեցվում են պաշտոնական պայմանագրից առաջ։" }
+              ]
+            },
+            {
+              chip: "Բաժին 4 / 5 · Տեղադրում և ռիսկեր",
+              title: "Սահմանները՝ տեղադրում, հիգիենա և հին խողովակներ",
+              lead: "Նախ ստուգում և հաշվարկ, ապա՝ ջրի միացում։",
+              items: [
+                { q: "3 լուսանկար և պատասխանատվություն", html: "Նախապես ուղարկվում են զուգարանակոնքի, փականի և 220V վարդակի նկարները։ Պատի ներսի խողովակների ու էլեկտրականության փոփոխությունը սեփականատիրոջ խնդիրն է։" },
+                { q: "Ժանգոտած խողովակներ", html: "Փոխարինման անհրաժեշտության դեպքում գինը հաստատվում է նախապես (պահեստային խողովակ՝ ~1,900 AMD)։ Ծանր ժանգի դեպքում աշխատանքը կասեցվում է։" },
+                { q: "Առանց նախնական ջրային փորձարկման", html: "Հիգիենայի նկատառումներից ելնելով՝ ստուգում և վճարում տեղում, այնուհետև նոր փաթեթի բացում և տեղադրում։" }
+              ]
+            },
+            {
+              chip: "Բաժին 5 / 5 · Երաշխիք",
+              title: "Վերադարձի և երաշխիքային պայմաններ",
+              lead: "Հստակ կանոններ՝ առանց երկիմաստության։",
+              items: [
+                { q: "Վերադարձ", html: "Չբացված և անհամատեղելի դեպքերում կանխավճարը կարգավորվում է ըստ պայմանների։ Ջրին միացված ապրանքը չի վերադարձվում՝ առանց արտադրական թերության։" },
+                { q: "1-ին տարի և 2–5-րդ տարի", html: "1-ին տարում՝ անվճար վերանորոգում/փոխարինում։ 2–5-րդ տարում՝ տեղում այց 7,500 AMD, դետալները՝ առանձին։" },
+                { q: "Բացառություններ", html: "Ֆիլտրի ժամանակին չփոխելու (6 ամիսը մեկ) հետևանքով առաջացած նստվածքը, սխալ միացումը և ֆիզիկական վնասները երաշխիքում չեն ներառվում։" }
+              ]
+            }
+          ]
+        },
+        ru: {
+          brand: "HAPPYBUTTSDAY · Гайд для партнёров",
+          swipeHint: (n) => `Листайте вниз к модулю ${n}`,
+          doneHint: "Все 5 модулей просмотрены",
+          nextBtn: "Далее →",
+          topBtn: "Наверх",
+          modules: [
+            {
+              chip: "Модуль 1 / 5 · Формат",
+              title: "Зачем мы заходим и как работаем без склада",
+              lead: "Лёгкий канал продаж крышек-биде 220V без заморозки капитала.",
+              items: [
+                { q: "Суть: ноль склада, ноль потерь на витрине, ноль техподдержки на магазине", html: "Подключаем умные крышки-биде 220V как дополнительную маржу. Замеры, согласование, монтаж и сервис берём на себя." },
+                { q: "Почему без физического образца?", html: "Без воды и питания не показать подогрев, сушку и дисплей. Ставим трёхъязычный тейбл-тент с QR-кодом на видео и кейсы." },
+                { q: "Что нужно от магазина?", html: "<ul><li>Поставить тейбл-тент с уникальным кодом (HY / RU / EN).</li><li>Создать чат в WhatsApp (клиент + владелец + наш техник) или передать лид по коду.</li></ul>" }
+              ]
+            },
+            {
+              chip: "Модуль 2 / 5 · Преимущества",
+              title: "Почему клиент выберет нас, а не Ozon",
+              lead: "Ориентир — аналоги из Москвы (~123 688 AMD).",
+              items: [
+                {
+                  q: "Сравнение условий",
+                  html: `<table class="compare-table"><thead><tr><th>Параметр</th><th>Ozon</th><th>Локальный сервис</th></tr></thead><tbody><tr><td>Цена</td><td>~123 688 AMD (+ доставка)</td><td><strong>122 800 AMD</strong> (монтаж включён)</td></tr><tr><td>Подбор</td><td>На свой страх и риск</td><td>Проверка по 3 фото (510/480 мм)</td></tr><tr><td>Фильтр</td><td>Неясный артикул замены</td><td>1 фильтр в комплекте + запас в Ереване</td></tr><tr><td>Гарантия</td><td>Сложный возврат</td><td>1 год замена/ремонт; 2–5 год — 7 500 AMD/выезд</td></tr></tbody></table>`
+                },
+                { q: "Напряжение и отключения", html: "Плата с широким диапазоном защиты от скачков напряжения; при отключении света обмыв и сушка недоступны." }
+              ]
+            },
+            {
+              chip: "Модуль 3 / 5 · Защита и расчёт",
+              title: "Защита от обхода и прозрачная экономика",
+              lead: "Маржа магазина зафиксирована на уровне 32 800 AMD / шт.",
+              items: [
+                {
+                  q: "Цена, расчёт и маржа 32 800 AMD",
+                  html: `<ul><li><strong>Стандарт:</strong> 122 800 AMD, наш расчёт 90 000 AMD, маржа магазина — <strong>32 800 AMD</strong>.</li><li><strong>Субсидия на розетку (первые 50):</strong> −10 000 AMD (клиент платит 112 800 AMD), наш расчёт 80 000 AMD, маржа магазина — те же <strong>32 800 AMD</strong>.</li></ul><div class="highlight-box">Публичный демпинг ниже 122 800 AMD запрещён.</div>`
+                },
+                { q: "QR-код без потери лида", html: "Код привязан к магазину и WhatsApp владельца с сохранением параметров и истории в тройном чате." },
+                { q: "Оплата, расчёт и документы", html: "Магазин берёт аванс, мы проверяем на месте и получаем остаток; расчёт за заказ — не позже следующего дня. Налоговый контур ИП фиксируется до подписания договора." }
+              ]
+            },
+            {
+              chip: "Модуль 4 / 5 · Монтаж и риски",
+              title: "Границы работ, гигиена и старые коммуникации",
+              lead: "Сначала проверка и оплата, затем подключение к воде.",
+              items: [
+                { q: "3 фото до выезда и зоны ответственности", html: "Нужны фото чаши, крана и розетки 220V. Скрытые трубы и электромонтаж в стене — зона владельца/электрика." },
+                { q: "Ржавчина и замена шланга", html: "При износе подводки цена согласуется заранее (запасной шланг ~1 900 AMD). При критической коррозии монтаж приостанавливается." },
+                { q: "Без примерки с водой", html: "По гигиеническим причинам: проверка и расчёт на месте, затем вскрытие новой упаковки и монтаж." }
+              ]
+            },
+            {
+              chip: "Модуль 5 / 5 · Гарантия",
+              title: "Возврат и гарантийные условия",
+              lead: "Чёткие рамки без сюрпризов после продажи.",
+              items: [
+                { q: "Возврат", html: "Невскрытый товар при несовместимости оформляется по правилам; после подключения к воде возврат возможен только при браке." },
+                { q: "1-й год и 2–5-й годы", html: "1-й год — ремонт или замена; 2–5-й годы — выезд 7 500 AMD, запчасти оплачиваются отдельно." },
+                { q: "Исключения", html: "Накипь из-за несвоевременной замены фильтра (раз в 6 мес.), неверный монтаж и мехповреждения в гарантию не входят." }
+              ]
+            }
+          ]
+        },
+        en: {
+          brand: "HAPPYBUTTSDAY · Partner Guide",
+          swipeHint: (n) => `Swipe down to Module ${n}`,
+          doneHint: "All 5 modules reviewed",
+          nextBtn: "Next →",
+          topBtn: "Back to top",
+          modules: [
+            {
+              chip: "Module 1 / 5 · Positioning",
+              title: "Zero-Stock Smart Bidet Channel",
+              lead: "Asset-light 220V add-on with no inventory lockup.",
+              items: [
+                { q: "Core model: zero stock, zero display wear, zero tech burden", html: "Add 220V smart bidet seats with no upfront inventory. Fit checks, installation, and service are handled on our side." },
+                { q: "Why no physical demo unit?", html: "Dry display cannot show warm wash, drying, or dual LCD. A 3-language QR standee links straight to real clips and cases." },
+                { q: "What the store does", html: "<ul><li>Place the coded 3-language standee (HY / RU / EN).</li><li>Open a 3-way WhatsApp chat (client + owner + tech) or log the lead by code.</li></ul>" }
+              ]
+            },
+            {
+              chip: "Module 2 / 5 · Value vs. Ozon",
+              title: "Why Customers Choose Local Over Ozon",
+              lead: "Benchmarked against Moscow-shipped listings (~123,688 AMD).",
+              items: [
+                {
+                  q: "Comparison table",
+                  html: `<table class="compare-table"><thead><tr><th>Item</th><th>Ozon Ref.</th><th>Yerevan Plan</th></tr></thead><tbody><tr><td>Price</td><td>~123,688 AMD (+ shipping)</td><td><strong>122,800 AMD</strong> (install included)</td></tr><tr><td>Fit check</td><td>Buyer guesswork</td><td>3-photo check (510/480mm)</td></tr><tr><td>Filter</td><td>Unclear refill SKU</td><td>1 anti-scale filter + local supply</td></tr><tr><td>Warranty</td><td>Cross-border returns</td><td>1-yr swap/repair; yrs 2–5: 7,500 AMD/visit</td></tr></tbody></table>`
+                },
+                { q: "Voltage & outages", html: "Wide-voltage board tuned for Yerevan fluctuations; wash and drying pause during power cuts." }
+              ]
+            },
+            {
+              chip: "Module 3 / 5 · Protection & Margin",
+              title: "Lead Protection & Fixed Store Margin",
+              lead: "Store margin locked at 32,800 AMD / unit.",
+              items: [
+                {
+                  q: "Pricing, settlement & 32,800 AMD margin",
+                  html: `<ul><li><strong>Standard:</strong> 122,800 AMD list, 90,000 AMD settlement, <strong>32,800 AMD</strong> store margin.</li><li><strong>First 50 outlet subsidy:</strong> −10,000 AMD (112,800 AMD paid), 80,000 AMD settlement, same <strong>32,800 AMD</strong> store margin.</li></ul><div class="highlight-box">No public discounting below 122,800 AMD.</div>`
+                },
+                { q: "Dedicated QR attribution", html: "QR binds to the store code and owner WhatsApp, preserving query params and 3-way chat records." },
+                { q: "Collection, next-day payout & invoicing", html: "Store takes deposit, we inspect & collect balance on site, settled no later than next day. IE tax/invoice terms are confirmed before formal signing." }
+              ]
+            },
+            {
+              chip: "Module 4 / 5 · Install & Risk",
+              title: "Installation Scope, Hygiene & Aging Pipes",
+              lead: "Verify first, settle on site, connect water last.",
+              items: [
+                { q: "3 pre-visit photos & boundaries", html: "Photos of bowl, shut-off valve, and 220V outlet required. Concealed pipes and wall wiring remain with the owner/electrician." },
+                { q: "Rusted hoses", html: "Replacements are confirmed upfront at market cost (spare hose ~1,900 AMD). Severe corrosion pauses install." },
+                { q: "No wet trials before purchase", html: "For hygiene, on-site check & payment come first, followed by unsealing a new unit and installing." }
+              ]
+            },
+            {
+              chip: "Module 5 / 5 · Warranty",
+              title: "Returns & Warranty Boundaries",
+              lead: "Clear rules upfront to prevent disputes.",
+              items: [
+                { q: "Returns", html: "Unopened incompatible orders follow deposit terms; wet-installed units are non-returnable except for defects." },
+                { q: "Year 1 vs. Years 2–5", html: "Year 1 covers local repair/swap; Years 2–5 are 7,500 AMD/visit plus parts." },
+                { q: "Exclusions", html: "Scale from skipped 6-month filter changes, improper wiring, and physical damage are excluded." }
+              ]
+            }
+          ]
+        }
+      };
+
+      const params = new URLSearchParams(location.search);
+      function normalizeLang(v) {
+        if (!v) return "";
+        const base = String(v).toLowerCase().trim().split(/[-_]/)[0];
+        return SUPPORTED.includes(base) ? base : "";
+      }
+
+      function detectLang() {
+        const fromUrl = normalizeLang(params.get("lang"));
+        if (fromUrl) return fromUrl;
+        const list = (navigator.languages && navigator.languages.length)
+          ? navigator.languages
+          : [navigator.language || navigator.userLanguage || ""];
+        for (const entry of list) {
+          const match = normalizeLang(entry);
+          if (match) return match;
+        }
+        return "en";
+      }
+
+      const scroller = document.getElementById("scroller");
+      const dotsBox = document.getElementById("dots");
+      let currentLang = detectLang();
+      let observer = null;
+
+      function render(lang) {
+        currentLang = SUPPORTED.includes(lang) ? lang : "en";
+        const d = I18N[currentLang];
+        document.documentElement.lang = currentLang;
+        document.getElementById("brand-text").textContent = d.brand;
+
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.lang === currentLang);
+        });
+
+        scroller.innerHTML = d.modules.map((m, idx) => {
+          const isLast = idx === d.modules.length - 1;
+          const itemsHtml = m.items.map((it, i) => `
+            <div class="acc-item${i === 0 ? " open" : ""}">
+              <button type="button" class="acc-btn">${it.q}<span class="sign">${i === 0 ? "−" : "+"}</span></button>
+              <div class="acc-body">${it.html}</div>
+            </div>
+          `).join("");
+          return `
+            <section class="deck" data-index="${idx}">
+              <div class="panel">
+                <div class="panel-head">
+                  <span class="module-chip">${m.chip}</span>
+                  ${idx === 0 ? `<h1>${m.title}</h1>` : `<h2>${m.title}</h2>`}
+                  <p class="lead">${m.lead}</p>
+                </div>
+                <div class="accordion">${itemsHtml}</div>
+                <div class="next-row">
+                  <span>${isLast ? d.doneHint : d.swipeHint(idx + 2)}</span>
+                  <button type="button" class="next-btn" data-go="${isLast ? 0 : idx + 1}">${isLast ? d.topBtn : d.nextBtn}</button>
+                </div>
+              </div>
+            </section>
+          `;
+        }).join("");
+
+        dotsBox.innerHTML = d.modules.map((_, i) =>
+          `<button type="button" class="dot${i === 0 ? " active" : ""}" data-go="${i}" aria-label="Module ${i + 1}"></button>`
+        ).join("");
+
+        if (observer) observer.disconnect();
+        const decks = Array.from(scroller.querySelectorAll("section.deck"));
+        const dots = Array.from(dotsBox.querySelectorAll(".dot"));
+        if ("IntersectionObserver" in window) {
+          observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const idx = Number(entry.target.dataset.index);
+                dots.forEach((dot, i) => dot.classList.toggle("active", i === idx));
+              }
+            });
+          }, { root: scroller, threshold: 0.55 });
+          decks.forEach((deck) => observer.observe(deck));
+        }
+
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set("lang", currentLang);
+          history.replaceState(null, "", u.toString());
+        } catch (e) {}
+      }
+
+      document.getElementById("lang-switch").addEventListener("click", (e) => {
+        const btn = e.target.closest(".lang-btn");
+        if (btn) render(btn.dataset.lang);
+      });
+
+      document.addEventListener("click", (e) => {
+        const navBtn = e.target.closest("[data-go]");
+        if (navBtn) {
+          const idx = Number(navBtn.dataset.go);
+          const target = scroller.querySelector(`section.deck[data-index="${idx}"]`);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        const accBtn = e.target.closest(".acc-btn");
+        if (!accBtn) return;
+        const acc = accBtn.closest(".accordion");
+        const item = accBtn.closest(".acc-item");
+        if (!acc || !item) return;
+        const willOpen = !item.classList.contains("open");
+        acc.querySelectorAll(".acc-item").forEach((el) => {
+          el.classList.remove("open");
+          const s = el.querySelector(".sign");
+          if (s) s.textContent = "+";
+        });
+        if (willOpen) {
+          item.classList.add("open");
+          const s = accBtn.querySelector(".sign");
+          if (s) s.textContent = "−";
+        }
+      });
+
+      render(currentLang);
+    })();
+  </script>
+</body>
+</html>
