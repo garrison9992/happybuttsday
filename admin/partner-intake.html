@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HappyButtsDay — Partner Intake</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-top: #fffdf9;
+      --bg-mid: #fdf5f2;
+      --bg-bottom: #f9ebe6;
+      --card: rgba(255, 255, 255, 0.96);
+      --border: rgba(190, 105, 118, 0.22);
+      --text: #2e2022;
+      --muted: #6e595c;
+      --accent: #c95b6b;
+      --accent-soft: rgba(201, 91, 107, 0.12);
+      --green: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 18px 14px 40px;
+    }
+    .wrap { max-width: 700px; margin: 0 auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 16px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, #f472b6, #f59e0b); }
+    .lang-switch { display: flex; gap: 6px; }
+    .lang-btn {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: #fff; border-color: transparent; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+      box-shadow: 0 8px 24px rgba(145, 78, 88, 0.06);
+    }
+    h1 { font-size: 20px; margin-bottom: 6px; }
+    p.sub { color: var(--muted); font-size: 13px; line-height: 1.5; margin-bottom: 14px; }
+    .radio-group {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 16px;
+    }
+    .radio-card {
+      display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+      border-radius: 12px; border: 1px solid var(--border); background: #fff;
+      font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.15s ease;
+    }
+    .radio-card input { width: auto; accent-color: var(--accent); }
+    .radio-card.active {
+      background: var(--accent-soft); color: var(--accent); border-color: var(--accent);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    label.fld-lbl { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
+      font-family: inherit; font-size: 14px; background: #fff; color: var(--text);
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    .checks { display: flex; gap: 14px; margin-top: 6px; font-size: 12px; }
+    .checks label { display: inline-flex; align-items: center; gap: 5px; margin: 0; cursor: pointer; font-weight: 600; color: var(--muted); }
+    .checks input { width: auto; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .btn {
+      flex: 1; min-width: 140px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border);
+      font-weight: 700; font-size: 14px; cursor: pointer; text-align: center; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    .btn.ghost { background: #fff; color: var(--text); }
+    .hidden { display: none !important; }
+    .msg { margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--accent); }
+    .success-box { text-align: center; padding: 18px 8px; }
+    .success-icon {
+      width: 48px; height: 48px; border-radius: 50%; background: rgba(22, 163, 74, 0.14);
+      color: var(--green); font-size: 24px; display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><span class="dot"></span><span>HappyButtsDay</span></div>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" data-lang="hy">HY</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <div id="form-card" class="card">
+      <h1 id="t-title">Գործընկերոջ գրանցման հայտ</h1>
+      <p class="sub" id="t-sub">Ընտրեք Ձեր կարգավիճակը և լրացրեք տվյալները։ Հայտը կուղարկվի հաստատման։</p>
+
+      <!-- Unified Partner Type Radio Buttons -->
+      <div class="radio-group" id="role-group">
+        <label class="radio-card active">
+          <input type="radio" name="partner_role" value="seller_qr" checked />
+          <span id="t-role-qr">Սանտեխնիկայի խանութ</span>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="partner_role" value="seller_display" />
+          <span id="t-role-display">Սրահ / Ցուցադրություն</span>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="partner_role" value="referrer" />
+          <span id="t-role-referrer">Առաջարկող / Վարպետ</span>
+        </label>
+      </div>
+
+      <form id="intake-form">
+        <!-- Unified Cascading Region Dropdowns (AM / GE -> City -> Official District) -->
+        <div class="grid-3">
+          <div>
+            <label class="fld-lbl" id="t-country">Երկիր</label>
+            <select id="f-country">
+              <option value="AM">Armenia (AM)</option>
+              <option value="GE">Georgia (GE)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fld-lbl" id="t-city">Քաղաք</label>
+            <select id="f-city"></select>
+          </div>
+          <div>
+            <label class="fld-lbl" id="t-district">Վարչական շրջան / Տարածք</label>
+            <select id="f-district"></select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="fld-lbl" id="t-shop">Խանութի / կազմակերպության անուն</label>
+            <input id="f-shop" required />
+          </div>
+          <div>
+            <label class="fld-lbl" id="t-contact">Կոնտակտային անձ</label>
+            <input id="f-contact" required />
+          </div>
+        </div>
+
+        <div>
+          <label class="fld-lbl" id="t-address">Փողոց / շենք (ըստ ցանկության)</label>
+          <input id="f-address" />
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="fld-lbl" id="t-phone1">Հեռախոս 1</label>
+            <input id="f-phone1" placeholder="+374..." required />
+            <div class="checks">
+              <label><input type="checkbox" id="f-p1-wa" checked /> WhatsApp</label>
+              <label><input type="checkbox" id="f-p1-tg" /> Telegram</label>
+            </div>
+          </div>
+          <div>
+            <label class="fld-lbl" id="t-phone2">Հեռախոս 2 (ըստ ցանկության)</label>
+            <input id="f-phone2" placeholder="+374..." />
+            <div class="checks">
+              <label><input type="checkbox" id="f-p2-wa" /> WhatsApp</label>
+              <label><input type="checkbox" id="f-p2-tg" /> Telegram</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="fld-lbl" id="t-email">Էլ. փոստ</label>
+            <input id="f-email" type="email" />
+          </div>
+          <div>
+            <label class="fld-lbl" id="t-web">Կայք / Սոցցանց</label>
+            <input id="f-web" placeholder="https://" />
+          </div>
+        </div>
+
+        <div>
+          <label class="fld-lbl" id="t-notes">Նշումներ</label>
+          <textarea id="f-notes"></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="t-submit">Ուղարկել</button>
+          <a href="index.html" class="btn ghost" id="t-home">Վերադառնալ գլխավոր</a>
+        </div>
+        <div class="msg" id="form-msg"></div>
+      </form>
+    </div>
+
+    <div id="success-card" class="card success-box hidden">
+      <div class="success-icon">✓</div>
+      <h1 id="t-ok-title">Հայտը ուղարկված է</h1>
+      <p class="sub" id="t-ok-sub">Շնորհակալություն։ Մենք կստուգենք տվյալները և կկապվենք Ձեզ հետ։</p>
+      <div class="actions" style="justify-content:center;">
+        <a href="index.html" class="btn primary" id="t-ok-home">Գլխավոր էջ</a>
+        <button type="button" class="btn ghost" id="t-ok-again">Ուղարկել ևս մեկ հայտ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://dqpvufpsuowocskfasjh.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_ySbKcSAj2352JclreKl54A_2poVZGox";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const I18N = {
+      hy: {
+        title: "Գործընկերոջ գրանցման հայտ",
+        sub: "Ընտրեք Ձեր կարգավիճակը և լրացրեք տվյալները։ Հայտը կուղարկվի հաստատման։",
+        roleQr: "Սանտեխնիկայի խանութ",
+        roleDisplay: "Սրահ / Ցուցադրություն",
+        roleReferrer: "Առաջարկող / Վարպետ",
+        country: "Երկիր",
+        city: "Քաղաք",
+        district: "Վարչական շրջան / Տարածք",
+        shop: "Խանութի / կազմակերպության անուն",
+        contact: "Կոնտակտային անձ",
+        address: "Փողոց / շենք (ըստ ցանկության)",
+        phone1: "Հեռախոս 1",
+        phone2: "Հեռախոս 2 (ըստ ցանկության)",
+        email: "Էլ. փոստ",
+        web: "Կայք / Սոցցանց",
+        notes: "Նշումներ",
+        submit: "Ուղարկել",
+        sending: "Ուղարկվում է...",
+        home: "Վերադառնալ գլխավոր",
+        okTitle: "Հայտը ուղարկված է",
+        okSub: "Շնորհակալություն։ Մենք կստուգենք տվյալները և կկապվենք Ձեզ հետ։",
+        okHome: "Գլխավոր էջ",
+        okAgain: "Ուղարկել ևս մեկ հայտ",
+        err: "Չհաջողվեց ուղարկել. փորձեք կրկին։"
+      },
+      ru: {
+        title: "Заявка партнёра",
+        sub: "Выберите тип партнёрства и заполните форму. Заявка поступит на проверку.",
+        roleQr: "Магазин сантехники",
+        roleDisplay: "Салон / Выставка образца",
+        roleReferrer: "Рекомендатель / Мастер",
+        country: "Страна",
+        city: "Город",
+        district: "Административный район",
+        shop: "Название магазина / компании",
+        contact: "Контактное лицо",
+        address: "Улица / дом (необязательно)",
+        phone1: "Телефон 1",
+        phone2: "Телефон 2 (необязательно)",
+        email: "Эл. почта",
+        web: "Сайт / Соцсеть",
+        notes: "Комментарий",
+        submit: "Отправить",
+        sending: "Отправка...",
+        home: "На главную",
+        okTitle: "Заявка отправлена",
+        okSub: "Спасибо! Мы проверим данные и свяжемся с вами.",
+        okHome: "На главную",
+        okAgain: "Отправить ещё",
+        err: "Не удалось отправить. Попробуйте снова."
+      },
+      en: {
+        title: "Partner Intake Form",
+        sub: "Select your partner type and fill in your details. Submissions go to our review queue.",
+        roleQr: "Bath / Plumbing Shop",
+        roleDisplay: "Salon / Display Partner",
+        roleReferrer: "Referrer / Installer",
+        country: "Country",
+        city: "City",
+        district: "Administrative District",
+        shop: "Shop / Business Name",
+        contact: "Contact Person",
+        address: "Street / Building (optional)",
+        phone1: "Phone 1",
+        phone2: "Phone 2 (optional)",
+        email: "Email",
+        web: "Website / Social",
+        notes: "Notes",
+        submit: "Submit",
+        sending: "Sending...",
+        home: "Back to Home",
+        okTitle: "Submitted",
+        okSub: "Thank you! We will review your details and reach out soon.",
+        okHome: "Back to Home",
+        okAgain: "Submit Another",
+        err: "Could not submit. Please try again."
+      }
+    };
+
+    // Complete Yerevan 12 official administrative districts + major AM & GE cities
+    const REGION_MAP = {
+      AM: {
+        "Yerevan (Երևան)": [
+          "Ajapnyak (Աջափնյակ)",
+          "Arabkir (Արաբկիր)",
+          "Avan (Ավան)",
+          "Davtashen (Դավթաշեն)",
+          "Erebuni (Էրեբունի)",
+          "Kanaker-Zeytun (Քանաքեռ-Զեյթուն)",
+          "Kentron (Կենտրոն)",
+          "Malatia-Sebastia (Մալաթիա-Սեբաստիա)",
+          "Nor Nork (Նոր Նորք)",
+          "Nork-Marash (Նորք-Մարաշ)",
+          "Nubarashen (Նուբարաշեն)",
+          "Shengavit (Շենգավիթ)"
+        ],
+        "Abovyan (Աբովյան)": ["Center / All Areas"],
+        "Armavir (Արմավիր)": ["Center / All Areas"],
+        "Artashat (Արտաշատ)": ["Center / All Areas"],
+        "Ashtarak (Աշտարակ)": ["Center / All Areas"],
+        "Charentsavan (Չարենցավան)": ["Center / All Areas"],
+        "Dilijan (Դիլիջան)": ["Center / All Areas"],
+        "Ejmiatsin / Vagharshapat (Վաղարշապատ)": ["Center / All Areas"],
+        "Gavar (Գավառ)": ["Center / All Areas"],
+        "Goris (Գորիս)": ["Center / All Areas"],
+        "Gyumri (Գյումրի)": ["Center / Ani / Mush / All Areas"],
+        "Hrazdan (Հրազդան)": ["Center / All Areas"],
+        "Ijevan (Իջևան)": ["Center / All Areas"],
+        "Kapan (Կապան)": ["Center / All Areas"],
+        "Masis (Մասիս)": ["Center / All Areas"],
+        "Sevan (Սևան)": ["Center / All Areas"],
+        "Spitak (Սպիտակ)": ["Center / All Areas"],
+        "Vanadzor (Վանաձոր)": ["Center / Taron / All Areas"],
+        "Yeghegnadzor (Եղեգնաձոր)": ["Center / All Areas"]
+      },
+      GE: {
+        "Tbilisi": ["Vake", "Saburtalo", "Old Tbilisi (Mtatsminda)", "Didube", "Isani", "Samgori", "Gldani", "Nadzaladevi", "Chugureti", "Krtsanisi"],
+        "Batumi": ["Old Batumi", "Khimshiashvili", "Bagrationi", "Tamari", "Gonio-Kvariati"],
+        "Kutaisi": ["Center / All Areas"],
+        "Rustavi": ["Center / All Areas"],
+        "Zugdidi": ["Center / All Areas"],
+        "Gori": ["Center / All Areas"],
+        "Poti": ["Center / All Areas"]
+      }
+    };
+
+    let currentLang = "hy";
+    let currentRole = "seller_qr";
+
+    const fCountry = document.getElementById("f-country");
+    const fCity = document.getElementById("f-city");
+    const fDistrict = document.getElementById("f-district");
+
+    function syncCities() {
+      const cities = Object.keys(REGION_MAP[fCountry.value] || {});
+      fCity.innerHTML = cities.map(c => `<option value="${c}">${c}</option>`).join("");
+      syncDistricts();
+    }
+    function syncDistricts() {
+      const dists = (REGION_MAP[fCountry.value] || {})[fCity.value] || [];
+      fDistrict.innerHTML = dists.map(d => `<option value="${d}">${d}</option>`).join("");
+    }
+    fCountry.addEventListener("change", syncCities);
+    fCity.addEventListener("change", syncDistricts);
+    syncCities();
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const t = I18N[lang];
+      document.getElementById("t-title").textContent = t.title;
+      document.getElementById("t-sub").textContent = t.sub;
+      document.getElementById("t-role-qr").textContent = t.roleQr;
+      document.getElementById("t-role-display").textContent = t.roleDisplay;
+      document.getElementById("t-role-referrer").textContent = t.roleReferrer;
+      document.getElementById("t-country").textContent = t.country;
+      document.getElementById("t-city").textContent = t.city;
+      document.getElementById("t-district").textContent = t.district;
+      document.getElementById("t-shop").textContent = t.shop;
+      document.getElementById("t-contact").textContent = t.contact;
+      document.getElementById("t-address").textContent = t.address;
+      document.getElementById("t-phone1").textContent = t.phone1;
+      document.getElementById("t-phone2").textContent = t.phone2;
+      document.getElementById("t-email").textContent = t.email;
+      document.getElementById("t-web").textContent = t.web;
+      document.getElementById("t-notes").textContent = t.notes;
+      document.getElementById("t-submit").textContent = t.submit;
+      document.getElementById("t-home").textContent = t.home;
+      document.getElementById("t-ok-title").textContent = t.okTitle;
+      document.getElementById("t-ok-sub").textContent = t.okSub;
+      document.getElementById("t-ok-home").textContent = t.okHome;
+      document.getElementById("t-ok-again").textContent = t.okAgain;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    document.querySelectorAll('input[name="partner_role"]').forEach(radio => {
+      radio.addEventListener("change", () => {
+        currentRole = radio.value;
+        document.querySelectorAll(".radio-card").forEach(card => {
+          card.classList.toggle("active", card.querySelector("input").checked);
+        });
+      });
+    });
+
+    document.getElementById("intake-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const t = I18N[currentLang];
+      const msgEl = document.getElementById("form-msg");
+      const btn = document.getElementById("t-submit");
+      msgEl.textContent = "";
+      btn.disabled = true;
+      btn.textContent = t.sending;
+
+      const shopVal = document.getElementById("f-shop").value.trim();
+      const contactVal = document.getElementById("f-contact").value.trim();
+      const addrVal = document.getElementById("f-address").value.trim();
+
+      const partnerType = currentRole === "referrer" ? "referrer" : "seller";
+      const channelType = currentRole === "seller_display" ? "display_salon" : (currentRole === "seller_qr" ? "qr_shop" : null);
+
+      const payload = {
+        channel_type: channelType,
+        country_code: fCountry.value,
+        city: fCity.value,
+        district: fDistrict.value,
+        shop_name_hy: currentLang === "hy" ? shopVal : "",
+        shop_name_ru: currentLang === "ru" ? shopVal : "",
+        shop_name_en: currentLang === "en" ? shopVal : "",
+        contact_name_hy: currentLang === "hy" ? contactVal : "",
+        contact_name_ru: currentLang === "ru" ? contactVal : "",
+        contact_name_en: currentLang === "en" ? contactVal : "",
+        address_hy: currentLang === "hy" ? addrVal : "",
+        address_ru: currentLang === "ru" ? addrVal : "",
+        address_en: currentLang === "en" ? addrVal : "",
+        phone_1: document.getElementById("f-phone1").value.trim(),
+        phone_1_wa: document.getElementById("f-p1-wa").checked,
+        phone_1_tg: document.getElementById("f-p1-tg").checked,
+        phone_2: document.getElementById("f-phone2").value.trim(),
+        phone_2_wa: document.getElementById("f-p2-wa").checked,
+        phone_2_tg: document.getElementById("f-p2-tg").checked,
+        email: document.getElementById("f-email").value.trim(),
+        website: document.getElementById("f-web").value.trim(),
+        notes: document.getElementById("f-notes").value.trim()
+      };
+
+      const { error } = await sb.from("pending_partners").insert({
+        partner_type: partnerType,
+        submitted_lang: currentLang,
+        payload
+      });
+
+      btn.disabled = false;
+      btn.textContent = t.submit;
+
+      if (error) {
+        msgEl.textContent = `${t.err} (${error.message})`;
+        return;
+      }
+
+      document.getElementById("form-card").classList.add("hidden");
+      document.getElementById("success-card").classList.remove("hidden");
+    });
+
+    document.getElementById("t-ok-again").addEventListener("click", () => {
+      document.getElementById("intake-form").reset();
+      syncCities();
+      document.querySelectorAll(".radio-card").forEach(card => {
+        card.classList.toggle("active", card.querySelector("input").checked);
+      });
+      currentRole = document.querySelector('input[name="partner_role"]:checked').value;
+      document.getElementById("success-card").classList.add("hidden");
+      document.getElementById("form-card").classList.remove("hidden");
+    });
+
+    applyLang("hy");
+  </script>
+</body>
+</html>
