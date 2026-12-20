@@ -1597,5 +1597,17 @@
       setLang(params.get("lang") || "hy");
     })();
   </script>
+
+<script>
+(function () {
+  var s = document.createElement('script');
+  // 加分钟级时间戳防 GitHub Pages / 浏览器缓存，删文件后约 1 分钟自动生效
+  s.src = './promo.js?v=' + Math.floor(Date.now() / 60000);
+  s.async = true;
+  s.onerror = function () {}; // promo.js 不存在时静默跳过
+  document.body.appendChild(s);
+})();
+</script>
+
 </body>
 </html>
