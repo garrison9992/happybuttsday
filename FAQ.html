@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hy">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -121,27 +121,27 @@
   <div class="box">
     <div class="header-bar">
       <div class="lang-switch" aria-label="Language switcher">
-        <button type="button" class="lang-btn active" data-lang="hy">HY</button>
+        <button type="button" class="lang-btn" data-lang="hy">HY</button>
         <button type="button" class="lang-btn" data-lang="ru">RU</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
       </div>
     </div>
 
     <nav class="top-nav" aria-label="Page navigation">
-      <a class="nav-btn" href="./index.html" id="top-home-link">← Գլխավոր</a>
-      <a class="nav-btn primary" href="./intake.html" id="top-intake-link">Ստուգել համատեղելիությունը</a>
+      <a class="nav-btn" href="./index.html" id="top-home-link">← Home</a>
+      <a class="nav-btn primary" href="./intake.html" id="top-intake-link">Check Fit</a>
     </nav>
 
-    <h1 id="page-title">Հաճախ տրվող հարցեր (FAQ)</h1>
+    <h1 id="page-title">Frequently Asked Questions (FAQ)</h1>
 
     <div id="faq-list"></div>
 
     <a class="chat-btn" id="chat-link" href="#" target="_blank" rel="noopener">WhatsApp</a>
-    <p class="note" id="foot-note">Նվեր՝ 1 ֆիլտր տեղադրման պահին · Փոխել 6 ամիսը մեկ · Վճարում՝ տեղում ստուգելուց հետո</p>
+    <p class="note" id="foot-note">1 free filter included on delivery · Replace every 6 months · Pay after on-site inspection</p>
 
     <nav class="bottom-nav" aria-label="Bottom page navigation">
-      <a class="nav-btn" href="./index.html" id="bot-home-link">← Գլխավոր</a>
-      <a class="nav-btn primary" href="./intake.html" id="bot-intake-link">Ստուգել համատեղելիությունը</a>
+      <a class="nav-btn" href="./index.html" id="bot-home-link">← Home</a>
+      <a class="nav-btn primary" href="./intake.html" id="bot-intake-link">Check Fit</a>
     </nav>
   </div>
 
@@ -223,21 +223,22 @@
     };
 
     function render(lang) {
-      const d = data[lang] || data.hy;
-      document.documentElement.lang = lang;
-      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      const safeLang = data[lang] ? lang : "en";
+      const d = data[safeLang];
+      document.documentElement.lang = safeLang;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === safeLang));
       document.getElementById("page-title").textContent = d.title;
 
       ["top-home-link", "bot-home-link"].forEach(id => {
         const el = document.getElementById(id);
         el.textContent = d.home;
-        el.href = withParams("./index.html", lang);
+        el.href = withParams("./index.html", safeLang);
       });
 
       ["top-intake-link", "bot-intake-link"].forEach(id => {
         const el = document.getElementById(id);
         el.textContent = d.intake;
-        el.href = withParams("./intake.html", lang);
+        el.href = withParams("./intake.html", safeLang);
       });
 
       document.getElementById("chat-link").textContent = d.chat;
@@ -254,8 +255,16 @@
     }
 
     document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => render(b.dataset.lang)));
-    const initialLang = (params.get("lang") || "").toLowerCase();
-    render(data[initialLang] ? initialLang : "hy");
+    function detectBrowserLang() {
+      const raw = (navigator.languages && navigator.languages.length
+        ? navigator.languages[0]
+        : (navigator.language || navigator.userLanguage || "")).toLowerCase().trim();
+      const base = raw.split(/[-_]/)[0];
+      return data[base] ? base : "en";
+    }
+
+    const initialLang = (params.get("lang") || "").trim().toLowerCase().split(/[-_]/)[0];
+    render(data[initialLang] ? initialLang : detectBrowserLang());
   </script>
 </body>
 </html>

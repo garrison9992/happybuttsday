@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hy">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -112,63 +112,63 @@
   <div class="box">
     <div class="header-bar">
       <div class="lang-switch" aria-label="Language switcher">
-        <button type="button" class="lang-btn active" data-lang="hy">HY</button>
+        <button type="button" class="lang-btn" data-lang="hy">HY</button>
         <button type="button" class="lang-btn" data-lang="ru">RU</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
       </div>
     </div>
 
     <nav class="top-nav" aria-label="Page navigation">
-      <a class="nav-btn" href="./index.html" id="top-home-link" data-i18n="nav_home">← Գլխավոր</a>
+      <a class="nav-btn" href="./index.html" id="top-home-link" data-i18n="nav_home">← Home</a>
       <a class="nav-btn" href="./FAQ.html" id="top-faq-link" data-i18n="nav_faq">FAQ</a>
     </nav>
 
-    <h1 data-i18n="title">Զուգարանակոնքի և սանտեխնիկայի ստուգում</h1>
-    <p data-i18n="subtitle">Լրացրեք հիմնական տվյալները, ընտրեք լուսանկարները (զուգարանակոնք, 220V վարդակ, փական), ապա ուղարկեք WhatsApp/Telegram և կցեք լուսանկարները։</p>
+    <h1 data-i18n="title">Toilet &amp; Plumbing Fit Check</h1>
+    <p data-i18n="subtitle">Fill basic info, select your photos (toilet shape, 220V outlet, valve/rust check), then send to WhatsApp/Telegram and attach the photos.</p>
 
     <form id="f">
-      <label for="addr" data-i18n="lbl_addr">Թաղամաս / Փողոց (Երևան)</label>
-      <input id="addr" required placeholder="Օր. Կենտրոն / Կոմիտաս" />
+      <label for="addr" data-i18n="lbl_addr">District / Street (Yerevan)</label>
+      <input id="addr" required placeholder="e.g. Kentron / Komitas" />
 
-      <label for="phone" data-i18n="lbl_phone">Հեռախոս / WhatsApp</label>
+      <label for="phone" data-i18n="lbl_phone">Phone / WhatsApp</label>
       <input id="phone" required placeholder="+374 ..." />
 
-      <label for="type" data-i18n="lbl_type">Զուգարանակոնքի տեսակը</label>
+      <label for="type" data-i18n="lbl_type">Toilet Type</label>
       <select id="type">
-        <option value="Floor Standard (510mm)" data-i18n="opt_type_1">Հատակի ստանդարտ (510 մմ)</option>
-        <option value="Floor Compact (480mm)" data-i18n="opt_type_2">Հատակի կարճ (480 մմ)</option>
-        <option value="Wall-Hung (Concealed)" data-i18n="opt_type_3">Կախովի (ներկառուցված)</option>
+        <option value="Floor Standard (510mm)" data-i18n="opt_type_1">Floor Standard (510mm)</option>
+        <option value="Floor Compact (480mm)" data-i18n="opt_type_2">Floor Compact (480mm)</option>
+        <option value="Wall-Hung (Concealed)" data-i18n="opt_type_3">Wall-Hung (Concealed)</option>
       </select>
 
-      <label for="outlet" data-i18n="lbl_outlet">Կա՞ 220V վարդակ կողքին</label>
+      <label for="outlet" data-i18n="lbl_outlet">220V Outlet Nearby?</label>
       <select id="outlet">
-        <option value="Yes (EU 220V, grounded)" data-i18n="opt_out_1">Այո (EU 220V, հողանցումով)</option>
-        <option value="Yes (EU 220V, no ground)" data-i18n="opt_out_2">Այո (EU 220V, առանց հողանցման)</option>
-        <option value="Extension cord / nearby room only" data-i18n="opt_out_3">Երկարացման լար / հարևան սենյակից</option>
-        <option value="No outlet (need electrician)" data-i18n="opt_out_4">Չկա վարդակ (պետք է էլեկտրիկ)</option>
-        <option value="Not sure / need photo check" data-i18n="opt_out_5">Վստահ չեմ / ստուգել լուսանկարով</option>
+        <option value="Yes (EU 220V, grounded)" data-i18n="opt_out_1">Yes (EU 220V, grounded)</option>
+        <option value="Yes (EU 220V, no ground)" data-i18n="opt_out_2">Yes (EU 220V, no ground)</option>
+        <option value="Extension cord / nearby room only" data-i18n="opt_out_3">Extension cord / nearby room only</option>
+        <option value="No outlet (need electrician)" data-i18n="opt_out_4">No outlet (need electrician)</option>
+        <option value="Not sure / need photo check" data-i18n="opt_out_5">Not sure / need photo check</option>
       </select>
 
-      <label for="rust" data-i18n="lbl_rust">Փականի և խողովակի ժանգի վիճակը</label>
+      <label for="rust" data-i18n="lbl_rust">Valve &amp; Fitting Rust Status</label>
       <select id="rust">
-        <option value="Clean / No rust" data-i18n="opt_rust_1">Մաքուր / առանց ժանգի</option>
-        <option value="Slight rust / Scale" data-i18n="opt_rust_2">Թեթև ժանգ / կիր</option>
-        <option value="Heavy rust / Hidden" data-i18n="opt_rust_3">Ուժեղ ժանգ / փակ է</option>
+        <option value="Clean / No rust" data-i18n="opt_rust_1">Clean / No rust</option>
+        <option value="Slight rust / Scale" data-i18n="opt_rust_2">Slight rust / Scale</option>
+        <option value="Heavy rust / Hidden" data-i18n="opt_rust_3">Heavy rust / Hidden</option>
       </select>
 
-      <label for="photos" data-i18n="lbl_photos">Լուսանկարներ (զուգարանակոնք, վարդակ, փական)</label>
+      <label for="photos" data-i18n="lbl_photos">Photos (Toilet, Outlet, Valve/Rust)</label>
       <input id="photos" type="file" accept="image/*" multiple />
       <div class="preview" id="preview"></div>
 
-      <label for="note" data-i18n="lbl_note">Նշումներ</label>
-      <textarea id="note" rows="2" placeholder="Լրացուցիչ..."></textarea>
+      <label for="note" data-i18n="lbl_note">Notes</label>
+      <textarea id="note" rows="2" placeholder="Optional..."></textarea>
 
-      <button class="submit-btn" type="submit" data-i18n="btn_submit">Ստեղծել հաղորդագրություն և բացել չատը</button>
-      <div class="tip" data-i18n="tip">Հուշում. բրաուզերի հղումները չեն կարող ավտոմատ կցել լուսանկարները։ Չատը բացվելուց հետո կցեք 3 լուսանկարը պատկերասրահից։</div>
+      <button class="submit-btn" type="submit" data-i18n="btn_submit">Generate Message &amp; Open Chat</button>
+      <div class="tip" data-i18n="tip">Tip: Browser links cannot auto-attach local files; after chat opens, attach the 3 photos from your gallery.</div>
     </form>
 
     <nav class="bottom-nav" aria-label="Bottom page navigation">
-      <a class="nav-btn" href="./index.html" id="bot-home-link" data-i18n="nav_home">← Գլխավոր</a>
+      <a class="nav-btn" href="./index.html" id="bot-home-link" data-i18n="nav_home">← Home</a>
       <a class="nav-btn" href="./FAQ.html" id="bot-faq-link" data-i18n="nav_faq">FAQ</a>
     </nav>
   </div>
@@ -269,7 +269,7 @@
       }
     };
 
-    let currentLang = "hy";
+    let currentLang = "en";
 
     function updateNavLinks(lang) {
       ["top-home-link", "top-faq-link", "bot-home-link", "bot-faq-link"].forEach((id) => {
@@ -286,7 +286,7 @@
     }
 
     function setLang(lang) {
-      if (!dict[lang]) lang = "hy";
+      if (!dict[lang]) lang = "en";
       currentLang = lang;
       document.documentElement.lang = lang;
       document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -305,8 +305,16 @@
       btn.addEventListener("click", () => setLang(btn.getAttribute("data-lang")));
     });
 
-    const initialLang = (params.get("lang") || "").toLowerCase();
-    setLang(dict[initialLang] ? initialLang : "hy");
+    function detectBrowserLang() {
+      const raw = (navigator.languages && navigator.languages.length
+        ? navigator.languages[0]
+        : (navigator.language || navigator.userLanguage || "")).toLowerCase().trim();
+      const base = raw.split(/[-_]/)[0];
+      return dict[base] ? base : "en";
+    }
+
+    const initialLang = (params.get("lang") || "").trim().toLowerCase().split(/[-_]/)[0];
+    setLang(dict[initialLang] ? initialLang : detectBrowserLang());
 
     document.getElementById("photos").addEventListener("change", (e) => {
       const p = document.getElementById("preview");

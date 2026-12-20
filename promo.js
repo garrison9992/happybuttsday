@@ -40,8 +40,29 @@
     try { sessionStorage.setItem(storeKey, '1'); } catch (e) {}
   }
 
+  var SUPPORTED_LANGS = { hy: true, ru: true, en: true };
+
+  function detectBrowserLang() {
+    var raw = (navigator.languages && navigator.languages.length
+      ? navigator.languages[0]
+      : (navigator.language || navigator.userLanguage || '')).toLowerCase().trim();
+    var base = raw.split(/[-_]/)[0];
+    return SUPPORTED_LANGS[base] ? base : 'en';
+  }
+
+  function resolveLang() {
+    var docLang = (document.documentElement.lang || '').toLowerCase().trim().split(/[-_]/)[0];
+    if (SUPPORTED_LANGS[docLang]) return docLang;
+    try {
+      var src = new URLSearchParams(location.search);
+      var paramLang = (src.get('lang') || '').toLowerCase().trim().split(/[-_]/)[0];
+      if (SUPPORTED_LANGS[paramLang]) return paramLang;
+    } catch (e) {}
+    return detectBrowserLang();
+  }
+
   function show() {
-    var lang = (document.documentElement.lang || 'hy').toLowerCase().slice(0, 2);
+    var lang = resolveLang();
     var imgPath = (CONFIG.imagesByLang && CONFIG.imagesByLang[lang]) || CONFIG.defaultImage;
     if (!imgPath) return;
 
