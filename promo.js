@@ -4,7 +4,7 @@
     enabled: true,                    // 改成 false 也能一键关闭
     campaignId: 'outlet-subsidy-50',  // 每次换新活动改一下名称，老访客也能看到新海报
     delayMs: 1800,                    // 进页 1.8 秒后弹出，避免一打开就糊脸
-    defaultImage: './promo.jpg',      // 单图模式：根目录放 promo.jpg
+    defaultImage: './promo-hy.jpg',      // 单图模式：根目录放 promo.jpg
     imagesByLang: {                   // 三语分图模式：做好图后取消注释即可
       // hy: './promo-hy.jpg',
       // ru: './promo-ru.jpg',
