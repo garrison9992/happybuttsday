@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Smart Bidet Seat — Yerevan</title>
+  <!-- 【模块开始：页面主题变量与全局样式】作用：定义色彩变量、重置默认边距、配置花瓣动画、顶部导航、全屏吸附滑动、小图放大轮播及桌面/移动端布局 -->
   <style>
     :root {
       --bg-top: #fffdf9;
@@ -331,33 +332,33 @@
       gap: 6px;
     }
 
-    /* Slide 7 (index 6) fix: prevent long Armenian heading wrap from overlapping WhatsApp CTA */
-    section.slide[data-index="6"] .stage-left {
+    /* Slide 8 (index 7) fix: prevent long Armenian heading wrap from overlapping WhatsApp CTA */
+    section.slide[data-index="7"] .stage-left {
       flex: 0.92;
     }
 
-    section.slide[data-index="6"] .stage-right {
+    section.slide[data-index="7"] .stage-right {
       flex: 1.18;
       min-height: 0;
       gap: 5px;
     }
 
-    section.slide[data-index="6"] .stage-right h2 {
+    section.slide[data-index="7"] .stage-right h2 {
       font-size: clamp(16px, 4vw, 20px);
       line-height: 1.15;
     }
 
-    section.slide[data-index="6"] .mini-grid {
+    section.slide[data-index="7"] .mini-grid {
       min-height: 0;
       overflow: hidden;
       gap: 5px;
     }
 
-    section.slide[data-index="6"] .mini-card {
+    section.slide[data-index="7"] .mini-card {
       padding: 5px 14px 5px 8px;
     }
 
-    section.slide[data-index="6"] .cta-btn {
+    section.slide[data-index="7"] .cta-btn {
       position: relative;
       z-index: 2;
       flex-shrink: 0;
@@ -421,6 +422,11 @@
       object-fit: cover;
       object-position: 28% 72%;
       transform: scale(1);
+    }
+
+    .visual-box img.focus-home {
+      object-fit: cover;
+      object-position: 65% center;
     }
 
     .video-box video {
@@ -1116,8 +1122,10 @@
       }
     }
   </style>
+  <!-- 【模块结束：页面主题变量与全局样式】 -->
 </head>
 <body>
+  <!-- 【模块开始：背景光晕与漂浮花瓣层】作用：渲染暖色光晕和纯 CSS 向上飘散的花瓣装饰 -->
   <div class="sun-glow"></div>
   <div class="petals-layer" aria-hidden="true">
     <span class="petal" style="--sx:-8vw;--sz:13px;--dur:13s;--del:-2s;"></span>
@@ -1135,7 +1143,9 @@
     <span class="petal" style="--sx:58vw;--sz:15px;--dur:15s;--del:-13s;"></span>
     <span class="petal warm" style="--sx:72vw;--sz:12px;--dur:14s;--del:-2.5s;"></span>
   </div>
+  <!-- 【模块结束：背景光晕与漂浮花瓣层】 -->
 
+  <!-- 【模块开始：顶部导航与语言切换器】作用：展示品牌标识、FAQ 入口及 HY/RU/EN 语言切换按钮 -->
   <header>
     <div class="brand">
       <span class="brand-dot"></span>
@@ -1153,7 +1163,9 @@
       </div>
     </div>
   </header>
+  <!-- 【模块结束：顶部导航与语言切换器】 -->
 
+  <!-- 【模块开始：右侧分页指示点】作用：提供 8 个全屏幻灯片的快速定位与当前页高亮 -->
   <nav class="dots" id="dots">
     <button type="button" class="dot active" data-slide="0" aria-label="Slide 1"></button>
     <button type="button" class="dot" data-slide="1" aria-label="Slide 2"></button>
@@ -1162,14 +1174,17 @@
     <button type="button" class="dot" data-slide="4" aria-label="Slide 5"></button>
     <button type="button" class="dot" data-slide="5" aria-label="Slide 6"></button>
     <button type="button" class="dot" data-slide="6" aria-label="Slide 7"></button>
+    <button type="button" class="dot" data-slide="7" aria-label="Slide 8"></button>
   </nav>
+  <!-- 【模块结束：右侧分页指示点】 -->
 
+  <!-- 【模块开始：全屏展示幻灯片主体】作用：承载 8 屏产品卖点、演示视频、居家实景图、卖点小卡片及底部 WhatsApp/FAQ 入口 -->
   <main id="scroller">
     <section class="slide" data-index="0">
       <div class="slide-inner">
         <div class="stage-left">
           <div class="visual-box">
-            <img src="pic/009.jpg" data-base="pic/003" alt="Smart Bidet Seat Hero" />
+            <img src="pic/009.jpg" data-base="pic/009" alt="Smart Bidet Seat Hero" />
             <div class="fallback-svg">
               <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <ellipse cx="12" cy="13" rx="7" ry="8"/>
@@ -1179,22 +1194,21 @@
             </div>
           </div>
           <div class="stage-pill">
-            <span class="pill-main">??2,800 AMD</span>
-            <span class="pill-sub" data-i18n="s1_pill_sub">Free Installation</span>
+            <span class="pill-sub" data-i18n="s1_pill_sub">Standard Install Included</span>
           </div>
         </div>
         <div class="stage-right">
-          <span class="step-tag warm" data-i18n="s1_tag">YEREVAN WINTER UPGRADE</span>
-          <h1 data-i18n="s1_title">Smart Heated Bidet Seat</h1>
+          <span class="step-tag warm" data-i18n="s1_tag">SMART BIDET SEAT · YEREVAN</span>
+          <h1 data-i18n="s1_title">Turn Your Toilet Into a Smart Toilet</h1>
           <div class="mini-grid">
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="18" rx="9.5" ry="10.5" stroke="#c95b6b" stroke-width="2.4" fill="#ffd9e0"/><path d="M11 10.5c1.2-2.2 2.4-2.2 2.4-4.5m6.2 4.5c1.2-2.2 2.4-2.2 2.4-4.5" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m1_1_t">Heated Seat &amp; Water</div><div class="mini-sub" data-i18n="m1_1_s">Instant 40°C Comfort</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M5.5 12.5h15a3.2 3.2 0 1 0-3.2-3.2M5.5 18h19a3.2 3.2 0 1 1-3.2 3.2M7.5 23.5h10" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m1_2_t">Warm Air Dryer</div><div class="mini-sub" data-i18n="m1_2_s">Hands-Free 4-Level Dry</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4.5C16 4.5 7.5 13.8 7.5 20a8.5 8.5 0 0 0 17 0c0-6.2-8.5-15.5-8.5-15.5z" fill="#bae6fd" stroke="#0284c7" stroke-width="2.4"/><path d="M12.5 19.5l2.3 2.3 4.5-4.5" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m1_3_t">Healthier Than Paper</div><div class="mini-sub" data-i18n="m1_3_s">Gentle Hygienic Water Wash</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><rect x="7.5" y="7.5" width="11.5" height="15" rx="3" fill="#ffffff" stroke="#574346" stroke-width="2.2"/><ellipse cx="13.2" cy="10.5" rx="3.8" ry="1.9" fill="#fde6e8" stroke="#574346" stroke-width="1.8"/><path d="M19 16h4.5v6.5" stroke="#574346" stroke-width="2.2" stroke-linecap="round"/><circle cx="23.5" cy="10.5" r="4.8" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/><path d="M21.3 10.5l1.6 1.6 2.8-2.8" stroke="#15803d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m1_4_t">Save 80% Toilet Paper</div><div class="mini-sub" data-i18n="m1_4_s">Eco &amp; Pipe-Friendly</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="18" rx="9.5" ry="10.5" stroke="#c95b6b" stroke-width="2.4" fill="#ffd9e0"/><path d="M11 10.5c1.2-2.2 2.4-2.2 2.4-4.5m6.2 4.5c1.2-2.2 2.4-2.2 2.4-4.5" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m1_1_t">Warm Seat &amp; Water</div><div class="mini-sub" data-i18n="m1_1_s">Comfort Up to 40°C</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M5.5 12.5h15a3.2 3.2 0 1 0-3.2-3.2M5.5 18h19a3.2 3.2 0 1 1-3.2 3.2M7.5 23.5h10" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m1_2_t">Warm Air Dryer</div><div class="mini-sub" data-i18n="m1_2_s">4 Comfort Levels</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4.5C16 4.5 7.5 13.8 7.5 20a8.5 8.5 0 0 0 17 0c0-6.2-8.5-15.5-8.5-15.5z" fill="#bae6fd" stroke="#0284c7" stroke-width="2.4"/><path d="M12.5 19.5l2.3 2.3 4.5-4.5" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m1_3_t">Gentle Water Cleansing</div><div class="mini-sub" data-i18n="m1_3_s">Comfortable Everyday Wash</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><rect x="7.5" y="7.5" width="11.5" height="15" rx="3" fill="#ffffff" stroke="#574346" stroke-width="2.2"/><ellipse cx="13.2" cy="10.5" rx="3.8" ry="1.9" fill="#fde6e8" stroke="#574346" stroke-width="1.8"/><path d="M19 16h4.5v6.5" stroke="#574346" stroke-width="2.2" stroke-linecap="round"/><circle cx="23.5" cy="10.5" r="4.8" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/><path d="M21.3 10.5l1.6 1.6 2.8-2.8" stroke="#15803d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m1_4_t">Use Less Toilet Paper</div><div class="mini-sub" data-i18n="m1_4_s">Practical Everyday Care</div></div></div>
           </div>
         </div>
       </div>
-      <div class="swipe-hint" data-i18n="swipe">↓ Swipe down</div>
+      <div class="swipe-hint" data-i18n="swipe">↓ Scroll to explore</div>
     </section>
 
     <section class="slide" data-index="1">
@@ -1205,16 +1219,16 @@
             <button type="button" class="sound-btn" id="sound-btn" aria-label="Toggle sound">🔇</button>
             <div class="fallback-svg"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg><span style="font-size:12px;color:#8c6d71;">pic/000.mp4</span></div>
           </div>
-          <div class="stage-pill"><span class="pill-sub" data-i18n="sv_pill">Live Demo · Smooth Wash &amp; Warm Dry</span></div>
+          <div class="stage-pill"><span class="pill-sub" data-i18n="sv_pill">Product Demo · Wash &amp; Warm Dry</span></div>
         </div>
         <div class="stage-right">
-          <span class="step-tag warm">01 / LIVE VIDEO DEMO</span>
-          <h2 data-i18n="sv_title">See Real-Time Wash &amp; Dry in Action</h2>
+          <span class="step-tag warm" data-i18n="sv_tag">01 / LIVE VIDEO DEMO</span>
+          <h2 data-i18n="sv_title">See How It Works</h2>
           <div class="mini-grid">
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#ffd9e0" stroke="#c95b6b" stroke-width="2.4"/><polygon points="13.5,11.5 21.5,16 13.5,20.5" fill="#c95b6b"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="mv_1_t">Live Demo</div><div class="mini-sub" data-i18n="mv_1_s">Smooth Wash &amp; Warm Dry</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M11.5 16l3.2 3.2 5.8-6.4" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="10" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="mv_2_t">1-Tap Simplicity</div><div class="mini-sub" data-i18n="mv_2_s">Easy for the Whole Family</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M16 5.5v14.5m0 0a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4z" stroke="#c95b6b" stroke-width="2.4" fill="#ffd9e0"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="mv_3_t">Instant Heating</div><div class="mini-sub" data-i18n="mv_3_s">Warm Water in Seconds</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M6.5 22.5h19M9 22.5c2.2-7.5 8.5-11.5 15.5-11.5" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="mv_4_t">Quiet Operation</div><div class="mini-sub" data-i18n="mv_4_s">Soft-Close Damped Lid</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#ffd9e0" stroke="#c95b6b" stroke-width="2.4"/><polygon points="13.5,11.5 21.5,16 13.5,20.5" fill="#c95b6b"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="mv_1_t">Product Demo</div><div class="mini-sub" data-i18n="mv_1_s">Warm Wash &amp; Air Dry</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M11.5 16l3.2 3.2 5.8-6.4" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="10" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="mv_2_t">Simple Buttons</div><div class="mini-sub" data-i18n="mv_2_s">Easy for Daily Family Use</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M16 5.5v14.5m0 0a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4z" stroke="#c95b6b" stroke-width="2.4" fill="#ffd9e0"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="mv_3_t">Warm Water</div><div class="mini-sub" data-i18n="mv_3_s">Heats When You Need It</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M6.5 22.5h19M9 22.5c2.2-7.5 8.5-11.5 15.5-11.5" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="mv_4_t">Quiet Soft-Close</div><div class="mini-sub" data-i18n="mv_4_s">Gentle Damped Lid</div></div></div>
           </div>
         </div>
       </div>
@@ -1223,19 +1237,18 @@
     <section class="slide" data-index="2">
       <div class="slide-inner">
         <div class="stage-left">
-          <div class="visual-box"><img src="pic/001.jpg" data-base="pic/001" alt="Dual LCD Temperature Display" /><div class="fallback-svg"><div style="font-size:24px;font-weight:800;color:#c95b6b;">37°C · 40°C</div><span style="font-size:11px;color:#8c6d71;">pic/001.jpg</span></div></div>
-          <div class="stage-pill"><span class="pill-sub" data-i18n="s2_pill">Dual LCD* · Water &amp; Seat Up to 40°C</span></div>
+          <div class="visual-box"><img class="focus-home" src="pic/008.jpg" data-base="pic/008" alt="Everyday Bathroom Setup" /><div class="fallback-svg"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span style="font-size:12px;color:#8c6d71;">pic/008.jpg</span></div></div>
+          <div class="stage-pill"><span class="pill-sub" data-i18n="s_home_pill">Blends Into Your Bathroom</span></div>
         </div>
         <div class="stage-right">
-          <span class="step-tag warm">02 / INSTANT HEATING</span>
-          <h2 data-i18n="s2_title">Instant Heating &amp; Dual LCD Screen</h2>
+          <span class="step-tag warm" data-i18n="s_home_tag">02 / EVERYDAY LIVING</span>
+          <h2 data-i18n="s_home_title">A Warm Daily Upgrade for Your Home</h2>
           <div class="mini-grid">
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><rect x="3.5" y="8.5" width="25" height="15" rx="7.5" fill="#2e2022"/><text x="7.5" y="19" fill="#38bdf8" font-size="8.5" font-weight="bold">37°</text><text x="17.5" y="19" fill="#fbbf24" font-size="8.5" font-weight="bold">40°</text></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m2_1_t">Dual LCD Display*</div><div class="mini-sub" data-i18n="m2_1_s">Real-time Water &amp; Seat °C</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M15.5 5.5v14.5m0 0a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4z" stroke="#c95b6b" stroke-width="2.4" fill="#ffd9e0"/><path d="M21 9h4.5M21 13h3.5M21 17h4.5" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m2_2_t">4-Level Seat Heat</div><div class="mini-sub" data-i18n="m2_2_s">Room Temp ~ 40°C</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M5.5 11.5c3.2-3.2 6.2 3.2 9.5 0s6.2 3.2 11.5 0M5.5 20c3.2-3.2 6.2 3.2 9.5 0s6.2 3.2 11.5 0" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m2_3_t">4-Level Water Heat</div><div class="mini-sub" data-i18n="m2_3_s">Endless Warm Flow</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M7.5 22.5C7.5 12.5 15 7.5 24.5 7.5c0 9.5-5.5 17-15 17H7.5v-2z" fill="#bbf7d0" stroke="#15803d" stroke-width="2.4"/><path d="M11.5 20.5l7.5-7.5" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m2_4_t">ECO Saver Mode</div><div class="mini-sub" data-i18n="m2_4_s">Smart Power Saving</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M5.5 14.5L16 6l10.5 8.5V25a1.5 1.5 0 0 1-1.5 1.5h-5.5V19h-7v7.5H7A1.5 1.5 0 0 1 5.5 25V14.5z" fill="#ffd9e0" stroke="#c95b6b" stroke-width="2.2" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m_home_1_t">Fits Modern Interiors</div><div class="mini-sub" data-i18n="m_home_1_s">Clean, Compact White Design</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="6" fill="#fde68a" stroke="#d97706" stroke-width="2.2"/><path d="M16 5.5v2.5M16 24v2.5M5.5 16H8M24 16h2.5M8.6 8.6l1.8 1.8M21.6 21.6l1.8 1.8M23.4 8.6l-1.8 1.8M10.4 21.6l-1.8 1.8" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m_home_2_t">Everyday Warm Routine</div><div class="mini-sub" data-i18n="m_home_2_s">No More Cold Seat or Water</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M9.5 11.5h13M19 8l3.5 3.5L19 15M22.5 20.5h-13M13 17l-3.5 3.5L13 24" stroke="#0284c7" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m_home_3_t">Keep Your Toilet</div><div class="mini-sub" data-i18n="m_home_3_s">Replaces Only the Seat Lid</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M16 5.5l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2 2-5.5z" fill="#bbf7d0" stroke="#15803d" stroke-width="2.1" stroke-linejoin="round"/><path d="M23.5 19.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5z" fill="#fde68a" stroke="#d97706" stroke-width="1.6" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m_home_4_t">Neater Bathroom</div><div class="mini-sub" data-i18n="m_home_4_s">Less Paper &amp; Everyday Clutter</div></div></div>
           </div>
-          <div class="slide-note" data-i18n="s2_note">* Deluxe model only</div>
         </div>
       </div>
     </section>
@@ -1243,18 +1256,19 @@
     <section class="slide" data-index="3">
       <div class="slide-inner">
         <div class="stage-left">
-          <div class="visual-box"><img src="pic/002.jpg" data-base="pic/002" alt="Open Lid Nozzle View" /><div class="fallback-svg"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v6m-4-3l2 4m6-4l-2 4M5 17c2-2 4-2 6 0s4 2 6 0"/></svg><span style="font-size:12px;color:#8c6d71;">pic/002.jpg</span></div></div>
-          <div class="stage-pill"><span class="pill-sub" data-i18n="s3_pill">Self-Clean Nozzle · Antibacterial Seat</span></div>
+          <div class="visual-box"><img src="pic/001.jpg" data-base="pic/001" alt="Dual LCD Temperature Display" /><div class="fallback-svg"><div style="font-size:24px;font-weight:800;color:#c95b6b;">37°C · 40°C</div><span style="font-size:11px;color:#8c6d71;">pic/001.jpg</span></div></div>
+          <div class="stage-pill"><span class="pill-sub" data-i18n="s2_pill">Warm Seat &amp; Water Up to 40°C</span></div>
         </div>
         <div class="stage-right">
-          <span class="step-tag">03 / HYGIENE & HEALTH</span>
-          <h2 data-i18n="s3_title">6 Wash Modes &amp; Self-Clean Nozzle</h2>
+          <span class="step-tag warm" data-i18n="s2_tag">03 / INSTANT HEATING</span>
+          <h2 data-i18n="s2_title">Everyday Warmth &amp; Comfort</h2>
           <div class="mini-grid">
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M10.5 24.5c0-6.5 2.2-11.5 5.5-15.5m5.5 15.5c0-5.5-1.2-9.5-4.2-13.5" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="#c95b6b"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m3_1_t">Rear &amp; Feminine</div><div class="mini-sub" data-i18n="m3_1_s">Dual Dedicated Streams</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#fde68a" stroke="#d97706" stroke-width="2.4"/><circle cx="12.5" cy="14" r="1.5" fill="#92400e"/><circle cx="19.5" cy="14" r="1.5" fill="#92400e"/><path d="M12.5 19.5c1.8 1.8 5.2 1.8 7 0" stroke="#92400e" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m3_2_t">Kids &amp; 1-Tap Auto</div><div class="mini-sub" data-i18n="m3_2_s">Full Wash + Dry Cycle</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M6.5 16h19M11 11.5L6.5 16l4.5 4.5M21 11.5l4.5 4.5-4.5 4.5" stroke="#c95b6b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m3_3_t">Oscillating &amp; Turbo</div><div class="mini-sub" data-i18n="m3_3_s">4-Level Water Pressure</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><rect x="6.5" y="13.5" width="15" height="5.5" rx="2.7" fill="#bae6fd" stroke="#0284c7" stroke-width="2.2"/><path d="M24.5 8l1.2 3.3 3.3 1.2-3.3 1.2-1.2 3.3-1.2-3.3-3.3-1.2 3.3-1.2L24.5 8z" fill="#f59e0b"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m3_4_t">Self-Clean Nozzle</div><div class="mini-sub" data-i18n="m3_4_s">Antibacterial Seat &amp; Wand</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><rect x="3.5" y="8.5" width="25" height="15" rx="7.5" fill="#2e2022"/><text x="7.5" y="19" fill="#38bdf8" font-size="8.5" font-weight="bold">37°</text><text x="17.5" y="19" fill="#fbbf24" font-size="8.5" font-weight="bold">40°</text></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m2_1_t">Dual LCD Display*</div><div class="mini-sub" data-i18n="m2_1_s">Water &amp; Seat Temp View</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M15.5 5.5v14.5m0 0a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4z" stroke="#c95b6b" stroke-width="2.4" fill="#ffd9e0"/><path d="M21 9h4.5M21 13h3.5M21 17h4.5" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m2_2_t">Warm Seat Anytime</div><div class="mini-sub" data-i18n="m2_2_s">4 Levels · Room Temp ~ 40°C</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M5.5 11.5c3.2-3.2 6.2 3.2 9.5 0s6.2 3.2 11.5 0M5.5 20c3.2-3.2 6.2 3.2 9.5 0s6.2 3.2 11.5 0" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m2_3_t">Warm Water on Demand</div><div class="mini-sub" data-i18n="m2_3_s">4 Adjustable Levels</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M7.5 22.5C7.5 12.5 15 7.5 24.5 7.5c0 9.5-5.5 17-15 17H7.5v-2z" fill="#bbf7d0" stroke="#15803d" stroke-width="2.4"/><path d="M11.5 20.5l7.5-7.5" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m2_4_t">Energy-Saving Mode</div><div class="mini-sub" data-i18n="m2_4_s">Reduces Standby Power</div></div></div>
           </div>
+          <div class="slide-note" data-i18n="s2_note">* Selected model only</div>
         </div>
       </div>
     </section>
@@ -1262,17 +1276,17 @@
     <section class="slide" data-index="4">
       <div class="slide-inner">
         <div class="stage-left">
-          <div class="visual-box"><img class="zoom-panel" src="pic/007.jpg" data-base="pic/007" alt="Side Control Panel Detail" /><div class="fallback-svg"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="3" width="12" height="18" rx="4"/></svg><span style="font-size:11px;color:#8c6d71;">pic/007.jpg</span></div></div>
-          <div class="stage-pill"><span class="pill-sub" data-i18n="s4_pill">Built-In Side Panel · No Batteries</span></div>
+          <div class="visual-box"><img src="pic/002.jpg" data-base="pic/002" alt="Open Lid Nozzle View" /><div class="fallback-svg"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v6m-4-3l2 4m6-4l-2 4M5 17c2-2 4-2 6 0s4 2 6 0"/></svg><span style="font-size:12px;color:#8c6d71;">pic/002.jpg</span></div></div>
+          <div class="stage-pill"><span class="pill-sub" data-i18n="s3_pill">Self-Clean Nozzle · Everyday Care</span></div>
         </div>
         <div class="stage-right">
-          <span class="step-tag">04 / SMART CONTROL</span>
-          <h2 data-i18n="s4_title">Effortless Control &amp; Smart Sensors</h2>
+          <span class="step-tag" data-i18n="s3_tag">04 / HYGIENE &amp; HEALTH</span>
+          <h2 data-i18n="s3_title">Gentle Care for the Whole Family</h2>
           <div class="mini-grid">
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><rect x="8.5" y="4.5" width="15" height="23" rx="5.5" fill="#ffffff" stroke="#c95b6b" stroke-width="2.4"/><circle cx="13.8" cy="11" r="1.7" fill="#0284c7"/><circle cx="18.2" cy="11" r="1.7" fill="#ea580c"/><circle cx="13.8" cy="16.2" r="1.7" fill="#0284c7"/><circle cx="18.2" cy="16.2" r="1.7" fill="#c95b6b"/><rect x="12.5" y="21.2" width="7" height="3" rx="1.2" fill="#dc2626"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m4_1_t">Built-In Side Panel</div><div class="mini-sub" data-i18n="m4_1_s">Always Ready, No Battery Needed</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#bbf7d0" stroke="#15803d" stroke-width="2.4"/><path d="M11.5 16l3.2 3.2 5.8-6.4" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m4_2_t">Smart Seat Sensor</div><div class="mini-sub" data-i18n="m4_2_s">Prevents Accidental Spray</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M6.5 22.5h19M8.5 22.5c2.2-7.5 8.5-11.5 16-11.5" stroke="#c95b6b" stroke-width="2.5" stroke-linecap="round"/><path d="M21 15l3.5-4" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m4_3_t">Silent Soft-Close</div><div class="mini-sub" data-i18n="m4_3_s">Damped Lid &amp; Seat Ring</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M19.5 6.5a9.8 9.8 0 1 0 6.5 16.2A7.6 7.6 0 0 1 19.5 6.5z" fill="#fde68a" stroke="#d97706" stroke-width="2.4"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m4_4_t">LED Night Light</div><div class="mini-sub" data-i18n="m4_4_s">Soft Warm Glow</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M10.5 24.5c0-6.5 2.2-11.5 5.5-15.5m5.5 15.5c0-5.5-1.2-9.5-4.2-13.5" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="#c95b6b"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m3_1_t">Rear &amp; Feminine</div><div class="mini-sub" data-i18n="m3_1_s">Everyday &amp; Gentle Modes</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#fde68a" stroke="#d97706" stroke-width="2.4"/><circle cx="12.5" cy="14" r="1.5" fill="#92400e"/><circle cx="19.5" cy="14" r="1.5" fill="#92400e"/><path d="M12.5 19.5c1.8 1.8 5.2 1.8 7 0" stroke="#92400e" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m3_2_t">1-Tap Auto &amp; Kids</div><div class="mini-sub" data-i18n="m3_2_s">Simple Wash &amp; Dry Cycle</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M6.5 16h19M11 11.5L6.5 16l4.5 4.5M21 11.5l4.5 4.5-4.5 4.5" stroke="#c95b6b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m3_3_t">Custom Water Pressure</div><div class="mini-sub" data-i18n="m3_3_s">4 Levels · Moving &amp; Turbo</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><rect x="6.5" y="13.5" width="15" height="5.5" rx="2.7" fill="#bae6fd" stroke="#0284c7" stroke-width="2.2"/><path d="M24.5 8l1.2 3.3 3.3 1.2-3.3 1.2-1.2 3.3-1.2-3.3-3.3-1.2 3.3-1.2L24.5 8z" fill="#f59e0b"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m3_4_t">Self-Clean Nozzle</div><div class="mini-sub" data-i18n="m3_4_s">Antibacterial Seat</div></div></div>
           </div>
         </div>
       </div>
@@ -1281,17 +1295,17 @@
     <section class="slide" data-index="5">
       <div class="slide-inner">
         <div class="stage-left">
-          <div class="visual-box"><img class="zoom-filter" src="pic/004.jpg" data-base="pic/004" data-fallback="https://cdn11.bigcommerce.com/s-mpfo2gcqca/images/stencil/1280x1280/products/380/5244/SWF44-1__55473.1760721264.jpg?c=1" alt="Inline Anti-Scale Bidet Water Filter" /><div class="fallback-svg"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L4 6v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4z"/><path d="M9 12l2 2 4-4"/></svg><span style="font-size:12px;color:#8c6d71;">Anti-Scale Filter</span></div></div>
-          <div class="stage-pill"><span class="pill-sub" data-i18n="s5_pill">1 Free Filter Included for Yerevan Water</span></div>
+          <div class="visual-box"><img class="zoom-panel" src="pic/007.jpg" data-base="pic/007" alt="Side Control Panel Detail" /><div class="fallback-svg"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="3" width="12" height="18" rx="4"/></svg><span style="font-size:11px;color:#8c6d71;">pic/007.jpg</span></div></div>
+          <div class="stage-pill"><span class="pill-sub" data-i18n="s4_pill">Easy Side Panel · No Batteries</span></div>
         </div>
         <div class="stage-right">
-          <span class="step-tag">05 / WATER & SAFETY</span>
-          <h2 data-i18n="s5_title">Anti-Scale Filter &amp; 5-Layer Safety</h2>
+          <span class="step-tag" data-i18n="s4_tag">05 / SMART CONTROL</span>
+          <h2 data-i18n="s4_title">Simple Controls for Everyday Use</h2>
           <div class="mini-grid">
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><rect x="10.5" y="5.5" width="11" height="21" rx="3.2" fill="#bae6fd" stroke="#0284c7" stroke-width="2.4"/><circle cx="16" cy="11.5" r="1.7" fill="#ea580c"/><circle cx="16" cy="16" r="1.7" fill="#ea580c"/><circle cx="16" cy="20.5" r="1.7" fill="#ea580c"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m5_1_t">1 Free Filter Included</div><div class="mini-sub" data-i18n="m5_1_s">Hard-Water Guard · Replace Every 6 Mos</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4.5l9.5 4.2v6.3c0 5.8-4 10.8-9.5 12.5-5.5-1.7-9.5-6.7-9.5-12.5V8.7L16 4.5z" fill="#bae6fd" stroke="#0284c7" stroke-width="2.4"/><text x="9.5" y="18.2" fill="#0369a1" font-size="7" font-weight="bold">IPX4</text></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m5_2_t">IPX4 Waterproof</div><div class="mini-sub" data-i18n="m5_2_s">Splash-Proof Body</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M17.5 5.5L8.5 17h6.5l-1 9.5 9.5-11.5H17l.5-9.5z" fill="#fde68a" stroke="#d97706" stroke-width="2.4" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m5_3_t">Leakage &amp; Heat Guard</div><div class="mini-sub" data-i18n="m5_3_s">RCD Plug + Thermal Fuse</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#ffd9e0" stroke="#c95b6b" stroke-width="2.4"/><path d="M16 16l4.5-4.5" stroke="#c95b6b" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#c95b6b"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m5_4_t">0.08–0.8 Mpa Pressure</div><div class="mini-sub" data-i18n="m5_4_s">Works on Low Water Pressure</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><rect x="8.5" y="4.5" width="15" height="23" rx="5.5" fill="#ffffff" stroke="#c95b6b" stroke-width="2.4"/><circle cx="13.8" cy="11" r="1.7" fill="#0284c7"/><circle cx="18.2" cy="11" r="1.7" fill="#ea580c"/><circle cx="13.8" cy="16.2" r="1.7" fill="#0284c7"/><circle cx="18.2" cy="16.2" r="1.7" fill="#c95b6b"/><rect x="12.5" y="21.2" width="7" height="3" rx="1.2" fill="#dc2626"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m4_1_t">Side Control Panel</div><div class="mini-sub" data-i18n="m4_1_s">Within Reach, No Batteries</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#bbf7d0" stroke="#15803d" stroke-width="2.4"/><path d="M11.5 16l3.2 3.2 5.8-6.4" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m4_2_t">Seat Sensor</div><div class="mini-sub" data-i18n="m4_2_s">Helps Prevent Accidental Use</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M6.5 22.5h19M8.5 22.5c2.2-7.5 8.5-11.5 16-11.5" stroke="#c95b6b" stroke-width="2.5" stroke-linecap="round"/><path d="M21 15l3.5-4" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m4_3_t">Soft-Close Lid &amp; Seat</div><div class="mini-sub" data-i18n="m4_3_s">Quiet, Gentle Lowering</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M19.5 6.5a9.8 9.8 0 1 0 6.5 16.2A7.6 7.6 0 0 1 19.5 6.5z" fill="#fde68a" stroke="#d97706" stroke-width="2.4"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m4_4_t">Soft Night Light</div><div class="mini-sub" data-i18n="m4_4_s">Gentle Warm Glow at Night</div></div></div>
           </div>
         </div>
       </div>
@@ -1300,25 +1314,46 @@
     <section class="slide" data-index="6">
       <div class="slide-inner">
         <div class="stage-left">
-          <div class="visual-box"><img src="pic/006.jpg" data-base="pic/006" alt="Fit Dimensions Silhouette" /><span class="photo-badge left">510 / 480 mm</span><span class="photo-badge right">220V EU</span><div class="fallback-svg"><div style="font-size:22px;font-weight:800;color:#c95b6b;">510 / 480 mm · 220V</div><span style="font-size:12px;color:#8c6d71;">pic/006.jpg</span></div></div>
-          <div class="stage-pill"><span class="pill-main">??2,800 AMD</span><span class="pill-sub" data-i18n="s6_pill">Free Installation</span></div>
+          <div class="visual-box"><img class="zoom-filter" src="pic/004.jpg" data-base="pic/004" data-fallback="https://cdn11.bigcommerce.com/s-mpfo2gcqca/images/stencil/1280x1280/products/380/5244/SWF44-1__55473.1760721264.jpg?c=1" alt="Inline Anti-Scale Bidet Water Filter" /><div class="fallback-svg"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L4 6v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4z"/><path d="M9 12l2 2 4-4"/></svg><span style="font-size:12px;color:#8c6d71;">Anti-Scale Filter</span></div></div>
+          <div class="stage-pill"><span class="pill-sub" data-i18n="s5_pill">1 Anti-Scale Filter Included</span></div>
         </div>
         <div class="stage-right">
-          <span class="step-tag">06 / FIT & LOCAL SUPPORT</span>
-          <h2 data-i18n="s6_title">Easy Fit &amp; Local Yerevan Support</h2>
+          <span class="step-tag" data-i18n="s5_tag">06 / WATER &amp; SAFETY</span>
+          <h2 data-i18n="s5_title">Safety &amp; Easy Maintenance</h2>
           <div class="mini-grid">
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M6.5 9.5h19M6.5 7.5v4M25.5 7.5v4" stroke="#c95b6b" stroke-width="2.4" stroke-linecap="round"/><text x="6.8" y="22.5" fill="#2e2022" font-size="7.2" font-weight="bold">510/480</text></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m6_1_t">510 / 480mm</div><div class="mini-sub" data-i18n="m6_1_s">Standard &amp; Compact Bowls</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M19.5 7.5a5.2 5.2 0 0 0-6.8 6.8L7 20l3.2 3.2 5.7-5.7a5.2 5.2 0 0 0 6.8-6.8l-3.2 3.2-2.2-2.2 2.6-4.2z" fill="#ffd9e0" stroke="#c95b6b" stroke-width="2.2" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m6_2_t">Local Parts in Yerevan</div><div class="mini-sub" data-i18n="m6_2_s">Fast On-Site Part Swap</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#bbf7d0" stroke="#15803d" stroke-width="2.4"/><path d="M11.5 16l3.2 3.2 5.8-6.4" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m6_3_t">Pay After On-Site Inspection</div><div class="mini-sub" data-i18n="m6_3_s">Free Install without any hidden fees</div></div></div>
-            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><rect x="9.5" y="8.5" width="13" height="15" rx="4.2" fill="#fde68a" stroke="#d97706" stroke-width="2.4"/><path d="M13.5 5v3.5M18.5 5v3.5" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m6_4_t">220V EU Plug</div><div class="mini-sub" data-i18n="m6_4_s">Direct Fit, No Adapter Needed</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><rect x="10.5" y="5.5" width="11" height="21" rx="3.2" fill="#bae6fd" stroke="#0284c7" stroke-width="2.4"/><circle cx="16" cy="11.5" r="1.7" fill="#ea580c"/><circle cx="16" cy="16" r="1.7" fill="#ea580c"/><circle cx="16" cy="20.5" r="1.7" fill="#ea580c"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m5_1_t">1 Filter Included</div><div class="mini-sub" data-i18n="m5_1_s">Hard-Water Filter · Every 6 Mos</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4.5l9.5 4.2v6.3c0 5.8-4 10.8-9.5 12.5-5.5-1.7-9.5-6.7-9.5-12.5V8.7L16 4.5z" fill="#bae6fd" stroke="#0284c7" stroke-width="2.4"/><text x="9.5" y="18.2" fill="#0369a1" font-size="7" font-weight="bold">IPX4</text></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m5_2_t">IPX4 Splash-Resistant</div><div class="mini-sub" data-i18n="m5_2_s">Built for Splash Areas</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M17.5 5.5L8.5 17h6.5l-1 9.5 9.5-11.5H17l.5-9.5z" fill="#fde68a" stroke="#d97706" stroke-width="2.4" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m5_3_t">Power &amp; Heat Safety</div><div class="mini-sub" data-i18n="m5_3_s">RCD Plug + Thermal Fuse</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#ffd9e0" stroke="#c95b6b" stroke-width="2.4"/><path d="M16 16l4.5-4.5" stroke="#c95b6b" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#c95b6b"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m5_4_t">0.08–0.8 MPa Range</div><div class="mini-sub" data-i18n="m5_4_s">Rated Water Pressure</div></div></div>
           </div>
-          <a class="cta-btn" id="wa-link" href="https://wa.me/37495839992" target="_blank" rel="noopener"><span data-i18n="cta">WhatsApp · Check Toilet Fit</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-index="7">
+      <div class="slide-inner">
+        <div class="stage-left">
+          <div class="visual-box"><img src="pic/006.jpg" data-base="pic/006" alt="Fit Dimensions Silhouette" /><span class="photo-badge left" data-i18n="s6_badge_size">510 / 480 mm</span><span class="photo-badge right">220V EU</span><div class="fallback-svg"><div style="font-size:22px;font-weight:800;color:#c95b6b;">510 / 480 mm · 220V</div><span style="font-size:12px;color:#8c6d71;">pic/006.jpg</span></div></div>
+          <div class="stage-pill"><span class="pill-sub" data-i18n="s6_pill">Standard Install Included</span></div>
+        </div>
+        <div class="stage-right">
+          <span class="step-tag" data-i18n="s6_tag">07 / FIT &amp; LOCAL SUPPORT</span>
+          <h2 data-i18n="s6_title">Will It Fit My Toilet?</h2>
+          <div class="mini-grid">
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M6.5 9.5h19M6.5 7.5v4M25.5 7.5v4" stroke="#c95b6b" stroke-width="2.4" stroke-linecap="round"/><text x="6.8" y="22.5" fill="#2e2022" font-size="7.2" font-weight="bold">510/480</text></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m6_1_t">510 / 480 mm</div><div class="mini-sub" data-i18n="m6_1_s">Check Bowl Shape &amp; Size</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><path d="M19.5 7.5a5.2 5.2 0 0 0-6.8 6.8L7 20l3.2 3.2 5.7-5.7a5.2 5.2 0 0 0 6.8-6.8l-3.2 3.2-2.2-2.2 2.6-4.2z" fill="#ffd9e0" stroke="#c95b6b" stroke-width="2.2" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m6_2_t">Local Parts in Yerevan</div><div class="mini-sub" data-i18n="m6_2_s">1-Yr Warranty &amp; Local Service</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#bbf7d0" stroke="#15803d" stroke-width="2.4"/><path d="M11.5 16l3.2 3.2 5.8-6.4" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m6_3_t">Pay After Inspection</div><div class="mini-sub" data-i18n="m6_3_s">Extra Plumbing/Wiring Excluded</div></div></div>
+            <div class="mini-card"><div class="mini-pic"><svg viewBox="0 0 32 32" fill="none"><rect x="9.5" y="8.5" width="13" height="15" rx="4.2" fill="#fde68a" stroke="#d97706" stroke-width="2.4"/><path d="M13.5 5v3.5M18.5 5v3.5" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="mini-text"><div class="mini-title" data-i18n="m6_4_t">220V + Water Tee</div><div class="mini-sub" data-i18n="m6_4_s">Grounded Outlet Required</div></div></div>
+          </div>
+          <a class="cta-btn" id="wa-link" href="https://wa.me/37495839992" target="_blank" rel="noopener"><span data-i18n="cta">WhatsApp · Check My Toilet</span></a>
           <a class="faq-bottom-link" href="FAQ.html" data-i18n="faq_link">Common Questions (FAQ) →</a>
         </div>
       </div>
     </section>
   </main>
+  <!-- 【模块结束：全屏展示幻灯片主体】 -->
 
+  <!-- 【模块开始：小图点击放大轮播弹窗】作用：点击任意卖点小卡后弹出可左右滑动、键盘切换的放大卡片轮播 -->
   <div class="card-modal" id="card-modal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-topbar">
       <div class="modal-meta"><span class="modal-counter" id="modal-counter">1 / 4</span><span id="modal-tag"></span></div>
@@ -1334,92 +1369,127 @@
       <div class="modal-hint" id="modal-hint">← Swipe cards or tap × to close</div>
     </div>
   </div>
+  <!-- 【模块结束：小图点击放大轮播弹窗】 -->
 
+  <!-- 【模块开始：主交互、多语言、轮播与 URL 参数透传脚本】作用：负责多语言切换、URL 归因参数读取与跨页透传、WhatsApp 文案拼接、小图轮播及视频/图片兜底 -->
   <script>
     (function () {
       var WHATSAPP_NUMBER = "37495839992";
       var currentLang = "en";
+
+      /* 【子模块开始：URL 参数读取与透传辅助】作用：提前解析 shop/ref/wa/group/tg/lang 参数并安全更新跨页链接 */
+      var params = new URLSearchParams(location.search);
+      var rawWa = (params.get("wa") || "").replace(/\D/g, "");
+      var shopCode = (params.get("shop") || "").trim();
+      var refCode = (params.get("ref") || shopCode || "").trim();
+      var groupUrl = (params.get("group") || "").trim();
+      var tg = (params.get("tg") || "").trim();
+      if (rawWa) WHATSAPP_NUMBER = rawWa;
+
+      function applyParamsToUrl(url) {
+        if (refCode) url.searchParams.set("ref", refCode);
+        if (shopCode) url.searchParams.set("shop", shopCode);
+        if (rawWa) url.searchParams.set("wa", rawWa);
+        if (groupUrl) url.searchParams.set("group", groupUrl);
+        if (tg) url.searchParams.set("tg", tg);
+      }
+      /* 【子模块结束：URL 参数读取与透传辅助】 */
+
       var dict = {
         hy: {
-          s1_tag: "ԵՐԵՎԱՆԻ ՁՄԵՌԱՅԻՆ ԹԱՐՄԱՑՈՒՄ", s1_title: "Խելացի տաքացվող բիդե նստատեղ", s1_pill_sub: "Անվճար տեղադրում",
-          m1_1_t: "Տաք նստատեղ և ջուր", m1_1_s: "Ակնթարթային տաքացում 40°C", m1_2_t: "Տաք օդով չորացում", m1_2_s: "Առանց ձեռքերի՝ 4 աստիճան",
-          m1_3_t: "Ավելի առողջ և մաքուր", m1_3_s: "Նուրբ ջուր՝ չոր թղթի փոխարեն", m1_4_t: "Խնայում է զուգարանի թուղթը", m1_4_s: "Մինչև 80% քիչ թուղթ",
-          swipe: "↓ Սահեցրեք ներքև", sv_pill: "Իրական ցուցադրում · Լվացում և չորացում", sv_title: "Տեսեք իրական աշխատանքը շարժման մեջ",
-          mv_1_t: "Իրական ցուցադրում", mv_1_s: "Լվացում և տաք չորացում", mv_2_t: "Պարզ 1 հպումով", mv_2_s: "Հարմար ողջ ընտանիքին",
-          mv_3_t: "Ակնթարթային տաքացում", mv_3_s: "Տաք ջուր՝ վայրկյանների ընթացքում", mv_4_t: "Անաղմուկ աշխատանք", mv_4_s: "Միկրոլիֆտ կափարիչ",
-          s2_pill: "LCD էկրան* · Ջուր և նստատեղ մինչև 40°C", s2_title: "Ակնթարթային տաքացում և LCD էկրան",
-          m2_1_t: "Կրկնակի LCD էկրան*", m2_1_s: "Ջրի և նստատեղի °C", m2_2_t: "Նստատեղի 4 աստիճան", m2_2_s: "Սենյակային ~ 40°C",
-          m2_3_t: "Ջրի 4 աստիճան", m2_3_s: "Անսպառ տաք հոսք", m2_4_t: "ECO խնայող ռեժիմ", m2_4_s: "Ցածր էներգասպառում", s2_note: "* Միայն Deluxe մոդելում",
-          s3_pill: "Ինքնամաքրվող ծայրակալ · Հակաբակտերիալ", s3_title: "6 ռեժիմ լվացում և ինքնամաքրում",
-          m3_1_t: "Ընդհանուր և կանացի", m3_1_s: "Նուրբ առանձին հոսք", m3_2_t: "Մանկական և Auto", m3_2_s: "1 հպումով ցիկլ",
-          m3_3_t: "Շարժական և Turbo", m3_3_s: "4 աստիճանի ճնշում", m3_4_t: "Ինքնամաքրվող ծայրակալ", m3_4_s: "Հակաբակտերիալ նստատեղ",
-          s4_pill: "Կողային վահանակ · Առանց մարտկոցի", s4_title: "Հարմար կառավարում և խելացի դետալներ",
-          m4_1_t: "Կողային վահանակ", m4_1_s: "Միշտ պատրաստ, առանց մարտկոցի", m4_2_t: "Նստելու սենսոր", m4_2_s: "Պաշտպանություն սխալ սեղմումից",
-          m4_3_t: "Անաղմուկ փակում", m4_3_s: "Միկրոլիֆտ կափարիչ", m4_4_t: "LED գիշերային լույս", m4_4_s: "Մեղմ տաք լուսավորություն",
-          s5_pill: "Նվեր՝ 1 ֆիլտր Երևանի կոշտ ջրի համար", s5_title: "Կոշտ ջրի ֆիլտր և բազմաստիճան անվտանգություն",
-          m5_1_t: "Նվեր՝ 1 հականստվածք ֆիլտր", m5_1_s: "Կոշտ ջրի համար · Փոխել 6 ամիսը մեկ", m5_2_t: "IPX4 ջրապաշտպանություն", m5_2_s: "Խոնավակայուն կորպուս",
-          m5_3_t: "Հոսանքազրկման պաշտպանություն", m5_3_s: "Գերտաքացման վերահսկում", m5_4_t: "0.08–0.8 Mpa ճնշում", m5_4_s: "Աշխատում է ցածր ճնշմամբ",
-          s6_pill: "Անվճար տեղադրում", s6_title: "Արագ տեղադրում և տեղական սպասարկում",
-          m6_1_t: "510 / 480 մմ", m6_1_s: "Ստանդարտ և կարճ մոդելներ", m6_2_t: "Պահեստամասեր Երևանում", m6_2_s: "Արագ փոխարինում տեղում",
-          m6_3_t: "Վճարում՝ տեղում ստուգելուց հետո", m6_3_s: "Անվճար տեղադրում՝ առանց թաքնված վճարների", m6_4_t: "220V EU վարդակ", m6_4_s: "Առանց լրացուցիչ ադապտերի",
-          cta: "WhatsApp · Ուղարկել զուգարանակոնքի լուսանկար", faq_link: "Հաճախ տրվող հարցեր (FAQ) →",
+          page_title: "Խելացի բիդե նստատեղ — Երևան",
+          s1_tag: "ԽԵԼԱՑԻ ԲԻԴԵ ՆՍՏԱՏԵՂ · ԵՐԵՎԱՆ", s1_title: "Դարձրեք Ձեր զուգարանակոնքը խելացի", s1_pill_sub: "Անվճար ստանդարտ տեղադրում",
+          m1_1_t: "Տաք նստատեղ և ջուր", m1_1_s: "Ջերմություն մինչև 40°C", m1_2_t: "Տաք օդով չորացում", m1_2_s: "4 հարմար աստիճան",
+          m1_3_t: "Նուրբ ջրային լվացում", m1_3_s: "Ամենօրյա հարմար խնամք", m1_4_t: "Ավելի քիչ թղթի ծախս", m1_4_s: "Գործնական ամեն օր",
+          swipe: "↓ Թերթեք՝ տեսնելու", sv_tag: "01 / ՏԵՍԱՑՈՒՑԱԴՐՈՒՄ", sv_pill: "Ցուցադրում · Լվացում և չորացում", sv_title: "Տեսեք, թե ինչպես է աշխատում",
+          mv_1_t: "Ցուցադրում", mv_1_s: "Տաք լվացում և չորացում", mv_2_t: "Պարզ կոճակներ", mv_2_s: "Հարմար ողջ ընտանիքին",
+          mv_3_t: "Տաք ջուր", mv_3_s: "Տաքանում է անհրաժեշտ պահին", mv_4_t: "Անաղմուկ փակում", mv_4_s: "Սահուն իջնող կափարիչ",
+          s_home_tag: "02 / ՏԱՆ ՀԱՐՄԱՐԱՎԵՏՈՒԹՅՈՒՆ", s_home_pill: "Ներդաշնակ կտեղավորվի լոգարանում", s_home_title: "Տաք ամենօրյա հարմարավետություն Ձեր տանը",
+          m_home_1_t: "Համահունչ ինտերիերին", m_home_1_s: "Կոկիկ սպիտակ դիզայն", m_home_2_t: "Տաքություն ամեն առավոտ", m_home_2_s: "Առանց սառը նստատեղի և ջրի",
+          m_home_3_t: "Ձեր զուգարանակոնքին", m_home_3_s: "Փոխվում է միայն կափարիչը", m_home_4_t: "Կոկիկ լոգարան", m_home_4_s: "Ավելի քիչ թուղթ և խառնաշփոթ",
+          s2_tag: "03 / ԱՐԱԳ ՏԱՔԱՑՈՒՄ", s2_pill: "Տաք նստատեղ և ջուր մինչև 40°C", s2_title: "Ամենօրյա տաք հարմարավետություն",
+          m2_1_t: "Կրկնակի LCD էկրան*", m2_1_s: "Ջրի և նստատեղի °C", m2_2_t: "Տաք նստատեղ", m2_2_s: "4 աստիճան · մինչև 40°C",
+          m2_3_t: "Տաք ջուր՝ ըստ կարիքի", m2_3_s: "4 կարգավորվող աստիճան", m2_4_t: "ECO խնայող ռեժիմ", m2_4_s: "Նվազեցնում է ծախսը", s2_note: "* Միայն նշված մոդելում",
+          s3_tag: "04 / ՀԻԳԻԵՆԱ ԵՎ ԱՌՈՂՋՈՒԹՅՈՒՆ", s3_pill: "Ինքնամաքրվող ծայրակալ · Խնամք", s3_title: "Նուրբ խնամք ողջ ընտանիքի համար",
+          m3_1_t: "Ընդհանուր և կանացի", m3_1_s: "Նուրբ ամենօրյա ռեժիմներ", m3_2_t: "Auto և մանկական ռեժիմ", m3_2_s: "Պարզ լվացում և չորացում",
+          m3_3_t: "Ճնշման կարգավորում", m3_3_s: "4 աստիճան · Շարժվող և Turbo", m3_4_t: "Ինքնամաքրվող ծայրակալ", m3_4_s: "Հակաբակտերիալ նստատեղ",
+          s4_tag: "05 / ԽԵԼԱՑԻ ԿԱՌԱՎԱՐՈՒՄ", s4_pill: "Կողային վահանակ · Առանց մարտկոցի", s4_title: "Պարզ կառավարում ամեն օրվա համար",
+          m4_1_t: "Կողային վահանակ", m4_1_s: "Ձեռքի տակ, առանց մարտկոցի", m4_2_t: "Նստելու սենսոր", m4_2_s: "Պաշտպանություն սխալ սեղմումից",
+          m4_3_t: "Սահուն փակվող կափարիչ", m4_3_s: "Անաղմուկ նստատեղ և կափարիչ", m4_4_t: "Գիշերային LED լույս", m4_4_s: "Մեղմ տաք լույս մթության մեջ",
+          s5_tag: "06 / ՋՈՒՐ ԵՎ ԱՆՎՏԱՆԳՈՒԹՅՈՒՆ", s5_pill: "Ներառված է 1 հականստվածք ֆիլտր", s5_title: "Անվտանգություն և պարզ խնամք",
+          m5_1_t: "Ներառված է 1 ֆիլտր", m5_1_s: "Կոշտ ջրի համար · 6 ամիսը մեկ", m5_2_t: "IPX4 ցայտքերից պաշտպանված", m5_2_s: "Պաշտպանություն ջրի ցայտքից",
+          m5_3_t: "Էլեկտրական պաշտպանություն", m5_3_s: "RCD խրոց և ջերմապաշտպանիչ", m5_4_t: "0.08–0.8 MPa ճնշում", m5_4_s: "Աշխատանքային ջրի ճնշում",
+          s6_tag: "07 / ՉԱՓԵՐ ԵՎ ՍՊԱՍԱՐԿՈՒՄ", s6_badge_size: "510 / 480 մմ", s6_pill: "Անվճար ստանդարտ տեղադրում", s6_title: "Կհամապատասխանի՞ իմ զուգարանակոնքին",
+          m6_1_t: "510 / 480 մմ", m6_1_s: "Ձևի և չափի ստուգում", m6_2_t: "Պահեստամասեր Երևանում", m6_2_s: "1 տարի երաշխիք և սպասարկում",
+          m6_3_t: "Վճարում՝ ստուգելուց հետո", m6_3_s: "Լրացուցիչ աշխատանքները՝ առանձին", m6_4_t: "220V և եռաբաշխիչ", m6_4_s: "Պահանջվում է հողակցում",
+          cta: "WhatsApp · Ստուգել լուսանկարով", faq_link: "Հաճախ տրվող հարցեր (FAQ) →",
           modal_hint: "← Սահեցրեք քարտերը կամ սեղմեք × փակելու համար",
           wa_msg: "Բարև Ձեզ, հետաքրքրված եմ խելացի բիդե նստատեղով։ Կուղարկեմ զուգարանակոնքի լուսանկարը։"
         },
         ru: {
-          s1_tag: "ЗИМНИЙ КОМФОРТ В ЕРЕВАНЕ", s1_title: "Умная крышка-биде с подогревом", s1_pill_sub: "Бесплатный монтаж",
-          m1_1_t: "Тёплое сиденье и вода", m1_1_s: "Мгновенный нагрев до 40°C", m1_2_t: "Сушка тёплым воздухом", m1_2_s: "4 уровня комфорта",
-          m1_3_t: "Здоровее, чем бумага", m1_3_s: "Бережное омывание водой", m1_4_t: "Экономия бумаги до 80%", m1_4_s: "Без засоров и лишних трат",
-          swipe: "↓ Листайте вниз", sv_pill: "Живая демонстрация · Омывание и сушка", sv_title: "Посмотрите реальную работу в движении",
-          mv_1_t: "Живая демонстрация", mv_1_s: "Омывание и тёплая сушка", mv_2_t: "Просто в 1 нажатие", mv_2_s: "Удобно для всей семьи",
-          mv_3_t: "Мгновенный нагрев", mv_3_s: "Тёплая вода за секунды", mv_4_t: "Тихая работа", mv_4_s: "Крышка с микролифтом",
-          s2_pill: "LCD-экран* · Вода и сиденье до 40°C", s2_title: "Мгновенный нагрев и LCD-дисплей",
-          m2_1_t: "Двойной LCD-экран*", m2_1_s: "Температура воды и сиденья", m2_2_t: "4 уровня сиденья", m2_2_s: "Комнатная ~ 40°C",
-          m2_3_t: "4 уровня воды", m2_3_s: "Непрерывный тёплый поток", m2_4_t: "Режим ECO", m2_4_s: "Экономия электроэнергии", s2_note: "* Только для модели Deluxe",
-          s3_pill: "Самоочистка форсунки · Антибактериальный", s3_title: "6 режимов омывания и самоочистка",
-          m3_1_t: "Общий и женский", m3_1_s: "Деликатная подача воды", m3_2_t: "Детский и Auto", m3_2_s: "Цикл в 1 нажатие",
-          m3_3_t: "Массаж и Turbo", m3_3_s: "4 уровня напора", m3_4_t: "Самоочистка форсунки", m3_4_s: "Антибактериальный пластик",
-          s4_pill: "Боковая панель · Без батареек", s4_title: "Удобное управление и умные детали",
-          m4_1_t: "Боковая панель", m4_1_s: "Всегда готова, без батареек", m4_2_t: "Датчик посадки", m4_2_s: "Защита от случайного пуска",
-          m4_3_t: "Тихий микролифт", m4_3_s: "Плавное опускание крышки", m4_4_t: "LED-подсветка", m4_4_s: "Мягкий ночной свет",
-          s5_pill: "1 фильтр в подарок для воды Еревана", s5_title: "Фильтр от накипи и 5 ступеней защиты",
-          m5_1_t: "1 фильтр от накипи в подарок", m5_1_s: "Для жёсткой воды · Замена раз в 6 мес.", m5_2_t: "Влагозащита IPX4", m5_2_s: "Защита от брызг воды",
-          m5_3_t: "УЗО и термозащита", m5_3_s: "Защита от утечки и перегрева", m5_4_t: "Давление 0.08–0.8 Mpa", m5_4_s: "Работает при слабом напоре",
-          s6_pill: "Бесплатный монтаж", s6_title: "Быстрый монтаж и местный сервис",
-          m6_1_t: "510 / 480 мм", m6_1_s: "Стандарт и короткая модель", m6_2_t: "Запчасти в Ереване", m6_2_s: "Быстрая замена на месте",
-          m6_3_t: "Оплата после осмотра на месте", m6_3_s: "Бесплатный монтаж без скрытых доплат", m6_4_t: "Вилка 220V EU", m6_4_s: "Подключение без переходников",
-          cta: "WhatsApp · Проверить совместимость", faq_link: "Частые вопросы (FAQ) →",
+          page_title: "Умная крышка-биде — Ереван",
+          s1_tag: "КРЫШКА-БИДЕ · ЕРЕВАН", s1_title: "Превратите свой унитаз в умный", s1_pill_sub: "Стандартный монтаж включён",
+          m1_1_t: "Тёплое сиденье и вода", m1_1_s: "Комфорт до 40°C", m1_2_t: "Тёплая сушка", m1_2_s: "4 уровня обдува",
+          m1_3_t: "Бережное очищение", m1_3_s: "Комфортный уход водой", m1_4_t: "Меньше расхода бумаги", m1_4_s: "Удобно на каждый день",
+          swipe: "↓ Листайте дальше", sv_tag: "01 / ВИДЕО-ДЕМО", sv_pill: "Обзор · Омывание и тёплая сушка", sv_title: "Посмотрите, как это работает",
+          mv_1_t: "Демонстрация", mv_1_s: "Омывание и тёплая сушка", mv_2_t: "Простые кнопки", mv_2_s: "Удобно для всей семьи",
+          mv_3_t: "Тёплая вода", mv_3_s: "Нагрев по мере надобности", mv_4_t: "Тихое закрывание", mv_4_s: "Плавный ход крышки",
+          s_home_tag: "02 / КОМФОРТ ДОМА", s_home_pill: "Гармонично впишется в ванную", s_home_title: "Тёплый комфорт для дома каждый день",
+          m_home_1_t: "Подходит к интерьеру", m_home_1_s: "Аккуратный белый дизайн", m_home_2_t: "Тепло каждое утро", m_home_2_s: "Без холодного сиденья и воды",
+          m_home_3_t: "На ваш унитаз", m_home_3_s: "Меняется только крышка", m_home_4_t: "Порядок в ванной", m_home_4_s: "Меньше бумаги и лишних вещей",
+          s2_tag: "03 / БЫСТРЫЙ НАГРЕВ", s2_pill: "Тёплое сиденье и вода до 40°C", s2_title: "Тепло и комфорт каждый день",
+          m2_1_t: "Двойной LCD-экран*", m2_1_s: "Показ воды и сиденья °C", m2_2_t: "Тёплое сиденье", m2_2_s: "4 уровня · до 40°C",
+          m2_3_t: "Тёплая вода сразу", m2_3_s: "4 уровня температуры", m2_4_t: "Экономный режим ECO", m2_4_s: "Снижает расход энергии", s2_note: "* Только в указанной модели",
+          s3_tag: "04 / ГИГИЕНА И ЗАБОТА", s3_pill: "Самоочистка форсунки · Уход", s3_title: "Бережный уход для всей семьи",
+          m3_1_t: "Общий и женский", m3_1_s: "Мягкие режимы на выбор", m3_2_t: "Auto и детский режим", m3_2_s: "Цикл омывания и сушки",
+          m3_3_t: "Настройка напора воды", m3_3_s: "4 уровня · Массаж и Turbo", m3_4_t: "Самоочистка форсунки", m3_4_s: "Антибактериальное сиденье",
+          s4_tag: "05 / УМНОЕ УПРАВЛЕНИЕ", s4_pill: "Боковая панель · Без батареек", s4_title: "Простое управление каждый день",
+          m4_1_t: "Боковая панель", m4_1_s: "Под рукой, без батареек", m4_2_t: "Датчик посадки", m4_2_s: "Защита от случайного пуска",
+          m4_3_t: "Плавное закрывание", m4_3_s: "Крышка и сиденье без стука", m4_4_t: "Ночная подсветка", m4_4_s: "Мягкий свет в темноте",
+          s5_tag: "06 / ВОДА И БЕЗОПАСНОСТЬ", s5_pill: "1 фильтр от накипи в комплекте", s5_title: "Защита и простой уход",
+          m5_1_t: "1 фильтр в комплекте", m5_1_s: "От накипи · Замена раз в 6 мес.", m5_2_t: "Защита от брызг IPX4", m5_2_s: "Защита от брызг воды",
+          m5_3_t: "Защита питания и нагрева", m5_3_s: "Вилка УЗО и термозащита", m5_4_t: "Давление 0.08–0.8 MPa", m5_4_s: "Рабочий диапазон напора",
+          s6_tag: "07 / СОВМЕСТИМОСТЬ И СЕРВИС", s6_badge_size: "510 / 480 мм", s6_pill: "Стандартный монтаж включён", s6_title: "Подойдёт ли моему унитазу?",
+          m6_1_t: "510 / 480 мм", m6_1_s: "Проверка формы и размера", m6_2_t: "Запчасти в Ереване", m6_2_s: "1 год гарантии и сервис",
+          m6_3_t: "Оплата после осмотра", m6_3_s: "Доп. работы оплачиваются отдельно", m6_4_t: "220V и тройник", m6_4_s: "Нужно заземление 220V",
+          cta: "WhatsApp · Проверить по фото", faq_link: "Частые вопросы (FAQ) →",
           modal_hint: "← Листайте карточки или нажмите × чтобы закрыть",
           wa_msg: "Здравствуйте! Интересует умная крышка-биде. Отправляю фото унитаза для проверки."
         },
         en: {
-          s1_tag: "YEREVAN WINTER UPGRADE", s1_title: "Smart Heated Bidet Seat", s1_pill_sub: "Free Installation",
-          m1_1_t: "Heated Seat & Water", m1_1_s: "Instant 40°C Comfort", m1_2_t: "Warm Air Dryer", m1_2_s: "Hands-Free 4-Level Dry",
-          m1_3_t: "Healthier Than Paper", m1_3_s: "Gentle Hygienic Water Wash", m1_4_t: "Save 80% Toilet Paper", m1_4_s: "Eco & Pipe-Friendly",
-          swipe: "↓ Swipe down", sv_pill: "Live Demo · Smooth Wash & Warm Dry", sv_title: "See Real-Time Wash & Dry in Action",
-          mv_1_t: "Live Demo", mv_1_s: "Smooth Wash & Warm Dry", mv_2_t: "1-Tap Simplicity", mv_2_s: "Easy for the Whole Family",
-          mv_3_t: "Instant Heating", mv_3_s: "Warm Water in Seconds", mv_4_t: "Quiet Operation", mv_4_s: "Soft-Close Damped Lid",
-          s2_pill: "Dual LCD* · Water & Seat Up to 40°C", s2_title: "Instant Heating & Dual LCD Screen",
-          m2_1_t: "Dual LCD Display*", m2_1_s: "Real-time Water & Seat °C", m2_2_t: "4-Level Seat Heat", m2_2_s: "Room Temp ~ 40°C",
-          m2_3_t: "4-Level Water Heat", m2_3_s: "Endless Warm Flow", m2_4_t: "ECO Saver Mode", m2_4_s: "Smart Power Saving", s2_note: "* Deluxe model only",
-          s3_pill: "Self-Clean Nozzle · Antibacterial Seat", s3_title: "6 Wash Modes & Self-Clean Nozzle",
-          m3_1_t: "Rear & Feminine", m3_1_s: "Dual Dedicated Streams", m3_2_t: "Kids & 1-Tap Auto", m3_2_s: "Full Wash + Dry Cycle",
-          m3_3_t: "Oscillating & Turbo", m3_3_s: "4-Level Water Pressure", m3_4_t: "Self-Clean Nozzle", m3_4_s: "Antibacterial Seat & Wand",
-          s4_pill: "Built-In Side Panel · No Batteries", s4_title: "Effortless Control & Smart Sensors",
-          m4_1_t: "Built-In Side Panel", m4_1_s: "Always Ready, No Battery Needed", m4_2_t: "Smart Seat Sensor", m4_2_s: "Prevents Accidental Spray",
-          m4_3_t: "Silent Soft-Close", m4_3_s: "Damped Lid & Seat Ring", m4_4_t: "LED Night Light", m4_4_s: "Soft Warm Glow",
-          s5_pill: "1 Free Filter Included for Yerevan Water", s5_title: "Anti-Scale Filter & 5-Layer Safety",
-          m5_1_t: "1 Free Filter Included", m5_1_s: "Hard-Water Guard · Replace Every 6 Mos", m5_2_t: "IPX4 Waterproof", m5_2_s: "Splash-Proof Body",
-          m5_3_t: "Leakage & Heat Guard", m5_3_s: "RCD Plug + Thermal Fuse", m5_4_t: "0.08–0.8 Mpa Pressure", m5_4_s: "Works on Low Water Pressure",
-          s6_pill: "Free Installation", s6_title: "Easy Fit & Local Yerevan Support",
-          m6_1_t: "510 / 480mm", m6_1_s: "Standard & Compact Bowls", m6_2_t: "Local Parts in Yerevan", m6_2_s: "Fast On-Site Part Swap",
-          m6_3_t: "Pay After On-Site Inspection", m6_3_s: "Free Install without any hidden fees", m6_4_t: "220V EU Plug", m6_4_s: "Direct Fit, No Adapter Needed",
-          cta: "WhatsApp · Check Toilet Fit", faq_link: "Common Questions (FAQ) →",
+          page_title: "Smart Bidet Seat — Yerevan",
+          s1_tag: "SMART BIDET SEAT · YEREVAN", s1_title: "Turn Your Toilet Into a Smart Toilet", s1_pill_sub: "Standard Install Included",
+          m1_1_t: "Warm Seat & Water", m1_1_s: "Comfort Up to 40°C", m1_2_t: "Warm Air Dryer", m1_2_s: "4 Comfort Levels",
+          m1_3_t: "Gentle Water Cleansing", m1_3_s: "Comfortable Everyday Wash", m1_4_t: "Use Less Toilet Paper", m1_4_s: "Practical Everyday Care",
+          swipe: "↓ Scroll to explore", sv_tag: "01 / LIVE VIDEO DEMO", sv_pill: "Product Demo · Wash & Warm Dry", sv_title: "See How It Works",
+          mv_1_t: "Product Demo", mv_1_s: "Warm Wash & Air Dry", mv_2_t: "Simple Buttons", mv_2_s: "Easy for Daily Family Use",
+          mv_3_t: "Warm Water", mv_3_s: "Heats When You Need It", mv_4_t: "Quiet Soft-Close", mv_4_s: "Gentle Damped Lid",
+          s_home_tag: "02 / EVERYDAY LIVING", s_home_pill: "Blends Into Your Bathroom", s_home_title: "A Warm Daily Upgrade for Your Home",
+          m_home_1_t: "Fits Modern Interiors", m_home_1_s: "Clean, Compact White Design", m_home_2_t: "Everyday Warm Routine", m_home_2_s: "No More Cold Seat or Water",
+          m_home_3_t: "Keep Your Toilet", m_home_3_s: "Replaces Only the Seat Lid", m_home_4_t: "Neater Bathroom", m_home_4_s: "Less Paper & Everyday Clutter",
+          s2_tag: "03 / INSTANT HEATING", s2_pill: "Warm Seat & Water Up to 40°C", s2_title: "Everyday Warmth & Comfort",
+          m2_1_t: "Dual LCD Display*", m2_1_s: "Water & Seat Temp View", m2_2_t: "Warm Seat Anytime", m2_2_s: "4 Levels · Room Temp ~ 40°C",
+          m2_3_t: "Warm Water on Demand", m2_3_s: "4 Adjustable Levels", m2_4_t: "Energy-Saving Mode", m2_4_s: "Reduces Standby Power", s2_note: "* Selected model only",
+          s3_tag: "04 / HYGIENE & HEALTH", s3_pill: "Self-Clean Nozzle · Everyday Care", s3_title: "Gentle Care for the Whole Family",
+          m3_1_t: "Rear & Feminine", m3_1_s: "Everyday & Gentle Modes", m3_2_t: "1-Tap Auto & Kids", m3_2_s: "Simple Wash & Dry Cycle",
+          m3_3_t: "Custom Water Pressure", m3_3_s: "4 Levels · Moving & Turbo", m3_4_t: "Self-Clean Nozzle", m3_4_s: "Antibacterial Seat",
+          s4_tag: "05 / SMART CONTROL", s4_pill: "Easy Side Panel · No Batteries", s4_title: "Simple Controls for Everyday Use",
+          m4_1_t: "Side Control Panel", m4_1_s: "Within Reach, No Batteries", m4_2_t: "Seat Sensor", m4_2_s: "Helps Prevent Accidental Use",
+          m4_3_t: "Soft-Close Lid & Seat", m4_3_s: "Quiet, Gentle Lowering", m4_4_t: "Soft Night Light", m4_4_s: "Gentle Warm Glow at Night",
+          s5_tag: "06 / WATER & SAFETY", s5_pill: "1 Anti-Scale Filter Included", s5_title: "Safety & Easy Maintenance",
+          m5_1_t: "1 Filter Included", m5_1_s: "Hard-Water Filter · Every 6 Mos", m5_2_t: "IPX4 Splash-Resistant", m5_2_s: "Built for Splash Areas",
+          m5_3_t: "Power & Heat Safety", m5_3_s: "RCD Plug + Thermal Fuse", m5_4_t: "0.08–0.8 MPa Range", m5_4_s: "Rated Water Pressure",
+          s6_tag: "07 / FIT & LOCAL SUPPORT", s6_badge_size: "510 / 480 mm", s6_pill: "Standard Install Included", s6_title: "Will It Fit My Toilet?",
+          m6_1_t: "510 / 480 mm", m6_1_s: "Check Bowl Shape & Size", m6_2_t: "Local Parts in Yerevan", m6_2_s: "1-Yr Warranty & Local Service",
+          m6_3_t: "Pay After Inspection", m6_3_s: "Extra Plumbing/Wiring Excluded", m6_4_t: "220V + Water Tee", m6_4_s: "Grounded Outlet Required",
+          cta: "WhatsApp · Check My Toilet", faq_link: "Common Questions (FAQ) →",
           modal_hint: "← Swipe cards or tap × to close",
           wa_msg: "Hi! I'm interested in the Smart Bidet Seat. Sending a photo of my toilet to check fit."
         }
       };
       var modalHintEl = document.getElementById("modal-hint");
+
+      /* 【子模块开始：跨页链接与外部聊天透传】作用：向 FAQ/intake 链接回传归因参数，并在 WhatsApp 预填文案中附带 ref */
       function updateCrossLinks(lang) {
         var allLinks = document.querySelectorAll("a[href]");
         for (var pIdx = 0; pIdx < allLinks.length; pIdx++) {
@@ -1428,19 +1498,18 @@
           if (!href) continue;
           if (href.indexOf("FAQ.html") !== -1 || href.indexOf("intake.html") !== -1) {
             var u = new URL(a.href, location.href);
-            if (refCode) u.searchParams.set("ref", refCode);
-            if (rawWa) u.searchParams.set("wa", rawWa);
-            if (groupUrl) u.searchParams.set("group", groupUrl);
-            if (tg) u.searchParams.set("tg", tg);
+            applyParamsToUrl(u);
             u.searchParams.set("lang", lang);
             a.href = u.toString();
           }
         }
       }
+
       function setLang(lang) {
         if (!dict[lang]) lang = "en";
         currentLang = lang;
         document.documentElement.lang = lang;
+        if (dict[lang].page_title) document.title = dict[lang].page_title;
         var btns = document.querySelectorAll(".lang-btn");
         for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", btns[i].getAttribute("data-lang") === lang);
         var els = document.querySelectorAll("[data-i18n]");
@@ -1450,9 +1519,21 @@
         }
         if (modalHintEl && dict[lang].modal_hint) modalHintEl.textContent = dict[lang].modal_hint;
         var wa = document.getElementById("wa-link");
-        if (wa) wa.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(dict[lang].wa_msg);
+        if (wa) {
+          var waText = dict[lang].wa_msg + (refCode ? (" [Ref: " + refCode + "]") : "");
+          if (groupUrl) {
+            wa.href = groupUrl;
+          } else if (tg) {
+            wa.href = "https://t.me/" + tg.replace(/^@/, "");
+          } else {
+            wa.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waText);
+          }
+        }
         updateCrossLinks(lang);
       }
+      /* 【子模块结束：跨页链接与外部聊天透传】 */
+
+      /* 【子模块开始：小图放大轮播控制器】作用：构建轮播卡片、同步左右滑动与键盘导航、锁定背景滚动 */
       var scroller = document.getElementById("scroller");
       var cardModal = document.getElementById("card-modal");
       var modalTrack = document.getElementById("modal-track");
@@ -1558,6 +1639,9 @@
         var dotBtn = e.target.closest ? e.target.closest(".dot") : null;
         if (dotBtn) { var idx = Number(dotBtn.getAttribute("data-slide")); var slides = document.querySelectorAll(".slide"); if (slides[idx]) slides[idx].scrollIntoView({ behavior: "smooth" }); }
       });
+      /* 【子模块结束：小图放大轮播控制器】 */
+
+      /* 【子模块开始：媒体兜底与视口联动】作用：处理演示视频静音/播放、图片 png/外链兜底及分页点联动 */
       var videoBox = document.getElementById("video-box"), demoVideo = document.getElementById("demo-video"), soundBtn = document.getElementById("sound-btn");
       if (demoVideo && videoBox) {
         demoVideo.addEventListener("error", function () { videoBox.classList.add("no-video"); });
@@ -1589,13 +1673,7 @@
         }, { root: scroller, threshold: 0.6 });
         for (var n = 0; n < slides.length; n++) observer.observe(slides[n]);
       }
-
-      var params = new URLSearchParams(location.search);
-      var rawWa = (params.get("wa") || "").replace(/\D/g, "");
-      var refCode = (params.get("ref") || params.get("shop") || "").trim();
-      var groupUrl = (params.get("group") || "").trim();
-      var tg = (params.get("tg") || "").trim();
-      if (rawWa) WHATSAPP_NUMBER = rawWa;
+      /* 【子模块结束：媒体兜底与视口联动】 */
 
       function detectBrowserLang() {
         var raw = (navigator.languages && navigator.languages.length
@@ -1609,17 +1687,20 @@
       setLang(dict[initialLang] ? initialLang : detectBrowserLang());
     })();
   </script>
+  <!-- 【模块结束：主交互、多语言、轮播与 URL 参数透传脚本】 -->
 
-<script>
-(function () {
-  var s = document.createElement('script');
-  // 加分钟级时间戳防 GitHub Pages / 浏览器缓存，删文件后约 1 分钟自动生效
-  s.src = './promo.js?v=' + Math.floor(Date.now() / 60000);
-  s.async = true;
-  s.onerror = function () {}; // promo.js 不存在时静默跳过
-  document.body.appendChild(s);
-})();
-</script>
+  <!-- 【模块开始：promo.js 动态注入脚本】作用：按分钟级时间戳加载可选的 promo.js 弹窗脚本，缺失时静默跳过 -->
+  <script>
+  (function () {
+    var s = document.createElement('script');
+    // 加分钟级时间戳防 GitHub Pages / 浏览器缓存，删文件后约 1 分钟自动生效
+    s.src = './promo.js?v=' + Math.floor(Date.now() / 60000);
+    s.async = true;
+    s.onerror = function () {}; // promo.js 不存在时静默跳过
+    document.body.appendChild(s);
+  })();
+  </script>
+  <!-- 【模块结束：promo.js 动态注入脚本】 -->
 
 </body>
 </html>
